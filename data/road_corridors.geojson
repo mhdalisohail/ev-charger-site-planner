@@ -1,0 +1,15 @@
+{
+"type": "FeatureCollection",
+"name": "road_corridors",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "road_id": "RD_EXP", "name": "Islamabad Expressway", "type": "Expressway", "lanes": 8, "speed_kmh": 85, "base_adt": 118000 }, "geometry": { "type": "LineString", "coordinates": [ [ 73.0645, 33.693 ], [ 73.0845, 33.6635 ], [ 73.111, 33.626 ], [ 73.136, 33.597 ], [ 73.148, 33.578 ], [ 73.161, 33.523 ], [ 73.189, 33.492 ] ] } },
+{ "type": "Feature", "properties": { "road_id": "RD_SRN", "name": "Srinagar Highway", "type": "Highway", "lanes": 6, "speed_kmh": 80, "base_adt": 104000 }, "geometry": { "type": "LineString", "coordinates": [ [ 72.95, 33.63 ], [ 72.964, 33.641 ], [ 72.992, 33.665 ], [ 73.03, 33.682 ], [ 73.0645, 33.693 ], [ 73.099, 33.701 ] ] } },
+{ "type": "Feature", "properties": { "road_id": "RD_MUR", "name": "Murree Road Corridor", "type": "Urban Arterial", "lanes": 6, "speed_kmh": 48, "base_adt": 112000 }, "geometry": { "type": "LineString", "coordinates": [ [ 73.0845, 33.6635 ], [ 73.078, 33.645 ], [ 73.072, 33.628 ], [ 73.067, 33.612 ], [ 73.055, 33.598 ] ] } },
+{ "type": "Feature", "properties": { "road_id": "RD_IJP", "name": "I.J.P Road (Karnal Sher Khan Rd)", "type": "Inter-City Arterial", "lanes": 6, "speed_kmh": 62, "base_adt": 96000 }, "geometry": { "type": "LineString", "coordinates": [ [ 73.005, 33.625 ], [ 73.037, 33.638 ], [ 73.055, 33.65 ], [ 73.076, 33.658 ], [ 73.0845, 33.6635 ] ] } },
+{ "type": "Feature", "properties": { "road_id": "RD_JIN", "name": "Jinnah Avenue (Blue Area)", "type": "CBD Arterial", "lanes": 6, "speed_kmh": 58, "base_adt": 88000 }, "geometry": { "type": "LineString", "coordinates": [ [ 73.0115, 33.6925 ], [ 73.035, 33.698 ], [ 73.0505, 33.7075 ], [ 73.072, 33.721 ], [ 73.085, 33.732 ] ] } },
+{ "type": "Feature", "properties": { "road_id": "RD_FSL", "name": "Faisal Avenue", "type": "Arterial", "lanes": 6, "speed_kmh": 70, "base_adt": 78000 }, "geometry": { "type": "LineString", "coordinates": [ [ 73.0645, 33.693 ], [ 73.055, 33.715 ], [ 73.038, 33.729 ] ] } },
+{ "type": "Feature", "properties": { "road_id": "RD_GTN5", "name": "Grand Trunk Road (N-5)", "type": "National Highway", "lanes": 6, "speed_kmh": 68, "base_adt": 94000 }, "geometry": { "type": "LineString", "coordinates": [ [ 73.189, 33.492 ], [ 73.125, 33.545 ], [ 73.055, 33.598 ], [ 73.018, 33.591 ], [ 72.965, 33.615 ] ] } },
+{ "type": "Feature", "properties": { "road_id": "RD_BHR", "name": "Bahria Town Expressway", "type": "Suburban Arterial", "lanes": 6, "speed_kmh": 62, "base_adt": 71000 }, "geometry": { "type": "LineString", "coordinates": [ [ 73.129, 33.573 ], [ 73.099, 33.546 ], [ 73.092, 33.528 ], [ 73.079, 33.502 ] ] } }
+]
+}

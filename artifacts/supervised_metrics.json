@@ -1,0 +1,4513 @@
+{
+  "champion_regressor": "Stacking Meta-Ensemble",
+  "champion_classifier": "Stacking Meta-Classifier",
+  "best_hgb_hyperparams": {
+    "min_samples_leaf": 15,
+    "max_leaf_nodes": 45,
+    "max_depth": 5,
+    "learning_rate": 0.04,
+    "l2_regularization": 0.5
+  },
+  "regression_leaderboard": [
+    {
+      "model": "Stacking Meta-Ensemble",
+      "spatial_cv_r2": 0.9174,
+      "spatial_cv_r2_std": 0.0078,
+      "random_cv_r2": 0.919,
+      "leakage_gap_r2": 0.0017,
+      "rmse": 10.9,
+      "mae": 8.7,
+      "mape_pct": 9.21,
+      "explained_variance": 0.9174,
+      "train_time_ms": 13667.4,
+      "inference_latency_ms": 2.77
+    },
+    {
+      "model": "HistGradientBoosting",
+      "spatial_cv_r2": 0.9117,
+      "spatial_cv_r2_std": 0.0086,
+      "random_cv_r2": 0.9132,
+      "leakage_gap_r2": 0.0015,
+      "rmse": 11.27,
+      "mae": 8.99,
+      "mape_pct": 9.48,
+      "explained_variance": 0.9117,
+      "train_time_ms": 518.8,
+      "inference_latency_ms": 0.097
+    },
+    {
+      "model": "Extra Trees",
+      "spatial_cv_r2": 0.9094,
+      "spatial_cv_r2_std": 0.011,
+      "random_cv_r2": 0.9149,
+      "leakage_gap_r2": 0.0055,
+      "rmse": 11.42,
+      "mae": 9.07,
+      "mape_pct": 9.54,
+      "explained_variance": 0.9096,
+      "train_time_ms": 668.4,
+      "inference_latency_ms": 0.98
+    },
+    {
+      "model": "Random Forest",
+      "spatial_cv_r2": 0.9067,
+      "spatial_cv_r2_std": 0.0115,
+      "random_cv_r2": 0.9121,
+      "leakage_gap_r2": 0.0054,
+      "rmse": 11.59,
+      "mae": 9.19,
+      "mape_pct": 9.65,
+      "explained_variance": 0.9071,
+      "train_time_ms": 1248.5,
+      "inference_latency_ms": 1.018
+    },
+    {
+      "model": "Lasso Sparse",
+      "spatial_cv_r2": 0.9053,
+      "spatial_cv_r2_std": 0.0092,
+      "random_cv_r2": 0.9084,
+      "leakage_gap_r2": 0.0032,
+      "rmse": 11.68,
+      "mae": 9.39,
+      "mape_pct": 9.92,
+      "explained_variance": 0.9053,
+      "train_time_ms": 15.3,
+      "inference_latency_ms": 0.009
+    },
+    {
+      "model": "ElasticNet",
+      "spatial_cv_r2": 0.9049,
+      "spatial_cv_r2_std": 0.0092,
+      "random_cv_r2": 0.9075,
+      "leakage_gap_r2": 0.0026,
+      "rmse": 11.7,
+      "mae": 9.43,
+      "mape_pct": 9.99,
+      "explained_variance": 0.9049,
+      "train_time_ms": 5.0,
+      "inference_latency_ms": 0.01
+    },
+    {
+      "model": "Ridge Linear",
+      "spatial_cv_r2": 0.9031,
+      "spatial_cv_r2_std": 0.0101,
+      "random_cv_r2": 0.9078,
+      "leakage_gap_r2": 0.0047,
+      "rmse": 11.81,
+      "mae": 9.49,
+      "mape_pct": 9.99,
+      "explained_variance": 0.9032,
+      "train_time_ms": 10.9,
+      "inference_latency_ms": 0.017
+    },
+    {
+      "model": "SVR (RBF Kernel)",
+      "spatial_cv_r2": 0.8726,
+      "spatial_cv_r2_std": 0.0329,
+      "random_cv_r2": 0.9001,
+      "leakage_gap_r2": 0.0275,
+      "rmse": 13.54,
+      "mae": 10.38,
+      "mape_pct": 11.09,
+      "explained_variance": 0.8727,
+      "train_time_ms": 197.9,
+      "inference_latency_ms": 0.166
+    },
+    {
+      "model": "Deep MLP Neural Net",
+      "spatial_cv_r2": 0.8557,
+      "spatial_cv_r2_std": 0.0518,
+      "random_cv_r2": 0.8981,
+      "leakage_gap_r2": 0.0423,
+      "rmse": 14.41,
+      "mae": 11.11,
+      "mape_pct": 11.93,
+      "explained_variance": 0.8642,
+      "train_time_ms": 1450.1,
+      "inference_latency_ms": 0.019
+    },
+    {
+      "model": "Spatial KNN",
+      "spatial_cv_r2": 0.8432,
+      "spatial_cv_r2_std": 0.0236,
+      "random_cv_r2": 0.8615,
+      "leakage_gap_r2": 0.0183,
+      "rmse": 15.02,
+      "mae": 11.9,
+      "mape_pct": 12.82,
+      "explained_variance": 0.8444,
+      "train_time_ms": 6.6,
+      "inference_latency_ms": 0.021
+    }
+  ],
+  "classification_leaderboard": [
+    {
+      "model": "Stacking Meta-Classifier",
+      "accuracy": 84.33,
+      "macro_f1": 79.16,
+      "weighted_f1": 84.07,
+      "macro_precision": 82.46,
+      "macro_recall": 76.8,
+      "roc_auc_ovr": 0.9459
+    },
+    {
+      "model": "Random Forest Classifier",
+      "accuracy": 83.9,
+      "macro_f1": 78.85,
+      "weighted_f1": 83.59,
+      "macro_precision": 83.21,
+      "macro_recall": 75.96,
+      "roc_auc_ovr": 0.9447
+    },
+    {
+      "model": "HistGradientBoosting Clf",
+      "accuracy": 83.54,
+      "macro_f1": 78.01,
+      "weighted_f1": 83.21,
+      "macro_precision": 82.19,
+      "macro_recall": 75.25,
+      "roc_auc_ovr": 0.9397
+    },
+    {
+      "model": "Extra Trees Classifier",
+      "accuracy": 82.32,
+      "macro_f1": 76.3,
+      "weighted_f1": 81.93,
+      "macro_precision": 80.98,
+      "macro_recall": 73.46,
+      "roc_auc_ovr": 0.9343
+    },
+    {
+      "model": "Logistic Regression",
+      "accuracy": 79.94,
+      "macro_f1": 73.82,
+      "weighted_f1": 79.61,
+      "macro_precision": 77.23,
+      "macro_recall": 71.7,
+      "roc_auc_ovr": 0.9245
+    },
+    {
+      "model": "SVC (RBF Kernel)",
+      "accuracy": 80.24,
+      "macro_f1": 73.57,
+      "weighted_f1": 79.82,
+      "macro_precision": 77.87,
+      "macro_recall": 71.04,
+      "roc_auc_ovr": 0.9232
+    },
+    {
+      "model": "Deep MLP Classifier",
+      "accuracy": 80.73,
+      "macro_f1": 74.1,
+      "weighted_f1": 80.29,
+      "macro_precision": 78.65,
+      "macro_recall": 71.38,
+      "roc_auc_ovr": 0.9114
+    },
+    {
+      "model": "Spatial KNN Classifier",
+      "accuracy": 74.63,
+      "macro_f1": 66.17,
+      "weighted_f1": 73.83,
+      "macro_precision": 74.01,
+      "macro_recall": 63.12,
+      "roc_auc_ovr": 0.8855
+    }
+  ],
+  "uncertainty_metrics": {
+    "target_coverage_pct": 90.0,
+    "empirical_picp_pct": 88.5,
+    "mean_interval_width_sessions": 39.7,
+    "cqr_conformal_offset": 6.99
+  },
+  "temporal_hourly_metrics": {
+    "n_records": 11520,
+    "test_r2": 0.9739,
+    "test_rmse_kw": 29.66,
+    "test_mae_kw": 21.44,
+    "overload_alert_roc_auc": 0.9961
+  },
+  "roc_curves": {
+    "Tier-3: Low-Viability / Subsidy": {
+      "fpr": [
+        0.0,
+        0.0,
+        0.0007,
+        0.0013,
+        0.002,
+        0.0027,
+        0.0034,
+        0.004,
+        0.0054,
+        0.0061,
+        0.0067,
+        0.0081,
+        0.0088,
+        0.0094,
+        0.0108,
+        0.0148,
+        0.0162,
+        0.0175,
+        0.0182,
+        0.0189,
+        0.0196,
+        0.0202,
+        0.0209,
+        0.0223,
+        0.0263,
+        0.0283,
+        0.0297,
+        0.031,
+        0.0317,
+        0.0357,
+        0.0391,
+        0.0398,
+        0.0405,
+        0.0425,
+        0.0445,
+        0.0459,
+        0.0486,
+        0.0506,
+        0.0519,
+        0.0533,
+        0.0607,
+        0.0614,
+        0.0641,
+        0.0668,
+        0.0688,
+        0.0695,
+        0.0701,
+        0.0715,
+        0.0735,
+        0.0755,
+        0.0782,
+        0.0816,
+        0.0843,
+        0.0856,
+        0.0931,
+        0.0998,
+        0.1018,
+        0.1045,
+        0.1247,
+        0.1369,
+        0.1423,
+        0.1497,
+        0.1618,
+        0.1787,
+        0.3513,
+        1.0
+      ],
+      "tpr": [
+        0.0,
+        0.1529,
+        0.2357,
+        0.2675,
+        0.3121,
+        0.3439,
+        0.3503,
+        0.3758,
+        0.414,
+        0.4331,
+        0.4459,
+        0.4586,
+        0.4713,
+        0.4777,
+        0.5096,
+        0.535,
+        0.5541,
+        0.586,
+        0.5987,
+        0.6051,
+        0.6369,
+        0.6433,
+        0.6497,
+        0.6688,
+        0.6752,
+        0.6815,
+        0.6879,
+        0.707,
+        0.7134,
+        0.7261,
+        0.7325,
+        0.7452,
+        0.7516,
+        0.758,
+        0.7643,
+        0.7707,
+        0.7771,
+        0.7834,
+        0.8089,
+        0.8153,
+        0.8217,
+        0.828,
+        0.8408,
+        0.8471,
+        0.8535,
+        0.8599,
+        0.8662,
+        0.8726,
+        0.879,
+        0.8854,
+        0.8917,
+        0.9045,
+        0.9172,
+        0.9236,
+        0.9299,
+        0.9363,
+        0.9427,
+        0.949,
+        0.9554,
+        0.9618,
+        0.9745,
+        0.9809,
+        0.9873,
+        0.9936,
+        1.0,
+        1.0
+      ],
+      "auc": 0.9704
+    },
+    "Tier-2: Moderate / Grid-Constrained": {
+      "fpr": [
+        0.0,
+        0.0044,
+        0.0119,
+        0.0178,
+        0.0252,
+        0.0311,
+        0.0385,
+        0.0459,
+        0.0519,
+        0.0607,
+        0.0681,
+        0.077,
+        0.0844,
+        0.0919,
+        0.0978,
+        0.1037,
+        0.1126,
+        0.1185,
+        0.1244,
+        0.1319,
+        0.1452,
+        0.1541,
+        0.1615,
+        0.1704,
+        0.1807,
+        0.1881,
+        0.1985,
+        0.2074,
+        0.2178,
+        0.2267,
+        0.237,
+        0.2459,
+        0.2593,
+        0.2726,
+        0.2948,
+        0.3156,
+        0.323,
+        0.3541,
+        0.3778,
+        0.4044,
+        0.437,
+        0.483,
+        0.5274,
+        0.5911,
+        0.6385,
+        0.6993,
+        0.9496,
+        1.0
+      ],
+      "tpr": [
+        0.0,
+        0.1368,
+        0.2062,
+        0.3275,
+        0.3503,
+        0.4497,
+        0.4964,
+        0.571,
+        0.5938,
+        0.6031,
+        0.6352,
+        0.6487,
+        0.6642,
+        0.6819,
+        0.6974,
+        0.7326,
+        0.7565,
+        0.7658,
+        0.7845,
+        0.7979,
+        0.8052,
+        0.8155,
+        0.8269,
+        0.8415,
+        0.8497,
+        0.8694,
+        0.8756,
+        0.885,
+        0.8902,
+        0.8943,
+        0.9036,
+        0.9078,
+        0.9161,
+        0.9275,
+        0.9358,
+        0.9409,
+        0.9461,
+        0.9513,
+        0.9554,
+        0.9637,
+        0.971,
+        0.9762,
+        0.9813,
+        0.9855,
+        0.9896,
+        0.9959,
+        1.0,
+        1.0
+      ],
+      "auc": 0.9108
+    },
+    "Tier-1: Prime High-ROI Hub": {
+      "fpr": [
+        0.0,
+        0.0018,
+        0.0053,
+        0.008,
+        0.0098,
+        0.0125,
+        0.0143,
+        0.0178,
+        0.0196,
+        0.025,
+        0.0276,
+        0.0312,
+        0.033,
+        0.0365,
+        0.0401,
+        0.0437,
+        0.0472,
+        0.0535,
+        0.0579,
+        0.0642,
+        0.0677,
+        0.0722,
+        0.0749,
+        0.0784,
+        0.0811,
+        0.09,
+        0.0918,
+        0.107,
+        0.1087,
+        0.1159,
+        0.1185,
+        0.1239,
+        0.1292,
+        0.1462,
+        0.1604,
+        0.1827,
+        0.1943,
+        0.205,
+        0.2184,
+        0.2273,
+        0.2317,
+        0.2594,
+        0.2959,
+        0.3396,
+        0.3512,
+        0.3859,
+        0.4643,
+        0.541,
+        1.0
+      ],
+      "tpr": [
+        0.0,
+        0.2432,
+        0.3456,
+        0.3649,
+        0.4498,
+        0.4865,
+        0.5444,
+        0.5656,
+        0.6351,
+        0.6602,
+        0.6911,
+        0.695,
+        0.7124,
+        0.7432,
+        0.7645,
+        0.7857,
+        0.7954,
+        0.8031,
+        0.8166,
+        0.8205,
+        0.8263,
+        0.832,
+        0.8398,
+        0.8456,
+        0.8514,
+        0.8571,
+        0.8649,
+        0.8726,
+        0.8822,
+        0.888,
+        0.8996,
+        0.9073,
+        0.9131,
+        0.917,
+        0.9228,
+        0.9286,
+        0.9344,
+        0.9382,
+        0.9498,
+        0.9537,
+        0.9614,
+        0.9672,
+        0.973,
+        0.9768,
+        0.9826,
+        0.9865,
+        0.9923,
+        0.9961,
+        1.0
+      ],
+      "auc": 0.9566
+    }
+  },
+  "pr_curves": {
+    "Tier-3: Low-Viability / Subsidy": {
+      "recall": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.9936,
+        0.9936,
+        0.9936,
+        0.9936,
+        0.9936,
+        0.9936,
+        0.9936,
+        0.9873,
+        0.9809,
+        0.9554,
+        0.949,
+        0.9236,
+        0.8535,
+        0.7834,
+        0.7134,
+        0.6306,
+        0.4841,
+        0.3312,
+        0.1274,
+        0.0
+      ],
+      "precision": [
+        0.0957,
+        0.0979,
+        0.1001,
+        0.1025,
+        0.1049,
+        0.1075,
+        0.1103,
+        0.1131,
+        0.1161,
+        0.1193,
+        0.1227,
+        0.1262,
+        0.13,
+        0.134,
+        0.1382,
+        0.1427,
+        0.1476,
+        0.1527,
+        0.1583,
+        0.1642,
+        0.1707,
+        0.1776,
+        0.1851,
+        0.1933,
+        0.2023,
+        0.2122,
+        0.223,
+        0.2335,
+        0.2468,
+        0.2617,
+        0.2786,
+        0.2977,
+        0.3197,
+        0.3451,
+        0.3726,
+        0.4053,
+        0.436,
+        0.4838,
+        0.5331,
+        0.5678,
+        0.615,
+        0.6829,
+        0.7734,
+        0.8261,
+        0.9286,
+        1.0,
+        1.0
+      ]
+    },
+    "Tier-2: Moderate / Grid-Constrained": {
+      "recall": [
+        1.0,
+        0.999,
+        0.999,
+        0.999,
+        0.999,
+        0.9979,
+        0.9917,
+        0.9896,
+        0.9855,
+        0.9824,
+        0.9762,
+        0.9741,
+        0.9648,
+        0.9534,
+        0.9482,
+        0.9347,
+        0.9161,
+        0.8995,
+        0.8829,
+        0.8591,
+        0.8352,
+        0.8104,
+        0.7886,
+        0.7606,
+        0.7316,
+        0.6974,
+        0.6674,
+        0.6404,
+        0.6093,
+        0.5845,
+        0.5513,
+        0.515,
+        0.4819,
+        0.4466,
+        0.4093,
+        0.3741,
+        0.3389,
+        0.3078,
+        0.2715,
+        0.2352,
+        0.199,
+        0.1637,
+        0.1295,
+        0.0943,
+        0.057,
+        0.0207,
+        0.0
+      ],
+      "precision": [
+        0.5884,
+        0.601,
+        0.6148,
+        0.6292,
+        0.6444,
+        0.6596,
+        0.6721,
+        0.688,
+        0.7034,
+        0.7204,
+        0.7359,
+        0.7556,
+        0.7707,
+        0.785,
+        0.8055,
+        0.82,
+        0.8308,
+        0.8444,
+        0.8589,
+        0.8672,
+        0.8761,
+        0.8846,
+        0.8974,
+        0.9039,
+        0.9098,
+        0.9095,
+        0.9148,
+        0.9251,
+        0.9304,
+        0.9463,
+        0.95,
+        0.9485,
+        0.9529,
+        0.9535,
+        0.9495,
+        0.95,
+        0.9506,
+        0.9643,
+        0.9632,
+        0.9619,
+        0.96,
+        0.9634,
+        0.9766,
+        0.9891,
+        0.9821,
+        1.0,
+        1.0
+      ]
+    },
+    "Tier-1: Prime High-ROI Hub": {
+      "recall": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.9981,
+        0.9981,
+        0.9961,
+        0.9942,
+        0.9903,
+        0.9884,
+        0.9884,
+        0.9846,
+        0.9768,
+        0.9749,
+        0.9691,
+        0.9633,
+        0.9517,
+        0.9344,
+        0.9247,
+        0.9151,
+        0.8938,
+        0.8687,
+        0.8436,
+        0.8166,
+        0.7819,
+        0.7259,
+        0.6737,
+        0.6216,
+        0.5598,
+        0.4981,
+        0.4344,
+        0.3687,
+        0.3127,
+        0.2432,
+        0.1757,
+        0.1062,
+        0.0386,
+        0.0
+      ],
+      "precision": [
+        0.3159,
+        0.3229,
+        0.3304,
+        0.3381,
+        0.3463,
+        0.3548,
+        0.3638,
+        0.3732,
+        0.3831,
+        0.3936,
+        0.4047,
+        0.4164,
+        0.4288,
+        0.4411,
+        0.4551,
+        0.4691,
+        0.484,
+        0.499,
+        0.5161,
+        0.5356,
+        0.5543,
+        0.5724,
+        0.5955,
+        0.6182,
+        0.643,
+        0.6662,
+        0.6875,
+        0.7171,
+        0.75,
+        0.7768,
+        0.8036,
+        0.834,
+        0.8668,
+        0.896,
+        0.9038,
+        0.9184,
+        0.936,
+        0.9416,
+        0.9485,
+        0.9534,
+        0.955,
+        0.9878,
+        0.9844,
+        0.9891,
+        0.9821,
+        1.0,
+        1.0
+      ]
+    }
+  },
+  "confusion_matrix": {
+    "labels": [
+      "Tier-3 Low",
+      "Tier-2 Grid-Mod",
+      "Tier-1 Prime"
+    ],
+    "matrix": [
+      [
+        92,
+        65,
+        0
+      ],
+      [
+        27,
+        866,
+        72
+      ],
+      [
+        0,
+        93,
+        425
+      ]
+    ]
+  },
+  "calibration_curve_tier1": {
+    "mean_predicted_prob": [
+      0.0418,
+      0.1745,
+      0.3096,
+      0.4361,
+      0.5621,
+      0.6872,
+      0.8203,
+      0.9406
+    ],
+    "fraction_of_positives": [
+      0.0346,
+      0.1667,
+      0.3636,
+      0.45,
+      0.4483,
+      0.717,
+      0.8,
+      0.9363
+    ]
+  },
+  "learning_curve": {
+    "train_sizes": [
+      171,
+      333,
+      496,
+      658,
+      820,
+      982,
+      1145
+    ],
+    "train_r2_mean": [
+      0.9932,
+      0.9916,
+      0.9892,
+      0.9858,
+      0.9839,
+      0.9822,
+      0.9798
+    ],
+    "val_r2_mean": [
+      0.8693,
+      0.8824,
+      0.8907,
+      0.894,
+      0.8956,
+      0.9002,
+      0.901
+    ],
+    "val_r2_std": [
+      0.0201,
+      0.0111,
+      0.0117,
+      0.0087,
+      0.0118,
+      0.0078,
+      0.0095
+    ]
+  },
+  "validation_curve_max_depth": {
+    "param_range": [
+      2,
+      3,
+      4,
+      6,
+      8,
+      10,
+      14,
+      18
+    ],
+    "train_r2_mean": [
+      0.9451,
+      0.9602,
+      0.9755,
+      0.9903,
+      0.994,
+      0.9956,
+      0.997,
+      0.9972
+    ],
+    "val_r2_mean": [
+      0.9084,
+      0.9058,
+      0.9031,
+      0.9004,
+      0.8994,
+      0.8979,
+      0.8974,
+      0.8966
+    ]
+  },
+  "ablation_study": [
+    {
+      "experiment": "Full All-Domain GeoAI Model",
+      "n_features": 34,
+      "spatial_cv_r2": 0.912,
+      "delta_r2": 0.0,
+      "rmse": 11.25
+    },
+    {
+      "experiment": "Minus Graph & Traffic Mobility",
+      "n_features": 26,
+      "spatial_cv_r2": 0.883,
+      "delta_r2": -0.029,
+      "rmse": 12.98
+    },
+    {
+      "experiment": "Minus Land-Use & Commercial POIs",
+      "n_features": 22,
+      "spatial_cv_r2": 0.8756,
+      "delta_r2": -0.0364,
+      "rmse": 13.38
+    },
+    {
+      "experiment": "Minus Socio-Demographics & EV Propensity",
+      "n_features": 28,
+      "spatial_cv_r2": 0.9015,
+      "delta_r2": -0.0105,
+      "rmse": 11.91
+    },
+    {
+      "experiment": "Minus Parking & Site Specs",
+      "n_features": 30,
+      "spatial_cv_r2": 0.8613,
+      "delta_r2": -0.0507,
+      "rmse": 14.13
+    },
+    {
+      "experiment": "Minus Engineered Interaction Features",
+      "n_features": 29,
+      "spatial_cv_r2": 0.9085,
+      "delta_r2": -0.0035,
+      "rmse": 11.48
+    }
+  ],
+  "pred_vs_actual": [
+    {
+      "site_id": "ISB_01",
+      "name": "Centaurus Mall Blue Area",
+      "is_flagship": 1,
+      "daily_charging_sessions": 169.6,
+      "oof_pred": 182.11,
+      "residual": -12.51,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "ISB_02",
+      "name": "Beverly Centre Blue Area F-6",
+      "is_flagship": 1,
+      "daily_charging_sessions": 173.5,
+      "oof_pred": 171.22,
+      "residual": 2.28,
+      "cluster_archetype": "Commercial & Mall Dwell Hub"
+    },
+    {
+      "site_id": "ISB_03",
+      "name": "F-7 Jinnah Super Markaz",
+      "is_flagship": 1,
+      "daily_charging_sessions": 157.0,
+      "oof_pred": 147.09,
+      "residual": 9.91,
+      "cluster_archetype": "Commercial & Mall Dwell Hub"
+    },
+    {
+      "site_id": "ISB_04",
+      "name": "F-6 Super Market Markaz",
+      "is_flagship": 1,
+      "daily_charging_sessions": 143.7,
+      "oof_pred": 135.15,
+      "residual": 8.55,
+      "cluster_archetype": "Commercial & Mall Dwell Hub"
+    },
+    {
+      "site_id": "ISB_05",
+      "name": "F-10 Markaz Central Plaza",
+      "is_flagship": 1,
+      "daily_charging_sessions": 175.6,
+      "oof_pred": 168.89,
+      "residual": 6.71,
+      "cluster_archetype": "Commercial & Mall Dwell Hub"
+    },
+    {
+      "site_id": "ISB_06",
+      "name": "F-11 Markaz Commercial",
+      "is_flagship": 1,
+      "daily_charging_sessions": 98.8,
+      "oof_pred": 95.91,
+      "residual": 2.89,
+      "cluster_archetype": "Institutional & Workplace Zone"
+    },
+    {
+      "site_id": "ISB_07",
+      "name": "G-9 Karachi Company Markaz",
+      "is_flagship": 1,
+      "daily_charging_sessions": 173.4,
+      "oof_pred": 160.64,
+      "residual": 12.76,
+      "cluster_archetype": "Commercial & Mall Dwell Hub"
+    },
+    {
+      "site_id": "ISB_08",
+      "name": "G-11 Markaz Commercial",
+      "is_flagship": 1,
+      "daily_charging_sessions": 168.2,
+      "oof_pred": 164.27,
+      "residual": 3.93,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "ISB_09",
+      "name": "I-8 Markaz Executive Strip",
+      "is_flagship": 1,
+      "daily_charging_sessions": 185.7,
+      "oof_pred": 162.19,
+      "residual": 23.51,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "ISB_10",
+      "name": "I-9 Industrial & Tech Park",
+      "is_flagship": 1,
+      "daily_charging_sessions": 141.7,
+      "oof_pred": 123.9,
+      "residual": 17.8,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "ISB_11",
+      "name": "I-10 Markaz Commercial",
+      "is_flagship": 1,
+      "daily_charging_sessions": 110.6,
+      "oof_pred": 105.84,
+      "residual": 4.76,
+      "cluster_archetype": "Institutional & Workplace Zone"
+    },
+    {
+      "site_id": "ISB_12",
+      "name": "Zero Point Interchange Hub",
+      "is_flagship": 1,
+      "daily_charging_sessions": 194.4,
+      "oof_pred": 188.01,
+      "residual": 6.39,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "ISB_13",
+      "name": "Faizabad Multimodal Terminal",
+      "is_flagship": 1,
+      "daily_charging_sessions": 212.6,
+      "oof_pred": 198.09,
+      "residual": 14.51,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "ISB_14",
+      "name": "NUST H-12 Research & Tech Gate",
+      "is_flagship": 1,
+      "daily_charging_sessions": 99.6,
+      "oof_pred": 103.46,
+      "residual": -3.86,
+      "cluster_archetype": "Institutional & Workplace Zone"
+    },
+    {
+      "site_id": "ISB_15",
+      "name": "PIMS Medical Complex G-8",
+      "is_flagship": 1,
+      "daily_charging_sessions": 127.8,
+      "oof_pred": 128.98,
+      "residual": -1.18,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "ISB_16",
+      "name": "Shifa International H-8",
+      "is_flagship": 1,
+      "daily_charging_sessions": 168.1,
+      "oof_pred": 152.47,
+      "residual": 15.63,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "ISB_17",
+      "name": "Srinagar Hwy Parco Plaza G-13",
+      "is_flagship": 1,
+      "daily_charging_sessions": 122.9,
+      "oof_pred": 139.28,
+      "residual": -16.38,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "ISB_18",
+      "name": "Expressway PSO Service Khanna",
+      "is_flagship": 1,
+      "daily_charging_sessions": 158.7,
+      "oof_pred": 147.17,
+      "residual": 11.53,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "ISB_19",
+      "name": "Koral Chowk Gateway Plaza",
+      "is_flagship": 1,
+      "daily_charging_sessions": 155.3,
+      "oof_pred": 147.34,
+      "residual": 7.96,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "ISB_20",
+      "name": "Gulberg Greens Civic Markaz",
+      "is_flagship": 1,
+      "daily_charging_sessions": 171.3,
+      "oof_pred": 179.46,
+      "residual": -8.16,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "ISB_21",
+      "name": "Giga Mall WTC DHA Phase-2",
+      "is_flagship": 1,
+      "daily_charging_sessions": 178.4,
+      "oof_pred": 177.21,
+      "residual": 1.19,
+      "cluster_archetype": "Commercial & Mall Dwell Hub"
+    },
+    {
+      "site_id": "ISB_22",
+      "name": "DHA Phase-2 Central Boulevard",
+      "is_flagship": 1,
+      "daily_charging_sessions": 201.3,
+      "oof_pred": 173.13,
+      "residual": 28.17,
+      "cluster_archetype": "Commercial & Mall Dwell Hub"
+    },
+    {
+      "site_id": "ISB_23",
+      "name": "E-11 Northern Commercial Strip",
+      "is_flagship": 1,
+      "daily_charging_sessions": 24.2,
+      "oof_pred": 41.72,
+      "residual": -17.52,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "ISB_24",
+      "name": "Safa Gold Mall F-7",
+      "is_flagship": 1,
+      "daily_charging_sessions": 162.2,
+      "oof_pred": 146.61,
+      "residual": 15.59,
+      "cluster_archetype": "Commercial & Mall Dwell Hub"
+    },
+    {
+      "site_id": "ISB_25",
+      "name": "Islamabad Club / Serena Gate",
+      "is_flagship": 1,
+      "daily_charging_sessions": 142.0,
+      "oof_pred": 141.35,
+      "residual": 0.65,
+      "cluster_archetype": "Commercial & Mall Dwell Hub"
+    },
+    {
+      "site_id": "RWP_01",
+      "name": "Saddar Bank Road CBD Core",
+      "is_flagship": 1,
+      "daily_charging_sessions": 184.5,
+      "oof_pred": 179.27,
+      "residual": 5.23,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "RWP_02",
+      "name": "Saddar Metro Bus Terminal",
+      "is_flagship": 1,
+      "daily_charging_sessions": 134.6,
+      "oof_pred": 131.0,
+      "residual": 3.6,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "RWP_03",
+      "name": "Chandni Chowk Commercial Flyover",
+      "is_flagship": 1,
+      "daily_charging_sessions": 148.5,
+      "oof_pred": 178.17,
+      "residual": -29.67,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "RWP_04",
+      "name": "Shamsabad Metro Park & Ride",
+      "is_flagship": 1,
+      "daily_charging_sessions": 221.6,
+      "oof_pred": 197.99,
+      "residual": 23.61,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "RWP_05",
+      "name": "Pirwadhai Inter-City Terminal",
+      "is_flagship": 1,
+      "daily_charging_sessions": 189.8,
+      "oof_pred": 181.29,
+      "residual": 8.51,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "RWP_06",
+      "name": "Peshawar Rd Koh-e-Noor Plaza",
+      "is_flagship": 1,
+      "daily_charging_sessions": 141.1,
+      "oof_pred": 142.5,
+      "residual": -1.4,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "RWP_07",
+      "name": "Rawalpindi Railway Junction",
+      "is_flagship": 1,
+      "daily_charging_sessions": 155.4,
+      "oof_pred": 158.34,
+      "residual": -2.94,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "RWP_08",
+      "name": "Bahria Town Ph-4 Civic Centre",
+      "is_flagship": 1,
+      "daily_charging_sessions": 153.1,
+      "oof_pred": 160.53,
+      "residual": -7.43,
+      "cluster_archetype": "Commercial & Mall Dwell Hub"
+    },
+    {
+      "site_id": "RWP_09",
+      "name": "Bahria Town Ph-7 Food & Retail",
+      "is_flagship": 1,
+      "daily_charging_sessions": 156.7,
+      "oof_pred": 149.06,
+      "residual": 7.64,
+      "cluster_archetype": "Commercial & Mall Dwell Hub"
+    },
+    {
+      "site_id": "RWP_10",
+      "name": "Chaklala Scheme-3 Market",
+      "is_flagship": 1,
+      "daily_charging_sessions": 87.7,
+      "oof_pred": 114.71,
+      "residual": -27.01,
+      "cluster_archetype": "Institutional & Workplace Zone"
+    },
+    {
+      "site_id": "RWP_11",
+      "name": "Westridge Peshawar Rd Fuel Hub",
+      "is_flagship": 1,
+      "daily_charging_sessions": 92.6,
+      "oof_pred": 95.0,
+      "residual": -2.4,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "RWP_12",
+      "name": "PWD Main Commercial Boulevard",
+      "is_flagship": 1,
+      "daily_charging_sessions": 126.2,
+      "oof_pred": 130.88,
+      "residual": -4.68,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "RWP_13",
+      "name": "Bahria Ph-8 Business Square",
+      "is_flagship": 1,
+      "daily_charging_sessions": 91.8,
+      "oof_pred": 93.16,
+      "residual": -1.36,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "RWP_14",
+      "name": "Rawat T-Chowk GT/Expressway Hub",
+      "is_flagship": 1,
+      "daily_charging_sessions": 182.6,
+      "oof_pred": 179.93,
+      "residual": 2.67,
+      "cluster_archetype": "Commercial & Mall Dwell Hub"
+    },
+    {
+      "site_id": "RWP_15",
+      "name": "Liaquat Bagh Metro & Retail",
+      "is_flagship": 1,
+      "daily_charging_sessions": 174.2,
+      "oof_pred": 167.36,
+      "residual": 6.84,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_0527",
+      "name": "DHA Phase-2 Micro-Zone 0527",
+      "is_flagship": 0,
+      "daily_charging_sessions": 117.9,
+      "oof_pred": 138.46,
+      "residual": -20.56,
+      "cluster_archetype": "Commercial & Mall Dwell Hub"
+    },
+    {
+      "site_id": "MZ_0355",
+      "name": "H-8 Micro-Zone 0355",
+      "is_flagship": 0,
+      "daily_charging_sessions": 47.0,
+      "oof_pred": 43.52,
+      "residual": 3.48,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_0169",
+      "name": "Blue Area Micro-Zone 0169",
+      "is_flagship": 0,
+      "daily_charging_sessions": 141.6,
+      "oof_pred": 132.81,
+      "residual": 8.79,
+      "cluster_archetype": "Commercial & Mall Dwell Hub"
+    },
+    {
+      "site_id": "MZ_0136",
+      "name": "Murree Rd Micro-Zone 0136",
+      "is_flagship": 0,
+      "daily_charging_sessions": 127.3,
+      "oof_pred": 116.55,
+      "residual": 10.75,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_0938",
+      "name": "Bahria Town Ph 1-8 Micro-Zone 0938",
+      "is_flagship": 0,
+      "daily_charging_sessions": 30.2,
+      "oof_pred": 45.11,
+      "residual": -14.91,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_1545",
+      "name": "H-8 Micro-Zone 1545",
+      "is_flagship": 0,
+      "daily_charging_sessions": 87.4,
+      "oof_pred": 93.49,
+      "residual": -6.09,
+      "cluster_archetype": "Institutional & Workplace Zone"
+    },
+    {
+      "site_id": "MZ_1254",
+      "name": "Gulberg Micro-Zone 1254",
+      "is_flagship": 0,
+      "daily_charging_sessions": 45.9,
+      "oof_pred": 54.26,
+      "residual": -8.36,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_0238",
+      "name": "Bahria Town Ph 1-8 Micro-Zone 0238",
+      "is_flagship": 0,
+      "daily_charging_sessions": 90.6,
+      "oof_pred": 91.21,
+      "residual": -0.61,
+      "cluster_archetype": "Commercial & Mall Dwell Hub"
+    },
+    {
+      "site_id": "MZ_0479",
+      "name": "G-6 Micro-Zone 0479",
+      "is_flagship": 0,
+      "daily_charging_sessions": 119.3,
+      "oof_pred": 131.67,
+      "residual": -12.37,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_0651",
+      "name": "Expressway Khanna-Koral Micro-Zone 0651",
+      "is_flagship": 0,
+      "daily_charging_sessions": 107.1,
+      "oof_pred": 107.76,
+      "residual": -0.66,
+      "cluster_archetype": "Institutional & Workplace Zone"
+    },
+    {
+      "site_id": "MZ_0515",
+      "name": "Saddar Micro-Zone 0515",
+      "is_flagship": 0,
+      "daily_charging_sessions": 138.4,
+      "oof_pred": 135.76,
+      "residual": 2.64,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_1104",
+      "name": "Pirwadhai Micro-Zone 1104",
+      "is_flagship": 0,
+      "daily_charging_sessions": 70.7,
+      "oof_pred": 73.22,
+      "residual": -2.52,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_0969",
+      "name": "G-6 Micro-Zone 0969",
+      "is_flagship": 0,
+      "daily_charging_sessions": 60.9,
+      "oof_pred": 53.55,
+      "residual": 7.35,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_1570",
+      "name": "F-8 Micro-Zone 1570",
+      "is_flagship": 0,
+      "daily_charging_sessions": 46.1,
+      "oof_pred": 52.44,
+      "residual": -6.34,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_0585",
+      "name": "Saddar Micro-Zone 0585",
+      "is_flagship": 0,
+      "daily_charging_sessions": 120.7,
+      "oof_pred": 116.99,
+      "residual": 3.71,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_0066",
+      "name": "Murree Rd Micro-Zone 0066",
+      "is_flagship": 0,
+      "daily_charging_sessions": 177.3,
+      "oof_pred": 157.89,
+      "residual": 19.41,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_0031",
+      "name": "G-6 Micro-Zone 0031",
+      "is_flagship": 0,
+      "daily_charging_sessions": 55.5,
+      "oof_pred": 47.83,
+      "residual": 7.67,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_0905",
+      "name": "DHA Phase-2 Micro-Zone 0905",
+      "is_flagship": 0,
+      "daily_charging_sessions": 159.7,
+      "oof_pred": 158.82,
+      "residual": 0.88,
+      "cluster_archetype": "Commercial & Mall Dwell Hub"
+    },
+    {
+      "site_id": "MZ_0368",
+      "name": "G-10 Micro-Zone 0368",
+      "is_flagship": 0,
+      "daily_charging_sessions": 69.9,
+      "oof_pred": 70.03,
+      "residual": -0.13,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_1135",
+      "name": "Blue Area Micro-Zone 1135",
+      "is_flagship": 0,
+      "daily_charging_sessions": 97.8,
+      "oof_pred": 99.34,
+      "residual": -1.54,
+      "cluster_archetype": "Commercial & Mall Dwell Hub"
+    },
+    {
+      "site_id": "MZ_1488",
+      "name": "G-10 Micro-Zone 1488",
+      "is_flagship": 0,
+      "daily_charging_sessions": 41.6,
+      "oof_pred": 35.22,
+      "residual": 6.38,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_0486",
+      "name": "Murree Rd Micro-Zone 0486",
+      "is_flagship": 0,
+      "daily_charging_sessions": 173.5,
+      "oof_pred": 163.93,
+      "residual": 9.57,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_1549",
+      "name": "DHA Phase-2 Micro-Zone 1549",
+      "is_flagship": 0,
+      "daily_charging_sessions": 116.3,
+      "oof_pred": 102.84,
+      "residual": 13.46,
+      "cluster_archetype": "Institutional & Workplace Zone"
+    },
+    {
+      "site_id": "MZ_0375",
+      "name": "Saddar Micro-Zone 0375",
+      "is_flagship": 0,
+      "daily_charging_sessions": 196.6,
+      "oof_pred": 175.96,
+      "residual": 20.64,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_0030",
+      "name": "F-8 Micro-Zone 0030",
+      "is_flagship": 0,
+      "daily_charging_sessions": 174.6,
+      "oof_pred": 148.36,
+      "residual": 26.24,
+      "cluster_archetype": "Commercial & Mall Dwell Hub"
+    },
+    {
+      "site_id": "MZ_1143",
+      "name": "DHA Phase-2 Micro-Zone 1143",
+      "is_flagship": 0,
+      "daily_charging_sessions": 70.4,
+      "oof_pred": 85.11,
+      "residual": -14.71,
+      "cluster_archetype": "Institutional & Workplace Zone"
+    },
+    {
+      "site_id": "MZ_0959",
+      "name": "Expressway Khanna-Koral Micro-Zone 0959",
+      "is_flagship": 0,
+      "daily_charging_sessions": 151.1,
+      "oof_pred": 154.89,
+      "residual": -3.79,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_1467",
+      "name": "Saddar Micro-Zone 1467",
+      "is_flagship": 0,
+      "daily_charging_sessions": 158.7,
+      "oof_pred": 148.05,
+      "residual": 10.65,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_0333",
+      "name": "Saddar Micro-Zone 0333",
+      "is_flagship": 0,
+      "daily_charging_sessions": 133.9,
+      "oof_pred": 120.21,
+      "residual": 13.69,
+      "cluster_archetype": "Institutional & Workplace Zone"
+    },
+    {
+      "site_id": "MZ_0713",
+      "name": "Chaklala Micro-Zone 0713",
+      "is_flagship": 0,
+      "daily_charging_sessions": 127.3,
+      "oof_pred": 126.62,
+      "residual": 0.68,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_0071",
+      "name": "Blue Area Micro-Zone 0071",
+      "is_flagship": 0,
+      "daily_charging_sessions": 146.0,
+      "oof_pred": 143.31,
+      "residual": 2.69,
+      "cluster_archetype": "Commercial & Mall Dwell Hub"
+    },
+    {
+      "site_id": "MZ_0290",
+      "name": "Murree Rd Micro-Zone 0290",
+      "is_flagship": 0,
+      "daily_charging_sessions": 56.2,
+      "oof_pred": 52.13,
+      "residual": 4.07,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_0988",
+      "name": "Gulberg Micro-Zone 0988",
+      "is_flagship": 0,
+      "daily_charging_sessions": 141.6,
+      "oof_pred": 138.73,
+      "residual": 2.87,
+      "cluster_archetype": "Institutional & Workplace Zone"
+    },
+    {
+      "site_id": "MZ_1527",
+      "name": "Blue Area Micro-Zone 1527",
+      "is_flagship": 0,
+      "daily_charging_sessions": 78.2,
+      "oof_pred": 68.32,
+      "residual": 9.88,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_0417",
+      "name": "Saddar Micro-Zone 0417",
+      "is_flagship": 0,
+      "daily_charging_sessions": 143.5,
+      "oof_pred": 150.84,
+      "residual": -7.34,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_1088",
+      "name": "Murree Rd Micro-Zone 1088",
+      "is_flagship": 0,
+      "daily_charging_sessions": 153.0,
+      "oof_pred": 163.51,
+      "residual": -10.51,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_0325",
+      "name": "G-6 Micro-Zone 0325",
+      "is_flagship": 0,
+      "daily_charging_sessions": 72.7,
+      "oof_pred": 68.49,
+      "residual": 4.21,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_0618",
+      "name": "F-8 Micro-Zone 0618",
+      "is_flagship": 0,
+      "daily_charging_sessions": 107.8,
+      "oof_pred": 117.85,
+      "residual": -10.05,
+      "cluster_archetype": "Commercial & Mall Dwell Hub"
+    },
+    {
+      "site_id": "MZ_0381",
+      "name": "G-6 Micro-Zone 0381",
+      "is_flagship": 0,
+      "daily_charging_sessions": 103.8,
+      "oof_pred": 105.2,
+      "residual": -1.4,
+      "cluster_archetype": "Institutional & Workplace Zone"
+    },
+    {
+      "site_id": "MZ_0174",
+      "name": "I-8 Micro-Zone 0174",
+      "is_flagship": 0,
+      "daily_charging_sessions": 171.5,
+      "oof_pred": 168.65,
+      "residual": 2.85,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_0635",
+      "name": "H-8 Micro-Zone 0635",
+      "is_flagship": 0,
+      "daily_charging_sessions": 101.7,
+      "oof_pred": 117.84,
+      "residual": -16.14,
+      "cluster_archetype": "Commercial & Mall Dwell Hub"
+    },
+    {
+      "site_id": "MZ_0702",
+      "name": "F-8 Micro-Zone 0702",
+      "is_flagship": 0,
+      "daily_charging_sessions": 150.5,
+      "oof_pred": 157.93,
+      "residual": -7.43,
+      "cluster_archetype": "Commercial & Mall Dwell Hub"
+    },
+    {
+      "site_id": "MZ_1522",
+      "name": "Murree Rd Micro-Zone 1522",
+      "is_flagship": 0,
+      "daily_charging_sessions": 171.3,
+      "oof_pred": 166.3,
+      "residual": 5.0,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_0024",
+      "name": "Murree Rd Micro-Zone 0024",
+      "is_flagship": 0,
+      "daily_charging_sessions": 124.8,
+      "oof_pred": 135.78,
+      "residual": -10.98,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_1524",
+      "name": "Pirwadhai Micro-Zone 1524",
+      "is_flagship": 0,
+      "daily_charging_sessions": 115.5,
+      "oof_pred": 118.29,
+      "residual": -2.79,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_0033",
+      "name": "H-8 Micro-Zone 0033",
+      "is_flagship": 0,
+      "daily_charging_sessions": 146.9,
+      "oof_pred": 140.05,
+      "residual": 6.85,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_0567",
+      "name": "Expressway Khanna-Koral Micro-Zone 0567",
+      "is_flagship": 0,
+      "daily_charging_sessions": 144.7,
+      "oof_pred": 156.47,
+      "residual": -11.77,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_0100",
+      "name": "F-8 Micro-Zone 0100",
+      "is_flagship": 0,
+      "daily_charging_sessions": 101.7,
+      "oof_pred": 98.33,
+      "residual": 3.37,
+      "cluster_archetype": "Commercial & Mall Dwell Hub"
+    },
+    {
+      "site_id": "MZ_0519",
+      "name": "Blue Area Micro-Zone 0519",
+      "is_flagship": 0,
+      "daily_charging_sessions": 152.1,
+      "oof_pred": 161.64,
+      "residual": -9.54,
+      "cluster_archetype": "Commercial & Mall Dwell Hub"
+    },
+    {
+      "site_id": "MZ_1188",
+      "name": "Pirwadhai Micro-Zone 1188",
+      "is_flagship": 0,
+      "daily_charging_sessions": 81.0,
+      "oof_pred": 92.16,
+      "residual": -11.16,
+      "cluster_archetype": "Institutional & Workplace Zone"
+    },
+    {
+      "site_id": "MZ_1353",
+      "name": "DHA Phase-2 Micro-Zone 1353",
+      "is_flagship": 0,
+      "daily_charging_sessions": 97.1,
+      "oof_pred": 94.49,
+      "residual": 2.61,
+      "cluster_archetype": "Institutional & Workplace Zone"
+    },
+    {
+      "site_id": "MZ_1176",
+      "name": "Bahria Town Ph 1-8 Micro-Zone 1176",
+      "is_flagship": 0,
+      "daily_charging_sessions": 50.1,
+      "oof_pred": 47.8,
+      "residual": 2.3,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_0808",
+      "name": "Murree Rd Micro-Zone 0808",
+      "is_flagship": 0,
+      "daily_charging_sessions": 143.5,
+      "oof_pred": 141.53,
+      "residual": 1.97,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_0395",
+      "name": "G-6 Micro-Zone 0395",
+      "is_flagship": 0,
+      "daily_charging_sessions": 63.8,
+      "oof_pred": 57.49,
+      "residual": 6.31,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_1396",
+      "name": "Murree Rd Micro-Zone 1396",
+      "is_flagship": 0,
+      "daily_charging_sessions": 188.3,
+      "oof_pred": 173.79,
+      "residual": 14.51,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_1453",
+      "name": "Saddar Micro-Zone 1453",
+      "is_flagship": 0,
+      "daily_charging_sessions": 91.9,
+      "oof_pred": 107.92,
+      "residual": -16.02,
+      "cluster_archetype": "Institutional & Workplace Zone"
+    },
+    {
+      "site_id": "MZ_0353",
+      "name": "G-6 Micro-Zone 0353",
+      "is_flagship": 0,
+      "daily_charging_sessions": 108.1,
+      "oof_pred": 105.04,
+      "residual": 3.06,
+      "cluster_archetype": "Institutional & Workplace Zone"
+    },
+    {
+      "site_id": "MZ_0571",
+      "name": "Saddar Micro-Zone 0571",
+      "is_flagship": 0,
+      "daily_charging_sessions": 154.4,
+      "oof_pred": 143.66,
+      "residual": 10.74,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_0416",
+      "name": "Murree Rd Micro-Zone 0416",
+      "is_flagship": 0,
+      "daily_charging_sessions": 126.1,
+      "oof_pred": 100.73,
+      "residual": 25.37,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_0612",
+      "name": "Murree Rd Micro-Zone 0612",
+      "is_flagship": 0,
+      "daily_charging_sessions": 145.2,
+      "oof_pred": 149.86,
+      "residual": -4.66,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_0301",
+      "name": "Expressway Khanna-Koral Micro-Zone 0301",
+      "is_flagship": 0,
+      "daily_charging_sessions": 95.7,
+      "oof_pred": 81.37,
+      "residual": 14.33,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_0070",
+      "name": "Bahria Town Ph 1-8 Micro-Zone 0070",
+      "is_flagship": 0,
+      "daily_charging_sessions": 99.2,
+      "oof_pred": 99.64,
+      "residual": -0.44,
+      "cluster_archetype": "Institutional & Workplace Zone"
+    },
+    {
+      "site_id": "MZ_1494",
+      "name": "Murree Rd Micro-Zone 1494",
+      "is_flagship": 0,
+      "daily_charging_sessions": 92.6,
+      "oof_pred": 88.7,
+      "residual": 3.9,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_1037",
+      "name": "Blue Area Micro-Zone 1037",
+      "is_flagship": 0,
+      "daily_charging_sessions": 187.0,
+      "oof_pred": 178.91,
+      "residual": 8.09,
+      "cluster_archetype": "Commercial & Mall Dwell Hub"
+    },
+    {
+      "site_id": "MZ_0783",
+      "name": "Chaklala Micro-Zone 0783",
+      "is_flagship": 0,
+      "daily_charging_sessions": 75.4,
+      "oof_pred": 82.37,
+      "residual": -6.97,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_0060",
+      "name": "G-10 Micro-Zone 0060",
+      "is_flagship": 0,
+      "daily_charging_sessions": 112.6,
+      "oof_pred": 116.92,
+      "residual": -4.32,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_0637",
+      "name": "Expressway Khanna-Koral Micro-Zone 0637",
+      "is_flagship": 0,
+      "daily_charging_sessions": 115.6,
+      "oof_pred": 108.82,
+      "residual": 6.78,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_1019",
+      "name": "Saddar Micro-Zone 1019",
+      "is_flagship": 0,
+      "daily_charging_sessions": 124.7,
+      "oof_pred": 110.43,
+      "residual": 14.27,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_0760",
+      "name": "G-10 Micro-Zone 0760",
+      "is_flagship": 0,
+      "daily_charging_sessions": 62.7,
+      "oof_pred": 44.71,
+      "residual": 17.99,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_0678",
+      "name": "I-8 Micro-Zone 0678",
+      "is_flagship": 0,
+      "daily_charging_sessions": 152.7,
+      "oof_pred": 139.79,
+      "residual": 12.91,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_1293",
+      "name": "H-8 Micro-Zone 1293",
+      "is_flagship": 0,
+      "daily_charging_sessions": 36.6,
+      "oof_pred": 48.62,
+      "residual": -12.02,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_0528",
+      "name": "Murree Rd Micro-Zone 0528",
+      "is_flagship": 0,
+      "daily_charging_sessions": 156.9,
+      "oof_pred": 151.16,
+      "residual": 5.74,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_1554",
+      "name": "Bahria Town Ph 1-8 Micro-Zone 1554",
+      "is_flagship": 0,
+      "daily_charging_sessions": 86.8,
+      "oof_pred": 84.99,
+      "residual": 1.81,
+      "cluster_archetype": "Institutional & Workplace Zone"
+    },
+    {
+      "site_id": "MZ_0818",
+      "name": "I-8 Micro-Zone 0818",
+      "is_flagship": 0,
+      "daily_charging_sessions": 52.4,
+      "oof_pred": 48.76,
+      "residual": 3.64,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_0245",
+      "name": "Expressway Khanna-Koral Micro-Zone 0245",
+      "is_flagship": 0,
+      "daily_charging_sessions": 107.0,
+      "oof_pred": 133.32,
+      "residual": -26.32,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_1044",
+      "name": "Gulberg Micro-Zone 1044",
+      "is_flagship": 0,
+      "daily_charging_sessions": 163.3,
+      "oof_pred": 157.04,
+      "residual": 6.26,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_1411",
+      "name": "Saddar Micro-Zone 1411",
+      "is_flagship": 0,
+      "daily_charging_sessions": 128.2,
+      "oof_pred": 133.68,
+      "residual": -5.48,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_1074",
+      "name": "Murree Rd Micro-Zone 1074",
+      "is_flagship": 0,
+      "daily_charging_sessions": 167.8,
+      "oof_pred": 154.01,
+      "residual": 13.79,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_1463",
+      "name": "Expressway Khanna-Koral Micro-Zone 1463",
+      "is_flagship": 0,
+      "daily_charging_sessions": 143.4,
+      "oof_pred": 146.51,
+      "residual": -3.11,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_1430",
+      "name": "F-8 Micro-Zone 1430",
+      "is_flagship": 0,
+      "daily_charging_sessions": 28.8,
+      "oof_pred": 30.86,
+      "residual": -2.06,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_1206",
+      "name": "F-8 Micro-Zone 1206",
+      "is_flagship": 0,
+      "daily_charging_sessions": 103.1,
+      "oof_pred": 97.98,
+      "residual": 5.12,
+      "cluster_archetype": "Commercial & Mall Dwell Hub"
+    },
+    {
+      "site_id": "MZ_1108",
+      "name": "F-8 Micro-Zone 1108",
+      "is_flagship": 0,
+      "daily_charging_sessions": 63.0,
+      "oof_pred": 55.77,
+      "residual": 7.23,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_1399",
+      "name": "Chaklala Micro-Zone 1399",
+      "is_flagship": 0,
+      "daily_charging_sessions": 106.7,
+      "oof_pred": 109.79,
+      "residual": -3.09,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_0536",
+      "name": "G-10 Micro-Zone 0536",
+      "is_flagship": 0,
+      "daily_charging_sessions": 105.7,
+      "oof_pred": 100.8,
+      "residual": 4.9,
+      "cluster_archetype": "Institutional & Workplace Zone"
+    },
+    {
+      "site_id": "MZ_1568",
+      "name": "Bahria Town Ph 1-8 Micro-Zone 1568",
+      "is_flagship": 0,
+      "daily_charging_sessions": 102.6,
+      "oof_pred": 123.58,
+      "residual": -20.98,
+      "cluster_archetype": "Commercial & Mall Dwell Hub"
+    },
+    {
+      "site_id": "MZ_1304",
+      "name": "F-8 Micro-Zone 1304",
+      "is_flagship": 0,
+      "daily_charging_sessions": 116.3,
+      "oof_pred": 110.24,
+      "residual": 6.06,
+      "cluster_archetype": "Commercial & Mall Dwell Hub"
+    },
+    {
+      "site_id": "MZ_0299",
+      "name": "H-8 Micro-Zone 0299",
+      "is_flagship": 0,
+      "daily_charging_sessions": 118.3,
+      "oof_pred": 125.25,
+      "residual": -6.95,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_0765",
+      "name": "DHA Phase-2 Micro-Zone 0765",
+      "is_flagship": 0,
+      "daily_charging_sessions": 93.2,
+      "oof_pred": 97.32,
+      "residual": -4.12,
+      "cluster_archetype": "Commercial & Mall Dwell Hub"
+    },
+    {
+      "site_id": "MZ_0345",
+      "name": "DHA Phase-2 Micro-Zone 0345",
+      "is_flagship": 0,
+      "daily_charging_sessions": 115.6,
+      "oof_pred": 125.79,
+      "residual": -10.19,
+      "cluster_archetype": "Commercial & Mall Dwell Hub"
+    },
+    {
+      "site_id": "MZ_0531",
+      "name": "Chaklala Micro-Zone 0531",
+      "is_flagship": 0,
+      "daily_charging_sessions": 100.6,
+      "oof_pred": 122.44,
+      "residual": -21.84,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_1085",
+      "name": "Expressway Khanna-Koral Micro-Zone 1085",
+      "is_flagship": 0,
+      "daily_charging_sessions": 24.1,
+      "oof_pred": 41.8,
+      "residual": -17.7,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_0535",
+      "name": "G-6 Micro-Zone 0535",
+      "is_flagship": 0,
+      "daily_charging_sessions": 133.6,
+      "oof_pred": 115.63,
+      "residual": 17.97,
+      "cluster_archetype": "Institutional & Workplace Zone"
+    },
+    {
+      "site_id": "MZ_1286",
+      "name": "Pirwadhai Micro-Zone 1286",
+      "is_flagship": 0,
+      "daily_charging_sessions": 142.2,
+      "oof_pred": 122.94,
+      "residual": 19.26,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_0472",
+      "name": "Murree Rd Micro-Zone 0472",
+      "is_flagship": 0,
+      "daily_charging_sessions": 47.8,
+      "oof_pred": 58.3,
+      "residual": -10.5,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_0611",
+      "name": "DHA Phase-2 Micro-Zone 0611",
+      "is_flagship": 0,
+      "daily_charging_sessions": 167.9,
+      "oof_pred": 167.62,
+      "residual": 0.28,
+      "cluster_archetype": "Commercial & Mall Dwell Hub"
+    },
+    {
+      "site_id": "MZ_0186",
+      "name": "G-10 Micro-Zone 0186",
+      "is_flagship": 0,
+      "daily_charging_sessions": 122.8,
+      "oof_pred": 110.14,
+      "residual": 12.66,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_0708",
+      "name": "Gulberg Micro-Zone 0708",
+      "is_flagship": 0,
+      "daily_charging_sessions": 128.7,
+      "oof_pred": 112.8,
+      "residual": 15.9,
+      "cluster_archetype": "Institutional & Workplace Zone"
+    },
+    {
+      "site_id": "MZ_0050",
+      "name": "Gulberg Micro-Zone 0050",
+      "is_flagship": 0,
+      "daily_charging_sessions": 124.0,
+      "oof_pred": 128.55,
+      "residual": -4.55,
+      "cluster_archetype": "Institutional & Workplace Zone"
+    },
+    {
+      "site_id": "MZ_1115",
+      "name": "DHA Phase-2 Micro-Zone 1115",
+      "is_flagship": 0,
+      "daily_charging_sessions": 98.6,
+      "oof_pred": 96.03,
+      "residual": 2.57,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_0819",
+      "name": "Expressway Khanna-Koral Micro-Zone 0819",
+      "is_flagship": 0,
+      "daily_charging_sessions": 97.9,
+      "oof_pred": 81.92,
+      "residual": 15.98,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_0125",
+      "name": "Chaklala Micro-Zone 0125",
+      "is_flagship": 0,
+      "daily_charging_sessions": 108.3,
+      "oof_pred": 112.62,
+      "residual": -4.32,
+      "cluster_archetype": "Institutional & Workplace Zone"
+    },
+    {
+      "site_id": "MZ_0904",
+      "name": "Gulberg Micro-Zone 0904",
+      "is_flagship": 0,
+      "daily_charging_sessions": 90.6,
+      "oof_pred": 106.68,
+      "residual": -16.08,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_0340",
+      "name": "G-10 Micro-Zone 0340",
+      "is_flagship": 0,
+      "daily_charging_sessions": 136.8,
+      "oof_pred": 126.36,
+      "residual": 10.44,
+      "cluster_archetype": "Institutional & Workplace Zone"
+    },
+    {
+      "site_id": "MZ_0835",
+      "name": "DHA Phase-2 Micro-Zone 0835",
+      "is_flagship": 0,
+      "daily_charging_sessions": 118.7,
+      "oof_pred": 123.69,
+      "residual": -4.99,
+      "cluster_archetype": "Commercial & Mall Dwell Hub"
+    },
+    {
+      "site_id": "MZ_0908",
+      "name": "Pirwadhai Micro-Zone 0908",
+      "is_flagship": 0,
+      "daily_charging_sessions": 152.5,
+      "oof_pred": 147.06,
+      "residual": 5.44,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_0310",
+      "name": "F-8 Micro-Zone 0310",
+      "is_flagship": 0,
+      "daily_charging_sessions": 94.7,
+      "oof_pred": 82.43,
+      "residual": 12.27,
+      "cluster_archetype": "Institutional & Workplace Zone"
+    },
+    {
+      "site_id": "MZ_0367",
+      "name": "G-6 Micro-Zone 0367",
+      "is_flagship": 0,
+      "daily_charging_sessions": 160.0,
+      "oof_pred": 155.33,
+      "residual": 4.67,
+      "cluster_archetype": "Commercial & Mall Dwell Hub"
+    },
+    {
+      "site_id": "MZ_0362",
+      "name": "Pirwadhai Micro-Zone 0362",
+      "is_flagship": 0,
+      "daily_charging_sessions": 51.4,
+      "oof_pred": 49.76,
+      "residual": 1.64,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_0602",
+      "name": "Bahria Town Ph 1-8 Micro-Zone 0602",
+      "is_flagship": 0,
+      "daily_charging_sessions": 75.8,
+      "oof_pred": 99.27,
+      "residual": -23.47,
+      "cluster_archetype": "Institutional & Workplace Zone"
+    },
+    {
+      "site_id": "MZ_1178",
+      "name": "F-8 Micro-Zone 1178",
+      "is_flagship": 0,
+      "daily_charging_sessions": 138.0,
+      "oof_pred": 152.09,
+      "residual": -14.09,
+      "cluster_archetype": "Commercial & Mall Dwell Hub"
+    },
+    {
+      "site_id": "MZ_1406",
+      "name": "I-8 Micro-Zone 1406",
+      "is_flagship": 0,
+      "daily_charging_sessions": 139.5,
+      "oof_pred": 128.9,
+      "residual": 10.6,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_0406",
+      "name": "Bahria Town Ph 1-8 Micro-Zone 0406",
+      "is_flagship": 0,
+      "daily_charging_sessions": 102.3,
+      "oof_pred": 108.81,
+      "residual": -6.51,
+      "cluster_archetype": "Institutional & Workplace Zone"
+    },
+    {
+      "site_id": "MZ_1117",
+      "name": "Saddar Micro-Zone 1117",
+      "is_flagship": 0,
+      "daily_charging_sessions": 167.7,
+      "oof_pred": 159.49,
+      "residual": 8.21,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_1340",
+      "name": "Murree Rd Micro-Zone 1340",
+      "is_flagship": 0,
+      "daily_charging_sessions": 127.2,
+      "oof_pred": 131.92,
+      "residual": -4.72,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_0562",
+      "name": "F-8 Micro-Zone 0562",
+      "is_flagship": 0,
+      "daily_charging_sessions": 129.2,
+      "oof_pred": 140.84,
+      "residual": -11.64,
+      "cluster_archetype": "Commercial & Mall Dwell Hub"
+    },
+    {
+      "site_id": "MZ_1139",
+      "name": "H-8 Micro-Zone 1139",
+      "is_flagship": 0,
+      "daily_charging_sessions": 123.0,
+      "oof_pred": 120.38,
+      "residual": 2.62,
+      "cluster_archetype": "Institutional & Workplace Zone"
+    },
+    {
+      "site_id": "MZ_0248",
+      "name": "Murree Rd Micro-Zone 0248",
+      "is_flagship": 0,
+      "daily_charging_sessions": 113.8,
+      "oof_pred": 106.96,
+      "residual": 6.84,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_0110",
+      "name": "Pirwadhai Micro-Zone 0110",
+      "is_flagship": 0,
+      "daily_charging_sessions": 131.8,
+      "oof_pred": 117.66,
+      "residual": 14.14,
+      "cluster_archetype": "Institutional & Workplace Zone"
+    },
+    {
+      "site_id": "MZ_0221",
+      "name": "Saddar Micro-Zone 0221",
+      "is_flagship": 0,
+      "daily_charging_sessions": 119.3,
+      "oof_pred": 110.63,
+      "residual": 8.67,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_0204",
+      "name": "Gulberg Micro-Zone 0204",
+      "is_flagship": 0,
+      "daily_charging_sessions": 93.8,
+      "oof_pred": 101.73,
+      "residual": -7.93,
+      "cluster_archetype": "Institutional & Workplace Zone"
+    },
+    {
+      "site_id": "MZ_0848",
+      "name": "Gulberg Micro-Zone 0848",
+      "is_flagship": 0,
+      "daily_charging_sessions": 69.9,
+      "oof_pred": 80.73,
+      "residual": -10.83,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_1226",
+      "name": "Gulberg Micro-Zone 1226",
+      "is_flagship": 0,
+      "daily_charging_sessions": 52.3,
+      "oof_pred": 49.73,
+      "residual": 2.57,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_0276",
+      "name": "Murree Rd Micro-Zone 0276",
+      "is_flagship": 0,
+      "daily_charging_sessions": 120.5,
+      "oof_pred": 108.19,
+      "residual": 12.31,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_0463",
+      "name": "Blue Area Micro-Zone 0463",
+      "is_flagship": 0,
+      "daily_charging_sessions": 162.7,
+      "oof_pred": 169.6,
+      "residual": -6.9,
+      "cluster_archetype": "Commercial & Mall Dwell Hub"
+    },
+    {
+      "site_id": "MZ_1365",
+      "name": "Expressway Khanna-Koral Micro-Zone 1365",
+      "is_flagship": 0,
+      "daily_charging_sessions": 104.8,
+      "oof_pred": 115.64,
+      "residual": -10.84,
+      "cluster_archetype": "Institutional & Workplace Zone"
+    },
+    {
+      "site_id": "MZ_0351",
+      "name": "Blue Area Micro-Zone 0351",
+      "is_flagship": 0,
+      "daily_charging_sessions": 52.0,
+      "oof_pred": 50.79,
+      "residual": 1.21,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_0271",
+      "name": "H-8 Micro-Zone 0271",
+      "is_flagship": 0,
+      "daily_charging_sessions": 89.3,
+      "oof_pred": 85.93,
+      "residual": 3.37,
+      "cluster_archetype": "Institutional & Workplace Zone"
+    },
+    {
+      "site_id": "MZ_0599",
+      "name": "Saddar Micro-Zone 0599",
+      "is_flagship": 0,
+      "daily_charging_sessions": 113.8,
+      "oof_pred": 115.22,
+      "residual": -1.42,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_0052",
+      "name": "Murree Rd Micro-Zone 0052",
+      "is_flagship": 0,
+      "daily_charging_sessions": 193.1,
+      "oof_pred": 166.8,
+      "residual": 26.3,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_0077",
+      "name": "Expressway Khanna-Koral Micro-Zone 0077",
+      "is_flagship": 0,
+      "daily_charging_sessions": 108.4,
+      "oof_pred": 106.61,
+      "residual": 1.79,
+      "cluster_archetype": "Institutional & Workplace Zone"
+    },
+    {
+      "site_id": "MZ_0552",
+      "name": "I-8 Micro-Zone 0552",
+      "is_flagship": 0,
+      "daily_charging_sessions": 100.8,
+      "oof_pred": 104.94,
+      "residual": -4.14,
+      "cluster_archetype": "Institutional & Workplace Zone"
+    },
+    {
+      "site_id": "MZ_1490",
+      "name": "I-8 Micro-Zone 1490",
+      "is_flagship": 0,
+      "daily_charging_sessions": 134.9,
+      "oof_pred": 125.72,
+      "residual": 9.18,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_1461",
+      "name": "H-8 Micro-Zone 1461",
+      "is_flagship": 0,
+      "daily_charging_sessions": 39.0,
+      "oof_pred": 41.66,
+      "residual": -2.66,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_1114",
+      "name": "Gulberg Micro-Zone 1114",
+      "is_flagship": 0,
+      "daily_charging_sessions": 121.5,
+      "oof_pred": 118.32,
+      "residual": 3.18,
+      "cluster_archetype": "Institutional & Workplace Zone"
+    },
+    {
+      "site_id": "MZ_0615",
+      "name": "Chaklala Micro-Zone 0615",
+      "is_flagship": 0,
+      "daily_charging_sessions": 126.3,
+      "oof_pred": 136.67,
+      "residual": -10.37,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_0163",
+      "name": "DHA Phase-2 Micro-Zone 0163",
+      "is_flagship": 0,
+      "daily_charging_sessions": 71.2,
+      "oof_pred": 72.6,
+      "residual": -1.4,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_0124",
+      "name": "Pirwadhai Micro-Zone 0124",
+      "is_flagship": 0,
+      "daily_charging_sessions": 115.6,
+      "oof_pred": 110.13,
+      "residual": 5.47,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_1410",
+      "name": "Murree Rd Micro-Zone 1410",
+      "is_flagship": 0,
+      "daily_charging_sessions": 60.8,
+      "oof_pred": 58.15,
+      "residual": 2.65,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_0439",
+      "name": "H-8 Micro-Zone 0439",
+      "is_flagship": 0,
+      "daily_charging_sessions": 129.8,
+      "oof_pred": 120.14,
+      "residual": 9.66,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_0856",
+      "name": "F-8 Micro-Zone 0856",
+      "is_flagship": 0,
+      "daily_charging_sessions": 85.5,
+      "oof_pred": 79.35,
+      "residual": 6.15,
+      "cluster_archetype": "Institutional & Workplace Zone"
+    },
+    {
+      "site_id": "MZ_1245",
+      "name": "Chaklala Micro-Zone 1245",
+      "is_flagship": 0,
+      "daily_charging_sessions": 79.9,
+      "oof_pred": 74.84,
+      "residual": 5.06,
+      "cluster_archetype": "Institutional & Workplace Zone"
+    },
+    {
+      "site_id": "MZ_0252",
+      "name": "Bahria Town Ph 1-8 Micro-Zone 0252",
+      "is_flagship": 0,
+      "daily_charging_sessions": 92.6,
+      "oof_pred": 85.86,
+      "residual": 6.74,
+      "cluster_archetype": "Institutional & Workplace Zone"
+    },
+    {
+      "site_id": "MZ_0272",
+      "name": "I-8 Micro-Zone 0272",
+      "is_flagship": 0,
+      "daily_charging_sessions": 116.0,
+      "oof_pred": 101.84,
+      "residual": 14.16,
+      "cluster_archetype": "Institutional & Workplace Zone"
+    },
+    {
+      "site_id": "MZ_0185",
+      "name": "G-6 Micro-Zone 0185",
+      "is_flagship": 0,
+      "daily_charging_sessions": 43.4,
+      "oof_pred": 48.74,
+      "residual": -5.34,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_0068",
+      "name": "Pirwadhai Micro-Zone 0068",
+      "is_flagship": 0,
+      "daily_charging_sessions": 153.5,
+      "oof_pred": 143.49,
+      "residual": 10.01,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_0484",
+      "name": "Gulberg Micro-Zone 0484",
+      "is_flagship": 0,
+      "daily_charging_sessions": 81.5,
+      "oof_pred": 84.64,
+      "residual": -3.14,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_0142",
+      "name": "F-8 Micro-Zone 0142",
+      "is_flagship": 0,
+      "daily_charging_sessions": 134.3,
+      "oof_pred": 143.87,
+      "residual": -9.57,
+      "cluster_archetype": "Commercial & Mall Dwell Hub"
+    },
+    {
+      "site_id": "MZ_1390",
+      "name": "G-10 Micro-Zone 1390",
+      "is_flagship": 0,
+      "daily_charging_sessions": 108.3,
+      "oof_pred": 96.36,
+      "residual": 11.94,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_0933",
+      "name": "DHA Phase-2 Micro-Zone 0933",
+      "is_flagship": 0,
+      "daily_charging_sessions": 116.9,
+      "oof_pred": 144.96,
+      "residual": -28.06,
+      "cluster_archetype": "Commercial & Mall Dwell Hub"
+    },
+    {
+      "site_id": "MZ_0529",
+      "name": "Saddar Micro-Zone 0529",
+      "is_flagship": 0,
+      "daily_charging_sessions": 40.9,
+      "oof_pred": 60.02,
+      "residual": -19.12,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_0465",
+      "name": "G-6 Micro-Zone 0465",
+      "is_flagship": 0,
+      "daily_charging_sessions": 146.7,
+      "oof_pred": 134.31,
+      "residual": 12.39,
+      "cluster_archetype": "Commercial & Mall Dwell Hub"
+    },
+    {
+      "site_id": "MZ_0716",
+      "name": "F-8 Micro-Zone 0716",
+      "is_flagship": 0,
+      "daily_charging_sessions": 48.5,
+      "oof_pred": 48.94,
+      "residual": -0.44,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_1002",
+      "name": "Gulberg Micro-Zone 1002",
+      "is_flagship": 0,
+      "daily_charging_sessions": 66.1,
+      "oof_pred": 57.37,
+      "residual": 8.73,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_0307",
+      "name": "Chaklala Micro-Zone 0307",
+      "is_flagship": 0,
+      "daily_charging_sessions": 55.3,
+      "oof_pred": 56.35,
+      "residual": -1.05,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_0766",
+      "name": "Murree Rd Micro-Zone 0766",
+      "is_flagship": 0,
+      "daily_charging_sessions": 40.9,
+      "oof_pred": 59.19,
+      "residual": -18.29,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_1404",
+      "name": "G-10 Micro-Zone 1404",
+      "is_flagship": 0,
+      "daily_charging_sessions": 147.9,
+      "oof_pred": 136.53,
+      "residual": 11.37,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_1422",
+      "name": "Gulberg Micro-Zone 1422",
+      "is_flagship": 0,
+      "daily_charging_sessions": 75.8,
+      "oof_pred": 68.63,
+      "residual": 7.17,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_0592",
+      "name": "G-10 Micro-Zone 0592",
+      "is_flagship": 0,
+      "daily_charging_sessions": 114.9,
+      "oof_pred": 107.93,
+      "residual": 6.97,
+      "cluster_archetype": "Institutional & Workplace Zone"
+    },
+    {
+      "site_id": "MZ_1459",
+      "name": "G-6 Micro-Zone 1459",
+      "is_flagship": 0,
+      "daily_charging_sessions": 142.6,
+      "oof_pred": 121.86,
+      "residual": 20.74,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_0298",
+      "name": "G-10 Micro-Zone 0298",
+      "is_flagship": 0,
+      "daily_charging_sessions": 49.2,
+      "oof_pred": 50.32,
+      "residual": -1.12,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_1380",
+      "name": "Gulberg Micro-Zone 1380",
+      "is_flagship": 0,
+      "daily_charging_sessions": 54.1,
+      "oof_pred": 48.37,
+      "residual": 5.73,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_0939",
+      "name": "Blue Area Micro-Zone 0939",
+      "is_flagship": 0,
+      "daily_charging_sessions": 136.4,
+      "oof_pred": 146.88,
+      "residual": -10.48,
+      "cluster_archetype": "Commercial & Mall Dwell Hub"
+    },
+    {
+      "site_id": "MZ_1198",
+      "name": "Gulberg Micro-Zone 1198",
+      "is_flagship": 0,
+      "daily_charging_sessions": 127.7,
+      "oof_pred": 126.03,
+      "residual": 1.67,
+      "cluster_archetype": "Institutional & Workplace Zone"
+    },
+    {
+      "site_id": "MZ_0731",
+      "name": "G-6 Micro-Zone 0731",
+      "is_flagship": 0,
+      "daily_charging_sessions": 84.3,
+      "oof_pred": 80.14,
+      "residual": 4.16,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_1146",
+      "name": "Pirwadhai Micro-Zone 1146",
+      "is_flagship": 0,
+      "daily_charging_sessions": 69.7,
+      "oof_pred": 55.3,
+      "residual": 14.4,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_1381",
+      "name": "DHA Phase-2 Micro-Zone 1381",
+      "is_flagship": 0,
+      "daily_charging_sessions": 107.4,
+      "oof_pred": 109.55,
+      "residual": -2.15,
+      "cluster_archetype": "Institutional & Workplace Zone"
+    },
+    {
+      "site_id": "MZ_0889",
+      "name": "Expressway Khanna-Koral Micro-Zone 0889",
+      "is_flagship": 0,
+      "daily_charging_sessions": 104.5,
+      "oof_pred": 93.42,
+      "residual": 11.08,
+      "cluster_archetype": "Institutional & Workplace Zone"
+    },
+    {
+      "site_id": "MZ_1539",
+      "name": "Chaklala Micro-Zone 1539",
+      "is_flagship": 0,
+      "daily_charging_sessions": 99.8,
+      "oof_pred": 95.43,
+      "residual": 4.37,
+      "cluster_archetype": "Institutional & Workplace Zone"
+    },
+    {
+      "site_id": "MZ_0561",
+      "name": "Blue Area Micro-Zone 0561",
+      "is_flagship": 0,
+      "daily_charging_sessions": 124.5,
+      "oof_pred": 109.69,
+      "residual": 14.81,
+      "cluster_archetype": "Commercial & Mall Dwell Hub"
+    },
+    {
+      "site_id": "MZ_0926",
+      "name": "F-8 Micro-Zone 0926",
+      "is_flagship": 0,
+      "daily_charging_sessions": 103.2,
+      "oof_pred": 104.18,
+      "residual": -0.98,
+      "cluster_archetype": "Commercial & Mall Dwell Hub"
+    },
+    {
+      "site_id": "MZ_0383",
+      "name": "H-8 Micro-Zone 0383",
+      "is_flagship": 0,
+      "daily_charging_sessions": 50.1,
+      "oof_pred": 45.96,
+      "residual": 4.14,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_1066",
+      "name": "F-8 Micro-Zone 1066",
+      "is_flagship": 0,
+      "daily_charging_sessions": 54.0,
+      "oof_pred": 46.93,
+      "residual": 7.07,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_0240",
+      "name": "F-8 Micro-Zone 0240",
+      "is_flagship": 0,
+      "daily_charging_sessions": 85.4,
+      "oof_pred": 85.38,
+      "residual": 0.02,
+      "cluster_archetype": "Institutional & Workplace Zone"
+    },
+    {
+      "site_id": "MZ_1299",
+      "name": "Saddar Micro-Zone 1299",
+      "is_flagship": 0,
+      "daily_charging_sessions": 107.1,
+      "oof_pred": 120.16,
+      "residual": -13.06,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_0452",
+      "name": "G-10 Micro-Zone 0452",
+      "is_flagship": 0,
+      "daily_charging_sessions": 60.8,
+      "oof_pred": 51.73,
+      "residual": 9.07,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_0317",
+      "name": "DHA Phase-2 Micro-Zone 0317",
+      "is_flagship": 0,
+      "daily_charging_sessions": 90.2,
+      "oof_pred": 72.58,
+      "residual": 17.62,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_1164",
+      "name": "F-8 Micro-Zone 1164",
+      "is_flagship": 0,
+      "daily_charging_sessions": 93.8,
+      "oof_pred": 93.82,
+      "residual": -0.02,
+      "cluster_archetype": "Institutional & Workplace Zone"
+    },
+    {
+      "site_id": "MZ_0332",
+      "name": "Murree Rd Micro-Zone 0332",
+      "is_flagship": 0,
+      "daily_charging_sessions": 91.9,
+      "oof_pred": 90.89,
+      "residual": 1.01,
+      "cluster_archetype": "Institutional & Workplace Zone"
+    },
+    {
+      "site_id": "MZ_0979",
+      "name": "Chaklala Micro-Zone 0979",
+      "is_flagship": 0,
+      "daily_charging_sessions": 42.4,
+      "oof_pred": 45.87,
+      "residual": -3.47,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_0555",
+      "name": "DHA Phase-2 Micro-Zone 0555",
+      "is_flagship": 0,
+      "daily_charging_sessions": 103.3,
+      "oof_pred": 111.7,
+      "residual": -8.4,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_0591",
+      "name": "G-6 Micro-Zone 0591",
+      "is_flagship": 0,
+      "daily_charging_sessions": 126.6,
+      "oof_pred": 121.57,
+      "residual": 5.03,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_0304",
+      "name": "Murree Rd Micro-Zone 0304",
+      "is_flagship": 0,
+      "daily_charging_sessions": 113.6,
+      "oof_pred": 126.92,
+      "residual": -13.32,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_1186",
+      "name": "Murree Rd Micro-Zone 1186",
+      "is_flagship": 0,
+      "daily_charging_sessions": 156.4,
+      "oof_pred": 138.09,
+      "residual": 18.31,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_0171",
+      "name": "G-6 Micro-Zone 0171",
+      "is_flagship": 0,
+      "daily_charging_sessions": 98.3,
+      "oof_pred": 110.82,
+      "residual": -12.52,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_1089",
+      "name": "Saddar Micro-Zone 1089",
+      "is_flagship": 0,
+      "daily_charging_sessions": 112.4,
+      "oof_pred": 108.59,
+      "residual": 3.81,
+      "cluster_archetype": "Institutional & Workplace Zone"
+    },
+    {
+      "site_id": "MZ_0262",
+      "name": "Murree Rd Micro-Zone 0262",
+      "is_flagship": 0,
+      "daily_charging_sessions": 132.2,
+      "oof_pred": 121.43,
+      "residual": 10.77,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_0576",
+      "name": "F-8 Micro-Zone 0576",
+      "is_flagship": 0,
+      "daily_charging_sessions": 104.1,
+      "oof_pred": 104.38,
+      "residual": -0.28,
+      "cluster_archetype": "Commercial & Mall Dwell Hub"
+    },
+    {
+      "site_id": "MZ_0045",
+      "name": "G-6 Micro-Zone 0045",
+      "is_flagship": 0,
+      "daily_charging_sessions": 123.1,
+      "oof_pred": 129.81,
+      "residual": -6.71,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_0469",
+      "name": "Expressway Khanna-Koral Micro-Zone 0469",
+      "is_flagship": 0,
+      "daily_charging_sessions": 72.4,
+      "oof_pred": 90.87,
+      "residual": -18.47,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_0260",
+      "name": "Gulberg Micro-Zone 0260",
+      "is_flagship": 0,
+      "daily_charging_sessions": 82.7,
+      "oof_pred": 107.4,
+      "residual": -24.7,
+      "cluster_archetype": "Institutional & Workplace Zone"
+    },
+    {
+      "site_id": "MZ_0545",
+      "name": "Chaklala Micro-Zone 0545",
+      "is_flagship": 0,
+      "daily_charging_sessions": 103.4,
+      "oof_pred": 109.37,
+      "residual": -5.97,
+      "cluster_archetype": "Institutional & Workplace Zone"
+    },
+    {
+      "site_id": "MZ_0942",
+      "name": "G-10 Micro-Zone 0942",
+      "is_flagship": 0,
+      "daily_charging_sessions": 103.8,
+      "oof_pred": 79.58,
+      "residual": 24.22,
+      "cluster_archetype": "Institutional & Workplace Zone"
+    },
+    {
+      "site_id": "MZ_0354",
+      "name": "G-10 Micro-Zone 0354",
+      "is_flagship": 0,
+      "daily_charging_sessions": 59.1,
+      "oof_pred": 53.24,
+      "residual": 5.86,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_0399",
+      "name": "Expressway Khanna-Koral Micro-Zone 0399",
+      "is_flagship": 0,
+      "daily_charging_sessions": 82.8,
+      "oof_pred": 93.3,
+      "residual": -10.5,
+      "cluster_archetype": "Institutional & Workplace Zone"
+    },
+    {
+      "site_id": "MZ_0843",
+      "name": "G-6 Micro-Zone 0843",
+      "is_flagship": 0,
+      "daily_charging_sessions": 89.2,
+      "oof_pred": 73.69,
+      "residual": 15.51,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_0753",
+      "name": "Saddar Micro-Zone 0753",
+      "is_flagship": 0,
+      "daily_charging_sessions": 53.7,
+      "oof_pred": 56.57,
+      "residual": -2.87,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_0530",
+      "name": "Pirwadhai Micro-Zone 0530",
+      "is_flagship": 0,
+      "daily_charging_sessions": 118.6,
+      "oof_pred": 112.3,
+      "residual": 6.3,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_1038",
+      "name": "F-8 Micro-Zone 1038",
+      "is_flagship": 0,
+      "daily_charging_sessions": 143.5,
+      "oof_pred": 143.1,
+      "residual": 0.4,
+      "cluster_archetype": "Commercial & Mall Dwell Hub"
+    },
+    {
+      "site_id": "MZ_0116",
+      "name": "G-10 Micro-Zone 0116",
+      "is_flagship": 0,
+      "daily_charging_sessions": 45.3,
+      "oof_pred": 53.51,
+      "residual": -8.21,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_0737",
+      "name": "DHA Phase-2 Micro-Zone 0737",
+      "is_flagship": 0,
+      "daily_charging_sessions": 100.0,
+      "oof_pred": 121.87,
+      "residual": -21.87,
+      "cluster_archetype": "Commercial & Mall Dwell Hub"
+    },
+    {
+      "site_id": "MZ_0837",
+      "name": "Saddar Micro-Zone 0837",
+      "is_flagship": 0,
+      "daily_charging_sessions": 117.6,
+      "oof_pred": 120.24,
+      "residual": -2.64,
+      "cluster_archetype": "Institutional & Workplace Zone"
+    },
+    {
+      "site_id": "MZ_0868",
+      "name": "Bahria Town Ph 1-8 Micro-Zone 0868",
+      "is_flagship": 0,
+      "daily_charging_sessions": 163.6,
+      "oof_pred": 147.03,
+      "residual": 16.57,
+      "cluster_archetype": "Commercial & Mall Dwell Hub"
+    },
+    {
+      "site_id": "MZ_0176",
+      "name": "Gulberg Micro-Zone 0176",
+      "is_flagship": 0,
+      "daily_charging_sessions": 33.2,
+      "oof_pred": 49.22,
+      "residual": -16.02,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_0343",
+      "name": "Expressway Khanna-Koral Micro-Zone 0343",
+      "is_flagship": 0,
+      "daily_charging_sessions": 60.2,
+      "oof_pred": 59.27,
+      "residual": 0.93,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_1318",
+      "name": "F-8 Micro-Zone 1318",
+      "is_flagship": 0,
+      "daily_charging_sessions": 124.9,
+      "oof_pred": 103.24,
+      "residual": 21.66,
+      "cluster_archetype": "Commercial & Mall Dwell Hub"
+    },
+    {
+      "site_id": "MZ_0414",
+      "name": "Gulberg Micro-Zone 0414",
+      "is_flagship": 0,
+      "daily_charging_sessions": 70.3,
+      "oof_pred": 69.77,
+      "residual": 0.53,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_1212",
+      "name": "Gulberg Micro-Zone 1212",
+      "is_flagship": 0,
+      "daily_charging_sessions": 103.7,
+      "oof_pred": 99.56,
+      "residual": 4.14,
+      "cluster_archetype": "Institutional & Workplace Zone"
+    },
+    {
+      "site_id": "MZ_0079",
+      "name": "DHA Phase-2 Micro-Zone 0079",
+      "is_flagship": 0,
+      "daily_charging_sessions": 60.4,
+      "oof_pred": 66.61,
+      "residual": -6.21,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_1145",
+      "name": "Saddar Micro-Zone 1145",
+      "is_flagship": 0,
+      "daily_charging_sessions": 106.6,
+      "oof_pred": 108.54,
+      "residual": -1.94,
+      "cluster_archetype": "Institutional & Workplace Zone"
+    },
+    {
+      "site_id": "MZ_1475",
+      "name": "H-8 Micro-Zone 1475",
+      "is_flagship": 0,
+      "daily_charging_sessions": 83.9,
+      "oof_pred": 86.73,
+      "residual": -2.83,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_1055",
+      "name": "H-8 Micro-Zone 1055",
+      "is_flagship": 0,
+      "daily_charging_sessions": 102.5,
+      "oof_pred": 99.98,
+      "residual": 2.52,
+      "cluster_archetype": "Institutional & Workplace Zone"
+    },
+    {
+      "site_id": "MZ_1534",
+      "name": "Gulberg Micro-Zone 1534",
+      "is_flagship": 0,
+      "daily_charging_sessions": 118.9,
+      "oof_pred": 122.88,
+      "residual": -3.98,
+      "cluster_archetype": "Institutional & Workplace Zone"
+    },
+    {
+      "site_id": "MZ_0616",
+      "name": "Bahria Town Ph 1-8 Micro-Zone 0616",
+      "is_flagship": 0,
+      "daily_charging_sessions": 130.7,
+      "oof_pred": 133.45,
+      "residual": -2.75,
+      "cluster_archetype": "Commercial & Mall Dwell Hub"
+    },
+    {
+      "site_id": "MZ_0586",
+      "name": "Pirwadhai Micro-Zone 0586",
+      "is_flagship": 0,
+      "daily_charging_sessions": 74.9,
+      "oof_pred": 74.53,
+      "residual": 0.37,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_0199",
+      "name": "G-6 Micro-Zone 0199",
+      "is_flagship": 0,
+      "daily_charging_sessions": 134.4,
+      "oof_pred": 133.12,
+      "residual": 1.28,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_0016",
+      "name": "F-8 Micro-Zone 0016",
+      "is_flagship": 0,
+      "daily_charging_sessions": 94.0,
+      "oof_pred": 122.78,
+      "residual": -28.78,
+      "cluster_archetype": "Commercial & Mall Dwell Hub"
+    },
+    {
+      "site_id": "MZ_0787",
+      "name": "G-6 Micro-Zone 0787",
+      "is_flagship": 0,
+      "daily_charging_sessions": 95.6,
+      "oof_pred": 98.42,
+      "residual": -2.82,
+      "cluster_archetype": "Institutional & Workplace Zone"
+    },
+    {
+      "site_id": "MZ_1133",
+      "name": "Chaklala Micro-Zone 1133",
+      "is_flagship": 0,
+      "daily_charging_sessions": 119.4,
+      "oof_pred": 113.47,
+      "residual": 5.93,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_0275",
+      "name": "DHA Phase-2 Micro-Zone 0275",
+      "is_flagship": 0,
+      "daily_charging_sessions": 112.7,
+      "oof_pred": 121.32,
+      "residual": -8.62,
+      "cluster_archetype": "Commercial & Mall Dwell Hub"
+    },
+    {
+      "site_id": "MZ_1369",
+      "name": "Saddar Micro-Zone 1369",
+      "is_flagship": 0,
+      "daily_charging_sessions": 122.5,
+      "oof_pred": 126.32,
+      "residual": -3.82,
+      "cluster_archetype": "Institutional & Workplace Zone"
+    },
+    {
+      "site_id": "MZ_1032",
+      "name": "Murree Rd Micro-Zone 1032",
+      "is_flagship": 0,
+      "daily_charging_sessions": 156.9,
+      "oof_pred": 156.73,
+      "residual": 0.17,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_0721",
+      "name": "Expressway Khanna-Koral Micro-Zone 0721",
+      "is_flagship": 0,
+      "daily_charging_sessions": 116.3,
+      "oof_pred": 107.93,
+      "residual": 8.37,
+      "cluster_archetype": "Institutional & Workplace Zone"
+    },
+    {
+      "site_id": "MZ_0894",
+      "name": "Pirwadhai Micro-Zone 0894",
+      "is_flagship": 0,
+      "daily_charging_sessions": 55.0,
+      "oof_pred": 68.1,
+      "residual": -13.1,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_1323",
+      "name": "Expressway Khanna-Koral Micro-Zone 1323",
+      "is_flagship": 0,
+      "daily_charging_sessions": 128.6,
+      "oof_pred": 123.69,
+      "residual": 4.91,
+      "cluster_archetype": "Institutional & Workplace Zone"
+    },
+    {
+      "site_id": "MZ_0673",
+      "name": "Blue Area Micro-Zone 0673",
+      "is_flagship": 0,
+      "daily_charging_sessions": 147.3,
+      "oof_pred": 169.27,
+      "residual": -21.97,
+      "cluster_archetype": "Commercial & Mall Dwell Hub"
+    },
+    {
+      "site_id": "MZ_1246",
+      "name": "Bahria Town Ph 1-8 Micro-Zone 1246",
+      "is_flagship": 0,
+      "daily_charging_sessions": 73.6,
+      "oof_pred": 67.52,
+      "residual": 6.08,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_0494",
+      "name": "G-10 Micro-Zone 0494",
+      "is_flagship": 0,
+      "daily_charging_sessions": 72.7,
+      "oof_pred": 65.61,
+      "residual": 7.09,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_0655",
+      "name": "Saddar Micro-Zone 0655",
+      "is_flagship": 0,
+      "daily_charging_sessions": 87.7,
+      "oof_pred": 97.82,
+      "residual": -10.12,
+      "cluster_archetype": "Institutional & Workplace Zone"
+    },
+    {
+      "site_id": "MZ_0200",
+      "name": "G-10 Micro-Zone 0200",
+      "is_flagship": 0,
+      "daily_charging_sessions": 114.9,
+      "oof_pred": 113.89,
+      "residual": 1.01,
+      "cluster_archetype": "Institutional & Workplace Zone"
+    },
+    {
+      "site_id": "MZ_0608",
+      "name": "I-8 Micro-Zone 0608",
+      "is_flagship": 0,
+      "daily_charging_sessions": 140.2,
+      "oof_pred": 135.32,
+      "residual": 4.88,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_1330",
+      "name": "Bahria Town Ph 1-8 Micro-Zone 1330",
+      "is_flagship": 0,
+      "daily_charging_sessions": 63.0,
+      "oof_pred": 71.79,
+      "residual": -8.79,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_0907",
+      "name": "Saddar Micro-Zone 0907",
+      "is_flagship": 0,
+      "daily_charging_sessions": 152.7,
+      "oof_pred": 140.94,
+      "residual": 11.76,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_1227",
+      "name": "DHA Phase-2 Micro-Zone 1227",
+      "is_flagship": 0,
+      "daily_charging_sessions": 106.0,
+      "oof_pred": 99.13,
+      "residual": 6.87,
+      "cluster_archetype": "Institutional & Workplace Zone"
+    },
+    {
+      "site_id": "MZ_1592",
+      "name": "Murree Rd Micro-Zone 1592",
+      "is_flagship": 0,
+      "daily_charging_sessions": 125.9,
+      "oof_pred": 124.61,
+      "residual": 1.29,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_0352",
+      "name": "F-8 Micro-Zone 0352",
+      "is_flagship": 0,
+      "daily_charging_sessions": 105.8,
+      "oof_pred": 117.49,
+      "residual": -11.69,
+      "cluster_archetype": "Commercial & Mall Dwell Hub"
+    },
+    {
+      "site_id": "MZ_1129",
+      "name": "DHA Phase-2 Micro-Zone 1129",
+      "is_flagship": 0,
+      "daily_charging_sessions": 102.8,
+      "oof_pred": 110.71,
+      "residual": -7.91,
+      "cluster_archetype": "Commercial & Mall Dwell Hub"
+    },
+    {
+      "site_id": "MZ_0382",
+      "name": "G-10 Micro-Zone 0382",
+      "is_flagship": 0,
+      "daily_charging_sessions": 91.6,
+      "oof_pred": 112.27,
+      "residual": -20.67,
+      "cluster_archetype": "Institutional & Workplace Zone"
+    },
+    {
+      "site_id": "MZ_0820",
+      "name": "Gulberg Micro-Zone 0820",
+      "is_flagship": 0,
+      "daily_charging_sessions": 124.6,
+      "oof_pred": 126.93,
+      "residual": -2.33,
+      "cluster_archetype": "Institutional & Workplace Zone"
+    },
+    {
+      "site_id": "MZ_0984",
+      "name": "G-10 Micro-Zone 0984",
+      "is_flagship": 0,
+      "daily_charging_sessions": 148.0,
+      "oof_pred": 151.07,
+      "residual": -3.07,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_1177",
+      "name": "Blue Area Micro-Zone 1177",
+      "is_flagship": 0,
+      "daily_charging_sessions": 128.7,
+      "oof_pred": 127.49,
+      "residual": 1.21,
+      "cluster_archetype": "Commercial & Mall Dwell Hub"
+    },
+    {
+      "site_id": "MZ_1005",
+      "name": "Saddar Micro-Zone 1005",
+      "is_flagship": 0,
+      "daily_charging_sessions": 90.6,
+      "oof_pred": 90.52,
+      "residual": 0.08,
+      "cluster_archetype": "Institutional & Workplace Zone"
+    },
+    {
+      "site_id": "MZ_1084",
+      "name": "I-8 Micro-Zone 1084",
+      "is_flagship": 0,
+      "daily_charging_sessions": 126.4,
+      "oof_pred": 122.74,
+      "residual": 3.66,
+      "cluster_archetype": "Institutional & Workplace Zone"
+    },
+    {
+      "site_id": "MZ_0809",
+      "name": "Saddar Micro-Zone 0809",
+      "is_flagship": 0,
+      "daily_charging_sessions": 153.5,
+      "oof_pred": 139.96,
+      "residual": 13.54,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_1086",
+      "name": "Gulberg Micro-Zone 1086",
+      "is_flagship": 0,
+      "daily_charging_sessions": 161.5,
+      "oof_pred": 143.39,
+      "residual": 18.11,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_0241",
+      "name": "G-6 Micro-Zone 0241",
+      "is_flagship": 0,
+      "daily_charging_sessions": 123.0,
+      "oof_pred": 115.52,
+      "residual": 7.48,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_0433",
+      "name": "Chaklala Micro-Zone 0433",
+      "is_flagship": 0,
+      "daily_charging_sessions": 47.4,
+      "oof_pred": 41.8,
+      "residual": 5.6,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_0057",
+      "name": "Blue Area Micro-Zone 0057",
+      "is_flagship": 0,
+      "daily_charging_sessions": 117.9,
+      "oof_pred": 126.91,
+      "residual": -9.01,
+      "cluster_archetype": "Commercial & Mall Dwell Hub"
+    },
+    {
+      "site_id": "MZ_0074",
+      "name": "G-10 Micro-Zone 0074",
+      "is_flagship": 0,
+      "daily_charging_sessions": 94.0,
+      "oof_pred": 80.03,
+      "residual": 13.97,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_1158",
+      "name": "Murree Rd Micro-Zone 1158",
+      "is_flagship": 0,
+      "daily_charging_sessions": 126.7,
+      "oof_pred": 117.39,
+      "residual": 9.31,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_0887",
+      "name": "H-8 Micro-Zone 0887",
+      "is_flagship": 0,
+      "daily_charging_sessions": 81.9,
+      "oof_pred": 92.71,
+      "residual": -10.81,
+      "cluster_archetype": "Institutional & Workplace Zone"
+    },
+    {
+      "site_id": "MZ_1030",
+      "name": "Gulberg Micro-Zone 1030",
+      "is_flagship": 0,
+      "daily_charging_sessions": 139.0,
+      "oof_pred": 134.27,
+      "residual": 4.73,
+      "cluster_archetype": "Commercial & Mall Dwell Hub"
+    },
+    {
+      "site_id": "MZ_0725",
+      "name": "Saddar Micro-Zone 0725",
+      "is_flagship": 0,
+      "daily_charging_sessions": 124.8,
+      "oof_pred": 105.96,
+      "residual": 18.84,
+      "cluster_archetype": "Institutional & Workplace Zone"
+    },
+    {
+      "site_id": "MZ_1400",
+      "name": "Bahria Town Ph 1-8 Micro-Zone 1400",
+      "is_flagship": 0,
+      "daily_charging_sessions": 127.9,
+      "oof_pred": 128.53,
+      "residual": -0.63,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_0044",
+      "name": "F-8 Micro-Zone 0044",
+      "is_flagship": 0,
+      "daily_charging_sessions": 112.8,
+      "oof_pred": 94.0,
+      "residual": 18.8,
+      "cluster_archetype": "Institutional & Workplace Zone"
+    },
+    {
+      "site_id": "MZ_0101",
+      "name": "G-6 Micro-Zone 0101",
+      "is_flagship": 0,
+      "daily_charging_sessions": 142.2,
+      "oof_pred": 149.83,
+      "residual": -7.63,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_1389",
+      "name": "G-6 Micro-Zone 1389",
+      "is_flagship": 0,
+      "daily_charging_sessions": 49.8,
+      "oof_pred": 63.83,
+      "residual": -14.03,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_1156",
+      "name": "Gulberg Micro-Zone 1156",
+      "is_flagship": 0,
+      "daily_charging_sessions": 114.4,
+      "oof_pred": 97.77,
+      "residual": 16.63,
+      "cluster_archetype": "Institutional & Workplace Zone"
+    },
+    {
+      "site_id": "MZ_0102",
+      "name": "G-10 Micro-Zone 0102",
+      "is_flagship": 0,
+      "daily_charging_sessions": 120.7,
+      "oof_pred": 119.65,
+      "residual": 1.05,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_0632",
+      "name": "F-8 Micro-Zone 0632",
+      "is_flagship": 0,
+      "daily_charging_sessions": 109.5,
+      "oof_pred": 135.9,
+      "residual": -26.4,
+      "cluster_archetype": "Commercial & Mall Dwell Hub"
+    },
+    {
+      "site_id": "MZ_0108",
+      "name": "Murree Rd Micro-Zone 0108",
+      "is_flagship": 0,
+      "daily_charging_sessions": 139.0,
+      "oof_pred": 147.73,
+      "residual": -8.73,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_1081",
+      "name": "G-6 Micro-Zone 1081",
+      "is_flagship": 0,
+      "daily_charging_sessions": 114.4,
+      "oof_pred": 116.96,
+      "residual": -2.56,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_1261",
+      "name": "Blue Area Micro-Zone 1261",
+      "is_flagship": 0,
+      "daily_charging_sessions": 144.5,
+      "oof_pred": 155.74,
+      "residual": -11.24,
+      "cluster_archetype": "Commercial & Mall Dwell Hub"
+    },
+    {
+      "site_id": "MZ_0683",
+      "name": "Saddar Micro-Zone 0683",
+      "is_flagship": 0,
+      "daily_charging_sessions": 162.2,
+      "oof_pred": 162.59,
+      "residual": -0.39,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_1233",
+      "name": "Blue Area Micro-Zone 1233",
+      "is_flagship": 0,
+      "daily_charging_sessions": 60.2,
+      "oof_pred": 57.04,
+      "residual": 3.16,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_1094",
+      "name": "F-8 Micro-Zone 1094",
+      "is_flagship": 0,
+      "daily_charging_sessions": 66.5,
+      "oof_pred": 79.32,
+      "residual": -12.82,
+      "cluster_archetype": "Commercial & Mall Dwell Hub"
+    },
+    {
+      "site_id": "MZ_0583",
+      "name": "DHA Phase-2 Micro-Zone 0583",
+      "is_flagship": 0,
+      "daily_charging_sessions": 128.7,
+      "oof_pred": 142.0,
+      "residual": -13.3,
+      "cluster_archetype": "Commercial & Mall Dwell Hub"
+    },
+    {
+      "site_id": "MZ_0788",
+      "name": "G-10 Micro-Zone 0788",
+      "is_flagship": 0,
+      "daily_charging_sessions": 33.7,
+      "oof_pred": 39.75,
+      "residual": -6.05,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_1215",
+      "name": "Saddar Micro-Zone 1215",
+      "is_flagship": 0,
+      "daily_charging_sessions": 169.4,
+      "oof_pred": 154.26,
+      "residual": 15.14,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_0129",
+      "name": "G-6 Micro-Zone 0129",
+      "is_flagship": 0,
+      "daily_charging_sessions": 147.8,
+      "oof_pred": 140.69,
+      "residual": 7.11,
+      "cluster_archetype": "Commercial & Mall Dwell Hub"
+    },
+    {
+      "site_id": "MZ_0426",
+      "name": "I-8 Micro-Zone 0426",
+      "is_flagship": 0,
+      "daily_charging_sessions": 109.0,
+      "oof_pred": 131.78,
+      "residual": -22.78,
+      "cluster_archetype": "Institutional & Workplace Zone"
+    },
+    {
+      "site_id": "MZ_1582",
+      "name": "Bahria Town Ph 1-8 Micro-Zone 1582",
+      "is_flagship": 0,
+      "daily_charging_sessions": 40.7,
+      "oof_pred": 45.9,
+      "residual": -5.2,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_1319",
+      "name": "G-6 Micro-Zone 1319",
+      "is_flagship": 0,
+      "daily_charging_sessions": 131.9,
+      "oof_pred": 127.12,
+      "residual": 4.78,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_1590",
+      "name": "Gulberg Micro-Zone 1590",
+      "is_flagship": 0,
+      "daily_charging_sessions": 123.7,
+      "oof_pred": 130.99,
+      "residual": -7.29,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_1596",
+      "name": "Bahria Town Ph 1-8 Micro-Zone 1596",
+      "is_flagship": 0,
+      "daily_charging_sessions": 121.3,
+      "oof_pred": 146.07,
+      "residual": -24.77,
+      "cluster_archetype": "Commercial & Mall Dwell Hub"
+    },
+    {
+      "site_id": "MZ_0501",
+      "name": "Saddar Micro-Zone 0501",
+      "is_flagship": 0,
+      "daily_charging_sessions": 53.9,
+      "oof_pred": 63.0,
+      "residual": -9.1,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_1561",
+      "name": "Expressway Khanna-Koral Micro-Zone 1561",
+      "is_flagship": 0,
+      "daily_charging_sessions": 56.4,
+      "oof_pred": 58.05,
+      "residual": -1.65,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_0523",
+      "name": "H-8 Micro-Zone 0523",
+      "is_flagship": 0,
+      "daily_charging_sessions": 83.4,
+      "oof_pred": 98.01,
+      "residual": -14.61,
+      "cluster_archetype": "Institutional & Workplace Zone"
+    },
+    {
+      "site_id": "MZ_1437",
+      "name": "DHA Phase-2 Micro-Zone 1437",
+      "is_flagship": 0,
+      "daily_charging_sessions": 128.5,
+      "oof_pred": 133.95,
+      "residual": -5.45,
+      "cluster_archetype": "Commercial & Mall Dwell Hub"
+    },
+    {
+      "site_id": "MZ_0372",
+      "name": "Gulberg Micro-Zone 0372",
+      "is_flagship": 0,
+      "daily_charging_sessions": 156.3,
+      "oof_pred": 161.38,
+      "residual": -5.08,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_0865",
+      "name": "Saddar Micro-Zone 0865",
+      "is_flagship": 0,
+      "daily_charging_sessions": 32.7,
+      "oof_pred": 48.76,
+      "residual": -16.06,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_0544",
+      "name": "Pirwadhai Micro-Zone 0544",
+      "is_flagship": 0,
+      "daily_charging_sessions": 101.1,
+      "oof_pred": 109.43,
+      "residual": -8.33,
+      "cluster_archetype": "Institutional & Workplace Zone"
+    },
+    {
+      "site_id": "MZ_0910",
+      "name": "Bahria Town Ph 1-8 Micro-Zone 0910",
+      "is_flagship": 0,
+      "daily_charging_sessions": 35.4,
+      "oof_pred": 38.08,
+      "residual": -2.68,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_0482",
+      "name": "I-8 Micro-Zone 0482",
+      "is_flagship": 0,
+      "daily_charging_sessions": 112.0,
+      "oof_pred": 109.78,
+      "residual": 2.22,
+      "cluster_archetype": "Institutional & Workplace Zone"
+    },
+    {
+      "site_id": "MZ_1518",
+      "name": "I-8 Micro-Zone 1518",
+      "is_flagship": 0,
+      "daily_charging_sessions": 131.1,
+      "oof_pred": 126.22,
+      "residual": 4.88,
+      "cluster_archetype": "Institutional & Workplace Zone"
+    },
+    {
+      "site_id": "MZ_0412",
+      "name": "I-8 Micro-Zone 0412",
+      "is_flagship": 0,
+      "daily_charging_sessions": 175.2,
+      "oof_pred": 176.96,
+      "residual": -1.76,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_1182",
+      "name": "I-8 Micro-Zone 1182",
+      "is_flagship": 0,
+      "daily_charging_sessions": 163.0,
+      "oof_pred": 172.58,
+      "residual": -9.58,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_0998",
+      "name": "G-10 Micro-Zone 0998",
+      "is_flagship": 0,
+      "daily_charging_sessions": 77.0,
+      "oof_pred": 83.19,
+      "residual": -6.19,
+      "cluster_archetype": "Institutional & Workplace Zone"
+    },
+    {
+      "site_id": "MZ_0232",
+      "name": "Gulberg Micro-Zone 0232",
+      "is_flagship": 0,
+      "daily_charging_sessions": 56.7,
+      "oof_pred": 51.84,
+      "residual": 4.86,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_1367",
+      "name": "DHA Phase-2 Micro-Zone 1367",
+      "is_flagship": 0,
+      "daily_charging_sessions": 87.6,
+      "oof_pred": 76.58,
+      "residual": 11.02,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_0430",
+      "name": "Murree Rd Micro-Zone 0430",
+      "is_flagship": 0,
+      "daily_charging_sessions": 149.7,
+      "oof_pred": 158.94,
+      "residual": -9.24,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_0164",
+      "name": "Murree Rd Micro-Zone 0164",
+      "is_flagship": 0,
+      "daily_charging_sessions": 142.0,
+      "oof_pred": 141.63,
+      "residual": 0.37,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_1297",
+      "name": "DHA Phase-2 Micro-Zone 1297",
+      "is_flagship": 0,
+      "daily_charging_sessions": 130.2,
+      "oof_pred": 126.87,
+      "residual": 3.33,
+      "cluster_archetype": "Commercial & Mall Dwell Hub"
+    },
+    {
+      "site_id": "MZ_0267",
+      "name": "Blue Area Micro-Zone 0267",
+      "is_flagship": 0,
+      "daily_charging_sessions": 151.4,
+      "oof_pred": 144.79,
+      "residual": 6.61,
+      "cluster_archetype": "Commercial & Mall Dwell Hub"
+    },
+    {
+      "site_id": "MZ_1006",
+      "name": "Pirwadhai Micro-Zone 1006",
+      "is_flagship": 0,
+      "daily_charging_sessions": 110.5,
+      "oof_pred": 121.01,
+      "residual": -10.51,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_0874",
+      "name": "I-8 Micro-Zone 0874",
+      "is_flagship": 0,
+      "daily_charging_sessions": 123.9,
+      "oof_pred": 114.32,
+      "residual": 9.58,
+      "cluster_archetype": "Institutional & Workplace Zone"
+    },
+    {
+      "site_id": "MZ_0693",
+      "name": "Expressway Khanna-Koral Micro-Zone 0693",
+      "is_flagship": 0,
+      "daily_charging_sessions": 166.9,
+      "oof_pred": 177.22,
+      "residual": -10.32,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_1451",
+      "name": "DHA Phase-2 Micro-Zone 1451",
+      "is_flagship": 0,
+      "daily_charging_sessions": 120.0,
+      "oof_pred": 121.72,
+      "residual": -1.72,
+      "cluster_archetype": "Commercial & Mall Dwell Hub"
+    },
+    {
+      "site_id": "MZ_1264",
+      "name": "G-10 Micro-Zone 1264",
+      "is_flagship": 0,
+      "daily_charging_sessions": 125.4,
+      "oof_pred": 107.38,
+      "residual": 18.02,
+      "cluster_archetype": "Institutional & Workplace Zone"
+    },
+    {
+      "site_id": "MZ_0193",
+      "name": "Saddar Micro-Zone 0193",
+      "is_flagship": 0,
+      "daily_charging_sessions": 101.9,
+      "oof_pred": 106.97,
+      "residual": -5.07,
+      "cluster_archetype": "Institutional & Workplace Zone"
+    },
+    {
+      "site_id": "MZ_0549",
+      "name": "G-6 Micro-Zone 0549",
+      "is_flagship": 0,
+      "daily_charging_sessions": 123.5,
+      "oof_pred": 121.76,
+      "residual": 1.74,
+      "cluster_archetype": "Commercial & Mall Dwell Hub"
+    },
+    {
+      "site_id": "MZ_0064",
+      "name": "Gulberg Micro-Zone 0064",
+      "is_flagship": 0,
+      "daily_charging_sessions": 61.0,
+      "oof_pred": 68.15,
+      "residual": -7.15,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_0773",
+      "name": "G-6 Micro-Zone 0773",
+      "is_flagship": 0,
+      "daily_charging_sessions": 84.0,
+      "oof_pred": 108.77,
+      "residual": -24.77,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_0967",
+      "name": "Blue Area Micro-Zone 0967",
+      "is_flagship": 0,
+      "daily_charging_sessions": 168.3,
+      "oof_pred": 159.49,
+      "residual": 8.81,
+      "cluster_archetype": "Commercial & Mall Dwell Hub"
+    },
+    {
+      "site_id": "MZ_1024",
+      "name": "F-8 Micro-Zone 1024",
+      "is_flagship": 0,
+      "daily_charging_sessions": 74.5,
+      "oof_pred": 72.5,
+      "residual": 2.0,
+      "cluster_archetype": "Commercial & Mall Dwell Hub"
+    },
+    {
+      "site_id": "MZ_0652",
+      "name": "Gulberg Micro-Zone 0652",
+      "is_flagship": 0,
+      "daily_charging_sessions": 68.4,
+      "oof_pred": 76.08,
+      "residual": -7.68,
+      "cluster_archetype": "Institutional & Workplace Zone"
+    },
+    {
+      "site_id": "MZ_1313",
+      "name": "Saddar Micro-Zone 1313",
+      "is_flagship": 0,
+      "daily_charging_sessions": 150.0,
+      "oof_pred": 156.02,
+      "residual": -6.02,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_0859",
+      "name": "H-8 Micro-Zone 0859",
+      "is_flagship": 0,
+      "daily_charging_sessions": 126.1,
+      "oof_pred": 112.26,
+      "residual": 13.84,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_0817",
+      "name": "H-8 Micro-Zone 0817",
+      "is_flagship": 0,
+      "daily_charging_sessions": 93.5,
+      "oof_pred": 107.2,
+      "residual": -13.7,
+      "cluster_archetype": "Institutional & Workplace Zone"
+    },
+    {
+      "site_id": "MZ_0630",
+      "name": "Bahria Town Ph 1-8 Micro-Zone 0630",
+      "is_flagship": 0,
+      "daily_charging_sessions": 117.9,
+      "oof_pred": 134.24,
+      "residual": -16.34,
+      "cluster_archetype": "Commercial & Mall Dwell Hub"
+    },
+    {
+      "site_id": "MZ_0219",
+      "name": "DHA Phase-2 Micro-Zone 0219",
+      "is_flagship": 0,
+      "daily_charging_sessions": 64.3,
+      "oof_pred": 75.79,
+      "residual": -11.49,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_1579",
+      "name": "Saddar Micro-Zone 1579",
+      "is_flagship": 0,
+      "daily_charging_sessions": 92.7,
+      "oof_pred": 85.17,
+      "residual": 7.53,
+      "cluster_archetype": "Institutional & Workplace Zone"
+    },
+    {
+      "site_id": "MZ_0287",
+      "name": "Expressway Khanna-Koral Micro-Zone 0287",
+      "is_flagship": 0,
+      "daily_charging_sessions": 54.7,
+      "oof_pred": 59.52,
+      "residual": -4.82,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_1289",
+      "name": "Blue Area Micro-Zone 1289",
+      "is_flagship": 0,
+      "daily_charging_sessions": 43.3,
+      "oof_pred": 49.07,
+      "residual": -5.77,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_1175",
+      "name": "Chaklala Micro-Zone 1175",
+      "is_flagship": 0,
+      "daily_charging_sessions": 105.1,
+      "oof_pred": 94.02,
+      "residual": 11.08,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_0590",
+      "name": "F-8 Micro-Zone 0590",
+      "is_flagship": 0,
+      "daily_charging_sessions": 37.8,
+      "oof_pred": 42.81,
+      "residual": -5.01,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_1075",
+      "name": "Saddar Micro-Zone 1075",
+      "is_flagship": 0,
+      "daily_charging_sessions": 143.5,
+      "oof_pred": 135.77,
+      "residual": 7.73,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_1316",
+      "name": "Bahria Town Ph 1-8 Micro-Zone 1316",
+      "is_flagship": 0,
+      "daily_charging_sessions": 107.0,
+      "oof_pred": 126.4,
+      "residual": -19.4,
+      "cluster_archetype": "Commercial & Mall Dwell Hub"
+    },
+    {
+      "site_id": "MZ_0384",
+      "name": "I-8 Micro-Zone 0384",
+      "is_flagship": 0,
+      "daily_charging_sessions": 62.8,
+      "oof_pred": 60.4,
+      "residual": 2.4,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_1274",
+      "name": "Bahria Town Ph 1-8 Micro-Zone 1274",
+      "is_flagship": 0,
+      "daily_charging_sessions": 94.2,
+      "oof_pred": 99.62,
+      "residual": -5.42,
+      "cluster_archetype": "Institutional & Workplace Zone"
+    },
+    {
+      "site_id": "MZ_0701",
+      "name": "Blue Area Micro-Zone 0701",
+      "is_flagship": 0,
+      "daily_charging_sessions": 79.7,
+      "oof_pred": 70.69,
+      "residual": 9.01,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_1533",
+      "name": "Expressway Khanna-Koral Micro-Zone 1533",
+      "is_flagship": 0,
+      "daily_charging_sessions": 116.9,
+      "oof_pred": 112.52,
+      "residual": 4.38,
+      "cluster_archetype": "Institutional & Workplace Zone"
+    },
+    {
+      "site_id": "MZ_0629",
+      "name": "Chaklala Micro-Zone 0629",
+      "is_flagship": 0,
+      "daily_charging_sessions": 76.7,
+      "oof_pred": 92.25,
+      "residual": -15.55,
+      "cluster_archetype": "Institutional & Workplace Zone"
+    },
+    {
+      "site_id": "MZ_0694",
+      "name": "Gulberg Micro-Zone 0694",
+      "is_flagship": 0,
+      "daily_charging_sessions": 138.6,
+      "oof_pred": 142.61,
+      "residual": -4.01,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_0706",
+      "name": "I-8 Micro-Zone 0706",
+      "is_flagship": 0,
+      "daily_charging_sessions": 75.3,
+      "oof_pred": 86.46,
+      "residual": -11.16,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_0498",
+      "name": "Gulberg Micro-Zone 0498",
+      "is_flagship": 0,
+      "daily_charging_sessions": 139.5,
+      "oof_pred": 123.6,
+      "residual": 15.9,
+      "cluster_archetype": "Institutional & Workplace Zone"
+    },
+    {
+      "site_id": "MZ_1169",
+      "name": "Expressway Khanna-Koral Micro-Zone 1169",
+      "is_flagship": 0,
+      "daily_charging_sessions": 151.1,
+      "oof_pred": 158.93,
+      "residual": -7.83,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_0491",
+      "name": "Blue Area Micro-Zone 0491",
+      "is_flagship": 0,
+      "daily_charging_sessions": 93.8,
+      "oof_pred": 72.67,
+      "residual": 21.13,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_1525",
+      "name": "Chaklala Micro-Zone 1525",
+      "is_flagship": 0,
+      "daily_charging_sessions": 66.5,
+      "oof_pred": 63.5,
+      "residual": 3.0,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_0707",
+      "name": "Expressway Khanna-Koral Micro-Zone 0707",
+      "is_flagship": 0,
+      "daily_charging_sessions": 61.8,
+      "oof_pred": 67.23,
+      "residual": -5.43,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_0775",
+      "name": "H-8 Micro-Zone 0775",
+      "is_flagship": 0,
+      "daily_charging_sessions": 127.9,
+      "oof_pred": 136.16,
+      "residual": -8.26,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_1256",
+      "name": "Murree Rd Micro-Zone 1256",
+      "is_flagship": 0,
+      "daily_charging_sessions": 122.1,
+      "oof_pred": 120.89,
+      "residual": 1.21,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_0980",
+      "name": "Bahria Town Ph 1-8 Micro-Zone 0980",
+      "is_flagship": 0,
+      "daily_charging_sessions": 141.3,
+      "oof_pred": 141.8,
+      "residual": -0.5,
+      "cluster_archetype": "Commercial & Mall Dwell Hub"
+    },
+    {
+      "site_id": "MZ_1300",
+      "name": "Pirwadhai Micro-Zone 1300",
+      "is_flagship": 0,
+      "daily_charging_sessions": 171.0,
+      "oof_pred": 141.35,
+      "residual": 29.65,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_0278",
+      "name": "Pirwadhai Micro-Zone 0278",
+      "is_flagship": 0,
+      "daily_charging_sessions": 144.9,
+      "oof_pred": 147.37,
+      "residual": -2.47,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_1241",
+      "name": "DHA Phase-2 Micro-Zone 1241",
+      "is_flagship": 0,
+      "daily_charging_sessions": 71.8,
+      "oof_pred": 77.25,
+      "residual": -5.45,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_0950",
+      "name": "Pirwadhai Micro-Zone 0950",
+      "is_flagship": 0,
+      "daily_charging_sessions": 125.1,
+      "oof_pred": 136.59,
+      "residual": -11.49,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_0794",
+      "name": "Murree Rd Micro-Zone 0794",
+      "is_flagship": 0,
+      "daily_charging_sessions": 157.9,
+      "oof_pred": 139.02,
+      "residual": 18.88,
+      "cluster_archetype": "Transit & Highway Corridor"
+    },
+    {
+      "site_id": "MZ_0237",
+      "name": "Chaklala Micro-Zone 0237",
+      "is_flagship": 0,
+      "daily_charging_sessions": 89.2,
+      "oof_pred": 94.6,
+      "residual": -5.4,
+      "cluster_archetype": "Institutional & Workplace Zone"
+    },
+    {
+      "site_id": "MZ_0671",
+      "name": "Chaklala Micro-Zone 0671",
+      "is_flagship": 0,
+      "daily_charging_sessions": 19.5,
+      "oof_pred": 35.42,
+      "residual": -15.92,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    },
+    {
+      "site_id": "MZ_1334",
+      "name": "G-10 Micro-Zone 1334",
+      "is_flagship": 0,
+      "daily_charging_sessions": 59.8,
+      "oof_pred": 67.21,
+      "residual": -7.41,
+      "cluster_archetype": "Suburban & Residential Catchment"
+    }
+  ],
+  "residual_histogram": {
+    "bin_centers": [
+      -32.61,
+      -29.52,
+      -26.42,
+      -23.33,
+      -20.24,
+      -17.14,
+      -14.05,
+      -10.95,
+      -7.86,
+      -4.77,
+      -1.67,
+      1.42,
+      4.52,
+      7.61,
+      10.7,
+      13.8,
+      16.89,
+      19.99,
+      23.08,
+      26.17,
+      29.27,
+      32.36
+    ],
+    "counts": [
+      4,
+      6,
+      8,
+      26,
+      29,
+      57,
+      83,
+      117,
+      131,
+      161,
+      187,
+      187,
+      166,
+      155,
+      117,
+      88,
+      38,
+      37,
+      25,
+      10,
+      5,
+      3
+    ]
+  }
+}

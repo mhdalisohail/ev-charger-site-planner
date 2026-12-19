@@ -1,0 +1,2595 @@
+{
+  "permutation_importance": [
+    {
+      "feature": "parking_accessibility_ratio",
+      "label": "Parking Accessibility Ratio",
+      "importance_mean": 0.3434,
+      "importance_std": 0.0122
+    },
+    {
+      "feature": "passby_ev_flux_idx",
+      "label": "Pass-by EV Traffic Flux",
+      "importance_mean": 0.089,
+      "importance_std": 0.0043
+    },
+    {
+      "feature": "commercial_dwell_gravity",
+      "label": "Commercial Dwell Gravity",
+      "importance_mean": 0.0632,
+      "importance_std": 0.0022
+    },
+    {
+      "feature": "arterial_adt_traffic",
+      "label": "Arterial Daily Traffic (ADT)",
+      "importance_mean": 0.0375,
+      "importance_std": 0.0017
+    },
+    {
+      "feature": "parking_bays",
+      "label": "Available Parking Stalls",
+      "importance_mean": 0.0178,
+      "importance_std": 0.0005
+    },
+    {
+      "feature": "urban_compactness_score",
+      "label": "Urban Compactness Synergy",
+      "importance_mean": 0.0136,
+      "importance_std": 0.0007
+    },
+    {
+      "feature": "betweenness_centrality",
+      "label": "Graph Betweenness Centrality",
+      "importance_mean": 0.0125,
+      "importance_std": 0.0007
+    },
+    {
+      "feature": "poi_dining_500m",
+      "label": "Dining POIs (500m Buffer)",
+      "importance_mean": 0.0062,
+      "importance_std": 0.0003
+    },
+    {
+      "feature": "poi_retail_500m",
+      "label": "Retail POIs (500m Buffer)",
+      "importance_mean": 0.0047,
+      "importance_std": 0.0003
+    },
+    {
+      "feature": "solar_canopy_potential_kw",
+      "label": "Solar PV Canopy Potential",
+      "importance_mean": 0.0043,
+      "importance_std": 0.0002
+    },
+    {
+      "feature": "closeness_centrality",
+      "label": "Graph Closeness Centrality",
+      "importance_mean": 0.0041,
+      "importance_std": 0.0003
+    },
+    {
+      "feature": "pop_density_sqkm",
+      "label": "Population Density (/km\u00b2)",
+      "importance_mean": 0.0031,
+      "importance_std": 0.0002
+    },
+    {
+      "feature": "ev_ownership_propensity",
+      "label": "EV Ownership Propensity",
+      "importance_mean": 0.003,
+      "importance_std": 0.0002
+    },
+    {
+      "feature": "evening_congestion_idx",
+      "label": "Evening Rush Congestion",
+      "importance_mean": 0.0029,
+      "importance_std": 0.0002
+    },
+    {
+      "feature": "avg_corridor_speed_kmh",
+      "label": "Corridor Speed (km/h)",
+      "importance_mean": 0.0024,
+      "importance_std": 0.0001
+    },
+    {
+      "feature": "transit_stop_dist_m",
+      "label": "Transit Terminal Distance (m)",
+      "importance_mean": 0.0022,
+      "importance_std": 0.0002
+    },
+    {
+      "feature": "poi_workplace_1km",
+      "label": "Workplace POIs (1km Buffer)",
+      "importance_mean": 0.0021,
+      "importance_std": 0.0001
+    },
+    {
+      "feature": "substation_dist_m",
+      "label": "IESCO Substation Dist (m)",
+      "importance_mean": 0.002,
+      "importance_std": 0.0001
+    }
+  ],
+  "pdp_curves": {
+    "passby_ev_flux_idx": {
+      "label": "Pass-by EV Traffic Flux",
+      "grid": [
+        0.0525,
+        0.0789,
+        0.1054,
+        0.1318,
+        0.1583,
+        0.1847,
+        0.2111,
+        0.2376,
+        0.264,
+        0.2904,
+        0.3169,
+        0.3433,
+        0.3698,
+        0.3962,
+        0.4226,
+        0.4491,
+        0.4755,
+        0.5019,
+        0.5284,
+        0.5548,
+        0.5813,
+        0.6077,
+        0.6341,
+        0.6606,
+        0.687,
+        0.7134,
+        0.7399,
+        0.7663
+      ],
+      "mean_sessions": [
+        100.15,
+        100.15,
+        101.18,
+        101.27,
+        102.09,
+        102.66,
+        103.1,
+        104.1,
+        106.11,
+        106.86,
+        106.89,
+        108.21,
+        108.22,
+        108.27,
+        112.24,
+        113.13,
+        112.92,
+        114.81,
+        115.04,
+        115.38,
+        115.52,
+        116.01,
+        116.26,
+        116.26,
+        116.34,
+        117.21,
+        117.33,
+        117.33
+      ],
+      "ice_p15": [
+        59.15,
+        59.15,
+        60.28,
+        60.94,
+        61.61,
+        62.83,
+        63.34,
+        64.64,
+        66.16,
+        66.25,
+        66.31,
+        68.06,
+        68.24,
+        68.5,
+        68.19,
+        69.34,
+        68.77,
+        69.05,
+        69.05,
+        69.05,
+        69.05,
+        69.17,
+        69.17,
+        69.17,
+        69.24,
+        71.25,
+        71.25,
+        71.25
+      ],
+      "ice_p85": [
+        131.5,
+        131.5,
+        132.55,
+        132.55,
+        132.98,
+        133.03,
+        133.15,
+        134.11,
+        137.61,
+        139.39,
+        139.39,
+        140.29,
+        140.29,
+        140.39,
+        146.31,
+        147.17,
+        147.2,
+        149.99,
+        149.99,
+        151.09,
+        151.83,
+        153.19,
+        154.09,
+        154.09,
+        154.09,
+        154.09,
+        154.47,
+        154.47
+      ]
+    },
+    "commercial_dwell_gravity": {
+      "label": "Commercial Dwell Gravity",
+      "grid": [
+        12.6085,
+        17.0739,
+        21.5393,
+        26.0047,
+        30.4701,
+        34.9355,
+        39.4009,
+        43.8664,
+        48.3318,
+        52.7972,
+        57.2626,
+        61.728,
+        66.1934,
+        70.6588,
+        75.1242,
+        79.5896,
+        84.055,
+        88.5204,
+        92.9858,
+        97.4512,
+        101.9166,
+        106.3821,
+        110.8475,
+        115.3129,
+        119.7783,
+        124.2437,
+        128.7091,
+        133.1745
+      ],
+      "mean_sessions": [
+        98.55,
+        98.89,
+        100.33,
+        100.48,
+        101.26,
+        102.68,
+        104.26,
+        105.37,
+        105.37,
+        105.46,
+        105.48,
+        108.83,
+        109.22,
+        109.45,
+        110.39,
+        113.06,
+        112.53,
+        112.69,
+        113.01,
+        113.53,
+        113.98,
+        114.16,
+        114.75,
+        114.94,
+        114.97,
+        115.02,
+        113.81,
+        113.49
+      ],
+      "ice_p15": [
+        56.67,
+        57.18,
+        62.02,
+        62.55,
+        63.6,
+        65.0,
+        66.08,
+        66.08,
+        66.08,
+        66.08,
+        66.08,
+        67.74,
+        67.88,
+        67.89,
+        67.89,
+        69.78,
+        68.8,
+        69.02,
+        68.86,
+        68.86,
+        68.86,
+        68.86,
+        69.76,
+        69.76,
+        69.76,
+        69.58,
+        67.82,
+        67.51
+      ],
+      "ice_p85": [
+        137.3,
+        137.29,
+        137.53,
+        137.53,
+        138.27,
+        139.26,
+        139.6,
+        139.91,
+        139.91,
+        139.91,
+        139.91,
+        145.22,
+        145.22,
+        145.22,
+        146.54,
+        148.52,
+        147.88,
+        148.44,
+        149.15,
+        149.4,
+        150.15,
+        150.26,
+        150.31,
+        150.39,
+        150.39,
+        150.74,
+        149.58,
+        149.57
+      ]
+    },
+    "arterial_adt_traffic": {
+      "label": "Arterial Daily Traffic (ADT)",
+      "grid": [
+        29532.98,
+        33333.4074,
+        37133.8348,
+        40934.2622,
+        44734.6896,
+        48535.117,
+        52335.5444,
+        56135.9719,
+        59936.3993,
+        63736.8267,
+        67537.2541,
+        71337.6815,
+        75138.1089,
+        78938.5363,
+        82738.9637,
+        86539.3911,
+        90339.8185,
+        94140.2459,
+        97940.6733,
+        101741.1007,
+        105541.5281,
+        109341.9556,
+        113142.383,
+        116942.8104,
+        120743.2378,
+        124543.6652,
+        128344.0926,
+        132144.52
+      ],
+      "mean_sessions": [
+        101.98,
+        101.98,
+        102.25,
+        102.56,
+        103.14,
+        103.17,
+        103.59,
+        104.22,
+        104.76,
+        106.26,
+        106.49,
+        107.59,
+        107.68,
+        107.77,
+        109.46,
+        110.15,
+        110.22,
+        111.44,
+        111.72,
+        112.75,
+        113.22,
+        113.24,
+        113.26,
+        113.47,
+        113.54,
+        113.99,
+        114.15,
+        115.13
+      ],
+      "ice_p15": [
+        57.05,
+        57.05,
+        58.22,
+        59.53,
+        62.36,
+        62.56,
+        62.62,
+        62.9,
+        62.9,
+        63.69,
+        64.84,
+        64.84,
+        64.69,
+        65.08,
+        65.75,
+        67.01,
+        67.5,
+        67.37,
+        67.37,
+        67.59,
+        68.07,
+        68.07,
+        68.07,
+        68.0,
+        68.11,
+        69.07,
+        69.41,
+        69.37
+      ],
+      "ice_p85": [
+        138.1,
+        138.1,
+        138.1,
+        138.1,
+        138.1,
+        138.16,
+        138.39,
+        138.39,
+        138.39,
+        140.38,
+        140.64,
+        141.02,
+        141.45,
+        141.45,
+        143.88,
+        144.12,
+        143.94,
+        145.7,
+        145.78,
+        147.54,
+        148.07,
+        148.07,
+        148.07,
+        149.33,
+        149.33,
+        149.46,
+        149.58,
+        150.45
+      ]
+    },
+    "ev_ownership_propensity": {
+      "label": "EV Ownership Propensity",
+      "grid": [
+        0.2162,
+        0.2352,
+        0.2541,
+        0.2731,
+        0.292,
+        0.311,
+        0.3299,
+        0.3489,
+        0.3678,
+        0.3868,
+        0.4058,
+        0.4247,
+        0.4437,
+        0.4626,
+        0.4816,
+        0.5005,
+        0.5195,
+        0.5384,
+        0.5574,
+        0.5764,
+        0.5953,
+        0.6143,
+        0.6332,
+        0.6522,
+        0.6711,
+        0.6901,
+        0.7091,
+        0.728
+      ],
+      "mean_sessions": [
+        105.58,
+        106.39,
+        107.19,
+        107.54,
+        107.57,
+        107.6,
+        107.68,
+        107.65,
+        107.84,
+        107.87,
+        107.92,
+        107.91,
+        107.96,
+        108.03,
+        108.27,
+        108.43,
+        108.49,
+        108.51,
+        108.49,
+        108.49,
+        108.49,
+        108.49,
+        108.64,
+        108.73,
+        108.73,
+        109.25,
+        109.25,
+        109.25
+      ],
+      "ice_p15": [
+        58.49,
+        60.31,
+        61.28,
+        61.42,
+        61.53,
+        61.63,
+        61.89,
+        61.83,
+        61.9,
+        62.08,
+        62.08,
+        62.04,
+        62.04,
+        62.05,
+        62.26,
+        62.36,
+        62.42,
+        62.42,
+        62.42,
+        62.42,
+        62.42,
+        62.42,
+        62.38,
+        62.54,
+        62.54,
+        62.83,
+        62.83,
+        62.83
+      ],
+      "ice_p85": [
+        144.02,
+        144.92,
+        145.66,
+        146.5,
+        146.5,
+        146.46,
+        146.33,
+        146.24,
+        146.41,
+        146.57,
+        146.57,
+        146.57,
+        146.67,
+        146.94,
+        147.21,
+        147.65,
+        147.74,
+        147.74,
+        147.74,
+        147.74,
+        147.74,
+        147.74,
+        147.74,
+        147.74,
+        147.74,
+        148.04,
+        148.04,
+        148.04
+      ]
+    },
+    "betweenness_centrality": {
+      "label": "Graph Betweenness Centrality",
+      "grid": [
+        0.1556,
+        0.1813,
+        0.207,
+        0.2327,
+        0.2584,
+        0.2841,
+        0.3097,
+        0.3354,
+        0.3611,
+        0.3868,
+        0.4125,
+        0.4382,
+        0.4639,
+        0.4895,
+        0.5152,
+        0.5409,
+        0.5666,
+        0.5923,
+        0.618,
+        0.6436,
+        0.6693,
+        0.695,
+        0.7207,
+        0.7464,
+        0.7721,
+        0.7977,
+        0.8234,
+        0.8491
+      ],
+      "mean_sessions": [
+        105.74,
+        105.8,
+        105.8,
+        105.96,
+        105.96,
+        105.95,
+        105.95,
+        106.57,
+        106.57,
+        106.56,
+        106.54,
+        106.65,
+        106.65,
+        107.14,
+        107.12,
+        107.68,
+        107.68,
+        107.99,
+        108.0,
+        108.08,
+        108.69,
+        109.35,
+        109.42,
+        109.37,
+        109.39,
+        109.68,
+        110.1,
+        110.32
+      ],
+      "ice_p15": [
+        61.84,
+        62.03,
+        62.03,
+        62.03,
+        62.03,
+        61.88,
+        61.88,
+        61.88,
+        61.88,
+        61.8,
+        61.8,
+        61.82,
+        61.82,
+        62.76,
+        62.86,
+        62.86,
+        62.86,
+        62.86,
+        62.86,
+        62.86,
+        62.86,
+        63.15,
+        63.15,
+        63.15,
+        63.15,
+        63.15,
+        63.15,
+        63.06
+      ],
+      "ice_p85": [
+        143.24,
+        143.24,
+        143.24,
+        143.24,
+        143.24,
+        143.24,
+        143.24,
+        143.62,
+        143.62,
+        143.62,
+        143.62,
+        143.62,
+        143.62,
+        143.62,
+        143.62,
+        144.94,
+        144.94,
+        145.77,
+        145.77,
+        145.93,
+        147.03,
+        148.2,
+        148.43,
+        148.31,
+        148.31,
+        148.52,
+        149.15,
+        149.97
+      ]
+    },
+    "parking_bays": {
+      "label": "Available Parking Stalls",
+      "grid": [
+        20.0,
+        24.7037,
+        29.4074,
+        34.1111,
+        38.8148,
+        43.5185,
+        48.2222,
+        52.9259,
+        57.6296,
+        62.3333,
+        67.037,
+        71.7407,
+        76.4444,
+        81.1481,
+        85.8519,
+        90.5556,
+        95.2593,
+        99.963,
+        104.6667,
+        109.3704,
+        114.0741,
+        118.7778,
+        123.4815,
+        128.1852,
+        132.8889,
+        137.5926,
+        142.2963,
+        147.0
+      ],
+      "mean_sessions": [
+        103.64,
+        103.78,
+        103.78,
+        103.8,
+        104.29,
+        106.08,
+        107.01,
+        107.31,
+        108.35,
+        108.88,
+        109.19,
+        110.22,
+        110.23,
+        110.32,
+        110.38,
+        110.46,
+        110.45,
+        110.42,
+        109.55,
+        109.55,
+        109.55,
+        109.55,
+        109.55,
+        109.65,
+        109.65,
+        109.64,
+        109.64,
+        109.64
+      ],
+      "ice_p15": [
+        59.63,
+        59.71,
+        59.71,
+        59.74,
+        60.23,
+        63.3,
+        66.34,
+        66.39,
+        66.39,
+        66.68,
+        66.94,
+        67.79,
+        67.79,
+        67.49,
+        68.13,
+        68.13,
+        68.13,
+        67.96,
+        66.92,
+        66.92,
+        66.92,
+        66.92,
+        66.92,
+        67.13,
+        67.13,
+        67.13,
+        67.13,
+        67.13
+      ],
+      "ice_p85": [
+        140.35,
+        140.42,
+        140.42,
+        140.42,
+        140.91,
+        141.36,
+        141.36,
+        141.43,
+        144.39,
+        146.11,
+        147.1,
+        148.16,
+        148.16,
+        148.17,
+        148.17,
+        148.13,
+        148.13,
+        148.13,
+        147.85,
+        147.85,
+        147.85,
+        147.85,
+        147.85,
+        147.85,
+        147.85,
+        147.67,
+        147.67,
+        147.67
+      ]
+    },
+    "evening_congestion_idx": {
+      "label": "Evening Rush Congestion",
+      "grid": [
+        0.12,
+        0.1451,
+        0.1702,
+        0.1953,
+        0.2204,
+        0.2455,
+        0.2706,
+        0.2957,
+        0.3208,
+        0.3459,
+        0.371,
+        0.3962,
+        0.4213,
+        0.4464,
+        0.4715,
+        0.4966,
+        0.5217,
+        0.5468,
+        0.5719,
+        0.597,
+        0.6221,
+        0.6472,
+        0.6723,
+        0.6974,
+        0.7225,
+        0.7476,
+        0.7727,
+        0.7978
+      ],
+      "mean_sessions": [
+        106.98,
+        106.98,
+        106.98,
+        106.98,
+        106.99,
+        107.94,
+        107.92,
+        107.92,
+        107.98,
+        108.3,
+        108.3,
+        107.61,
+        108.01,
+        107.93,
+        108.0,
+        108.06,
+        108.0,
+        108.19,
+        109.0,
+        108.53,
+        108.82,
+        108.91,
+        108.97,
+        108.74,
+        108.74,
+        108.61,
+        108.24,
+        108.24
+      ],
+      "ice_p15": [
+        61.28,
+        61.28,
+        61.28,
+        61.28,
+        61.56,
+        61.96,
+        61.95,
+        61.95,
+        61.98,
+        62.28,
+        62.36,
+        61.89,
+        62.72,
+        62.64,
+        62.64,
+        62.71,
+        62.52,
+        62.56,
+        63.47,
+        62.95,
+        63.4,
+        63.48,
+        63.48,
+        63.38,
+        63.38,
+        63.23,
+        62.95,
+        62.95
+      ],
+      "ice_p85": [
+        145.58,
+        145.58,
+        145.58,
+        145.58,
+        145.58,
+        146.57,
+        146.46,
+        146.46,
+        146.46,
+        146.77,
+        146.77,
+        146.08,
+        146.27,
+        146.36,
+        146.41,
+        146.47,
+        146.47,
+        146.92,
+        147.79,
+        147.25,
+        147.27,
+        147.48,
+        147.97,
+        147.92,
+        147.92,
+        147.83,
+        147.49,
+        147.49
+      ]
+    },
+    "highway_dist_m": {
+      "label": "Highway Detour Distance (m)",
+      "grid": [
+        23.617,
+        117.6381,
+        211.6592,
+        305.6803,
+        399.7014,
+        493.7226,
+        587.7437,
+        681.7648,
+        775.7859,
+        869.807,
+        963.8281,
+        1057.8492,
+        1151.8703,
+        1245.8914,
+        1339.9126,
+        1433.9337,
+        1527.9548,
+        1621.9759,
+        1715.997,
+        1810.0181,
+        1904.0392,
+        1998.0603,
+        2092.0814,
+        2186.1026,
+        2280.1237,
+        2374.1448,
+        2468.1659,
+        2562.187
+      ],
+      "mean_sessions": [
+        107.82,
+        107.93,
+        107.97,
+        108.02,
+        108.06,
+        108.12,
+        108.12,
+        108.11,
+        108.09,
+        108.08,
+        108.07,
+        108.07,
+        108.1,
+        108.09,
+        108.09,
+        108.72,
+        108.72,
+        107.66,
+        107.66,
+        107.66,
+        107.66,
+        107.6,
+        107.6,
+        107.71,
+        107.71,
+        107.71,
+        107.52,
+        107.48
+      ],
+      "ice_p15": [
+        61.96,
+        61.99,
+        61.91,
+        61.91,
+        61.91,
+        61.91,
+        61.91,
+        61.91,
+        61.91,
+        61.91,
+        61.78,
+        61.78,
+        62.13,
+        61.96,
+        61.96,
+        62.01,
+        62.01,
+        61.53,
+        61.53,
+        61.53,
+        61.53,
+        61.47,
+        61.47,
+        61.53,
+        61.53,
+        61.53,
+        60.87,
+        60.79
+      ],
+      "ice_p85": [
+        146.87,
+        146.85,
+        147.19,
+        147.41,
+        147.43,
+        147.47,
+        147.47,
+        147.31,
+        147.25,
+        147.25,
+        147.25,
+        147.25,
+        147.25,
+        147.25,
+        147.25,
+        147.72,
+        147.72,
+        146.62,
+        146.62,
+        146.62,
+        146.62,
+        146.65,
+        146.65,
+        146.69,
+        146.69,
+        146.69,
+        146.69,
+        146.69
+      ]
+    }
+  },
+  "sample_local_shapley": {
+    "ISB_01": {
+      "base_value": 99.35,
+      "prediction": 173.64,
+      "top_contributions": [
+        {
+          "feature": "parking_accessibility_ratio",
+          "label": "Parking Accessibility Ratio",
+          "value": 130.0,
+          "shap_value": 29.034
+        },
+        {
+          "feature": "passby_ev_flux_idx",
+          "label": "Pass-by EV Traffic Flux",
+          "value": 0.572,
+          "shap_value": 17.358
+        },
+        {
+          "feature": "arterial_adt_traffic",
+          "label": "Arterial Daily Traffic (ADT)",
+          "value": 129124.0,
+          "shap_value": 7.072
+        },
+        {
+          "feature": "commercial_dwell_gravity",
+          "label": "Commercial Dwell Gravity",
+          "value": 148.25,
+          "shap_value": 5.897
+        },
+        {
+          "feature": "betweenness_centrality",
+          "label": "Graph Betweenness Centrality",
+          "value": 0.873,
+          "shap_value": 5.324
+        },
+        {
+          "feature": "poi_dining_500m",
+          "label": "Dining POIs (500m Buffer)",
+          "value": 44.0,
+          "shap_value": 3.417
+        },
+        {
+          "feature": "parking_bays",
+          "label": "Available Parking Stalls",
+          "value": 130.0,
+          "shap_value": 2.923
+        },
+        {
+          "feature": "poi_retail_500m",
+          "label": "Retail POIs (500m Buffer)",
+          "value": 63.0,
+          "shap_value": 2.346
+        },
+        {
+          "feature": "transit_stop_dist_m",
+          "label": "Transit Terminal Distance (m)",
+          "value": 80.5,
+          "shap_value": -1.772
+        },
+        {
+          "feature": "urban_compactness_score",
+          "label": "Urban Compactness Synergy",
+          "value": 0.61,
+          "shap_value": 1.422
+        },
+        {
+          "feature": "Land_Use_Category",
+          "label": "Land-Use Typology",
+          "value": 1.0,
+          "shap_value": 1.337
+        },
+        {
+          "feature": "closeness_centrality",
+          "label": "Graph Closeness Centrality",
+          "value": 0.66,
+          "shap_value": 1.007
+        }
+      ],
+      "all_contributions": [
+        {
+          "feature": "parking_accessibility_ratio",
+          "label": "Parking Accessibility Ratio",
+          "value": 130.0,
+          "shap_value": 29.034
+        },
+        {
+          "feature": "passby_ev_flux_idx",
+          "label": "Pass-by EV Traffic Flux",
+          "value": 0.572,
+          "shap_value": 17.358
+        },
+        {
+          "feature": "arterial_adt_traffic",
+          "label": "Arterial Daily Traffic (ADT)",
+          "value": 129124.0,
+          "shap_value": 7.072
+        },
+        {
+          "feature": "commercial_dwell_gravity",
+          "label": "Commercial Dwell Gravity",
+          "value": 148.25,
+          "shap_value": 5.897
+        },
+        {
+          "feature": "betweenness_centrality",
+          "label": "Graph Betweenness Centrality",
+          "value": 0.873,
+          "shap_value": 5.324
+        },
+        {
+          "feature": "poi_dining_500m",
+          "label": "Dining POIs (500m Buffer)",
+          "value": 44.0,
+          "shap_value": 3.417
+        },
+        {
+          "feature": "parking_bays",
+          "label": "Available Parking Stalls",
+          "value": 130.0,
+          "shap_value": 2.923
+        },
+        {
+          "feature": "poi_retail_500m",
+          "label": "Retail POIs (500m Buffer)",
+          "value": 63.0,
+          "shap_value": 2.346
+        },
+        {
+          "feature": "transit_stop_dist_m",
+          "label": "Transit Terminal Distance (m)",
+          "value": 80.5,
+          "shap_value": -1.772
+        },
+        {
+          "feature": "urban_compactness_score",
+          "label": "Urban Compactness Synergy",
+          "value": 0.61,
+          "shap_value": 1.422
+        },
+        {
+          "feature": "Land_Use_Category",
+          "label": "Land-Use Typology",
+          "value": 1.0,
+          "shap_value": 1.337
+        },
+        {
+          "feature": "closeness_centrality",
+          "label": "Graph Closeness Centrality",
+          "value": 0.66,
+          "shap_value": 1.007
+        },
+        {
+          "feature": "transformer_headroom_kw",
+          "label": "Transformer Headroom (kW)",
+          "value": 1515.0,
+          "shap_value": -0.835
+        },
+        {
+          "feature": "solar_canopy_potential_kw",
+          "label": "Solar PV Canopy Potential",
+          "value": 272.5,
+          "shap_value": 0.741
+        },
+        {
+          "feature": "median_household_income_pkr",
+          "label": "Median Household Income",
+          "value": 146419.0,
+          "shap_value": -0.679
+        },
+        {
+          "feature": "feeder_11kv_dist_m",
+          "label": "11kV Feeder Line Dist (m)",
+          "value": 434.2,
+          "shap_value": 0.426
+        },
+        {
+          "feature": "commercial_floor_ratio",
+          "label": "Commercial Floor Area Ratio",
+          "value": 3.29,
+          "shap_value": -0.424
+        },
+        {
+          "feature": "pop_density_sqkm",
+          "label": "Population Density (/km\u00b2)",
+          "value": 46234.0,
+          "shap_value": -0.411
+        },
+        {
+          "feature": "ev_ownership_propensity",
+          "label": "EV Ownership Propensity",
+          "value": 0.348,
+          "shap_value": -0.37
+        },
+        {
+          "feature": "poi_workplace_1km",
+          "label": "Workplace POIs (1km Buffer)",
+          "value": 55.0,
+          "shap_value": 0.362
+        },
+        {
+          "feature": "grid_voltage_stability_idx",
+          "label": "Grid Voltage Stability",
+          "value": 0.95,
+          "shap_value": 0.349
+        },
+        {
+          "feature": "land_cost_pkr_sqft",
+          "label": "Commercial Land Cost",
+          "value": 4600.0,
+          "shap_value": -0.323
+        },
+        {
+          "feature": "evening_congestion_idx",
+          "label": "Evening Rush Congestion",
+          "value": 0.841,
+          "shap_value": 0.228
+        },
+        {
+          "feature": "avg_corridor_speed_kmh",
+          "label": "Corridor Speed (km/h)",
+          "value": 45.6,
+          "shap_value": -0.167
+        },
+        {
+          "feature": "vehicle_density_per_hh",
+          "label": "Vehicles per Household",
+          "value": 0.79,
+          "shap_value": 0.125
+        },
+        {
+          "feature": "highway_dist_m",
+          "label": "Highway Detour Distance (m)",
+          "value": 0.0,
+          "shap_value": -0.091
+        },
+        {
+          "feature": "poi_healthcare_edu_1km",
+          "label": "Health/Edu POIs (1km Buffer)",
+          "value": 14.0,
+          "shap_value": -0.033
+        },
+        {
+          "feature": "substation_dist_m",
+          "label": "IESCO Substation Dist (m)",
+          "value": 1171.4,
+          "shap_value": 0.026
+        },
+        {
+          "feature": "grid_adequacy_index",
+          "label": "Electrical Grid Adequacy",
+          "value": 0.835,
+          "shap_value": -0.006
+        }
+      ]
+    },
+    "ISB_13": {
+      "base_value": 99.35,
+      "prediction": 208.18,
+      "top_contributions": [
+        {
+          "feature": "parking_accessibility_ratio",
+          "label": "Parking Accessibility Ratio",
+          "value": 115.0,
+          "shap_value": 35.686
+        },
+        {
+          "feature": "passby_ev_flux_idx",
+          "label": "Pass-by EV Traffic Flux",
+          "value": 1.077,
+          "shap_value": 33.137
+        },
+        {
+          "feature": "arterial_adt_traffic",
+          "label": "Arterial Daily Traffic (ADT)",
+          "value": 148000.0,
+          "shap_value": 11.652
+        },
+        {
+          "feature": "betweenness_centrality",
+          "label": "Graph Betweenness Centrality",
+          "value": 0.99,
+          "shap_value": 9.39
+        },
+        {
+          "feature": "urban_compactness_score",
+          "label": "Urban Compactness Synergy",
+          "value": 1.002,
+          "shap_value": 4.7
+        },
+        {
+          "feature": "parking_bays",
+          "label": "Available Parking Stalls",
+          "value": 115.0,
+          "shap_value": 2.87
+        },
+        {
+          "feature": "solar_canopy_potential_kw",
+          "label": "Solar PV Canopy Potential",
+          "value": 228.2,
+          "shap_value": 1.653
+        },
+        {
+          "feature": "commercial_dwell_gravity",
+          "label": "Commercial Dwell Gravity",
+          "value": 61.65,
+          "shap_value": 1.606
+        },
+        {
+          "feature": "Land_Use_Category",
+          "label": "Land-Use Typology",
+          "value": 1.0,
+          "shap_value": 1.304
+        },
+        {
+          "feature": "evening_congestion_idx",
+          "label": "Evening Rush Congestion",
+          "value": 0.671,
+          "shap_value": 1.278
+        },
+        {
+          "feature": "ev_ownership_propensity",
+          "label": "EV Ownership Propensity",
+          "value": 0.523,
+          "shap_value": 1.226
+        },
+        {
+          "feature": "closeness_centrality",
+          "label": "Graph Closeness Centrality",
+          "value": 0.917,
+          "shap_value": 1.156
+        }
+      ],
+      "all_contributions": [
+        {
+          "feature": "parking_accessibility_ratio",
+          "label": "Parking Accessibility Ratio",
+          "value": 115.0,
+          "shap_value": 35.686
+        },
+        {
+          "feature": "passby_ev_flux_idx",
+          "label": "Pass-by EV Traffic Flux",
+          "value": 1.077,
+          "shap_value": 33.137
+        },
+        {
+          "feature": "arterial_adt_traffic",
+          "label": "Arterial Daily Traffic (ADT)",
+          "value": 148000.0,
+          "shap_value": 11.652
+        },
+        {
+          "feature": "betweenness_centrality",
+          "label": "Graph Betweenness Centrality",
+          "value": 0.99,
+          "shap_value": 9.39
+        },
+        {
+          "feature": "urban_compactness_score",
+          "label": "Urban Compactness Synergy",
+          "value": 1.002,
+          "shap_value": 4.7
+        },
+        {
+          "feature": "parking_bays",
+          "label": "Available Parking Stalls",
+          "value": 115.0,
+          "shap_value": 2.87
+        },
+        {
+          "feature": "solar_canopy_potential_kw",
+          "label": "Solar PV Canopy Potential",
+          "value": 228.2,
+          "shap_value": 1.653
+        },
+        {
+          "feature": "commercial_dwell_gravity",
+          "label": "Commercial Dwell Gravity",
+          "value": 61.65,
+          "shap_value": 1.606
+        },
+        {
+          "feature": "Land_Use_Category",
+          "label": "Land-Use Typology",
+          "value": 1.0,
+          "shap_value": 1.304
+        },
+        {
+          "feature": "evening_congestion_idx",
+          "label": "Evening Rush Congestion",
+          "value": 0.671,
+          "shap_value": 1.278
+        },
+        {
+          "feature": "ev_ownership_propensity",
+          "label": "EV Ownership Propensity",
+          "value": 0.523,
+          "shap_value": 1.226
+        },
+        {
+          "feature": "closeness_centrality",
+          "label": "Graph Closeness Centrality",
+          "value": 0.917,
+          "shap_value": 1.156
+        },
+        {
+          "feature": "poi_retail_500m",
+          "label": "Retail POIs (500m Buffer)",
+          "value": 26.0,
+          "shap_value": 1.097
+        },
+        {
+          "feature": "poi_workplace_1km",
+          "label": "Workplace POIs (1km Buffer)",
+          "value": 33.0,
+          "shap_value": 0.757
+        },
+        {
+          "feature": "feeder_11kv_dist_m",
+          "label": "11kV Feeder Line Dist (m)",
+          "value": 492.1,
+          "shap_value": 0.575
+        },
+        {
+          "feature": "transformer_headroom_kw",
+          "label": "Transformer Headroom (kW)",
+          "value": 1261.0,
+          "shap_value": -0.538
+        },
+        {
+          "feature": "avg_corridor_speed_kmh",
+          "label": "Corridor Speed (km/h)",
+          "value": 74.6,
+          "shap_value": 0.491
+        },
+        {
+          "feature": "commercial_floor_ratio",
+          "label": "Commercial Floor Area Ratio",
+          "value": 1.61,
+          "shap_value": 0.38
+        },
+        {
+          "feature": "pop_density_sqkm",
+          "label": "Population Density (/km\u00b2)",
+          "value": 54660.0,
+          "shap_value": 0.308
+        },
+        {
+          "feature": "grid_voltage_stability_idx",
+          "label": "Grid Voltage Stability",
+          "value": 0.903,
+          "shap_value": -0.223
+        },
+        {
+          "feature": "vehicle_density_per_hh",
+          "label": "Vehicles per Household",
+          "value": 1.14,
+          "shap_value": -0.197
+        },
+        {
+          "feature": "substation_dist_m",
+          "label": "IESCO Substation Dist (m)",
+          "value": 1660.9,
+          "shap_value": 0.191
+        },
+        {
+          "feature": "land_cost_pkr_sqft",
+          "label": "Commercial Land Cost",
+          "value": 3150.0,
+          "shap_value": 0.176
+        },
+        {
+          "feature": "poi_healthcare_edu_1km",
+          "label": "Health/Edu POIs (1km Buffer)",
+          "value": 10.0,
+          "shap_value": 0.145
+        },
+        {
+          "feature": "grid_adequacy_index",
+          "label": "Electrical Grid Adequacy",
+          "value": 0.626,
+          "shap_value": 0.129
+        },
+        {
+          "feature": "poi_dining_500m",
+          "label": "Dining POIs (500m Buffer)",
+          "value": 14.0,
+          "shap_value": -0.128
+        },
+        {
+          "feature": "median_household_income_pkr",
+          "label": "Median Household Income",
+          "value": 172761.0,
+          "shap_value": 0.061
+        },
+        {
+          "feature": "highway_dist_m",
+          "label": "Highway Detour Distance (m)",
+          "value": 0.0,
+          "shap_value": -0.044
+        },
+        {
+          "feature": "transit_stop_dist_m",
+          "label": "Transit Terminal Distance (m)",
+          "value": 406.6,
+          "shap_value": -0.01
+        }
+      ]
+    },
+    "ISB_21": {
+      "base_value": 99.35,
+      "prediction": 177.94,
+      "top_contributions": [
+        {
+          "feature": "parking_accessibility_ratio",
+          "label": "Parking Accessibility Ratio",
+          "value": 160.0,
+          "shap_value": 31.975
+        },
+        {
+          "feature": "passby_ev_flux_idx",
+          "label": "Pass-by EV Traffic Flux",
+          "value": 0.738,
+          "shap_value": 19.421
+        },
+        {
+          "feature": "arterial_adt_traffic",
+          "label": "Arterial Daily Traffic (ADT)",
+          "value": 148000.0,
+          "shap_value": 9.127
+        },
+        {
+          "feature": "betweenness_centrality",
+          "label": "Graph Betweenness Centrality",
+          "value": 0.943,
+          "shap_value": 6.656
+        },
+        {
+          "feature": "commercial_dwell_gravity",
+          "label": "Commercial Dwell Gravity",
+          "value": 91.0,
+          "shap_value": 6.117
+        },
+        {
+          "feature": "poi_retail_500m",
+          "label": "Retail POIs (500m Buffer)",
+          "value": 48.0,
+          "shap_value": 2.314
+        },
+        {
+          "feature": "parking_bays",
+          "label": "Available Parking Stalls",
+          "value": 160.0,
+          "shap_value": 2.272
+        },
+        {
+          "feature": "poi_dining_500m",
+          "label": "Dining POIs (500m Buffer)",
+          "value": 30.0,
+          "shap_value": 1.738
+        },
+        {
+          "feature": "urban_compactness_score",
+          "label": "Urban Compactness Synergy",
+          "value": 0.131,
+          "shap_value": -1.543
+        },
+        {
+          "feature": "Land_Use_Category",
+          "label": "Land-Use Typology",
+          "value": 1.0,
+          "shap_value": 1.338
+        },
+        {
+          "feature": "closeness_centrality",
+          "label": "Graph Closeness Centrality",
+          "value": 0.173,
+          "shap_value": -1.26
+        },
+        {
+          "feature": "poi_workplace_1km",
+          "label": "Workplace POIs (1km Buffer)",
+          "value": 10.0,
+          "shap_value": -1.02
+        }
+      ],
+      "all_contributions": [
+        {
+          "feature": "parking_accessibility_ratio",
+          "label": "Parking Accessibility Ratio",
+          "value": 160.0,
+          "shap_value": 31.975
+        },
+        {
+          "feature": "passby_ev_flux_idx",
+          "label": "Pass-by EV Traffic Flux",
+          "value": 0.738,
+          "shap_value": 19.421
+        },
+        {
+          "feature": "arterial_adt_traffic",
+          "label": "Arterial Daily Traffic (ADT)",
+          "value": 148000.0,
+          "shap_value": 9.127
+        },
+        {
+          "feature": "betweenness_centrality",
+          "label": "Graph Betweenness Centrality",
+          "value": 0.943,
+          "shap_value": 6.656
+        },
+        {
+          "feature": "commercial_dwell_gravity",
+          "label": "Commercial Dwell Gravity",
+          "value": 91.0,
+          "shap_value": 6.117
+        },
+        {
+          "feature": "poi_retail_500m",
+          "label": "Retail POIs (500m Buffer)",
+          "value": 48.0,
+          "shap_value": 2.314
+        },
+        {
+          "feature": "parking_bays",
+          "label": "Available Parking Stalls",
+          "value": 160.0,
+          "shap_value": 2.272
+        },
+        {
+          "feature": "poi_dining_500m",
+          "label": "Dining POIs (500m Buffer)",
+          "value": 30.0,
+          "shap_value": 1.738
+        },
+        {
+          "feature": "urban_compactness_score",
+          "label": "Urban Compactness Synergy",
+          "value": 0.131,
+          "shap_value": -1.543
+        },
+        {
+          "feature": "Land_Use_Category",
+          "label": "Land-Use Typology",
+          "value": 1.0,
+          "shap_value": 1.338
+        },
+        {
+          "feature": "closeness_centrality",
+          "label": "Graph Closeness Centrality",
+          "value": 0.173,
+          "shap_value": -1.26
+        },
+        {
+          "feature": "poi_workplace_1km",
+          "label": "Workplace POIs (1km Buffer)",
+          "value": 10.0,
+          "shap_value": -1.02
+        },
+        {
+          "feature": "solar_canopy_potential_kw",
+          "label": "Solar PV Canopy Potential",
+          "value": 299.5,
+          "shap_value": 1.002
+        },
+        {
+          "feature": "transit_stop_dist_m",
+          "label": "Transit Terminal Distance (m)",
+          "value": 166.4,
+          "shap_value": -0.968
+        },
+        {
+          "feature": "evening_congestion_idx",
+          "label": "Evening Rush Congestion",
+          "value": 0.631,
+          "shap_value": 0.719
+        },
+        {
+          "feature": "grid_voltage_stability_idx",
+          "label": "Grid Voltage Stability",
+          "value": 0.966,
+          "shap_value": 0.688
+        },
+        {
+          "feature": "feeder_11kv_dist_m",
+          "label": "11kV Feeder Line Dist (m)",
+          "value": 319.9,
+          "shap_value": 0.481
+        },
+        {
+          "feature": "commercial_floor_ratio",
+          "label": "Commercial Floor Area Ratio",
+          "value": 1.65,
+          "shap_value": 0.437
+        },
+        {
+          "feature": "vehicle_density_per_hh",
+          "label": "Vehicles per Household",
+          "value": 1.31,
+          "shap_value": -0.409
+        },
+        {
+          "feature": "avg_corridor_speed_kmh",
+          "label": "Corridor Speed (km/h)",
+          "value": 71.5,
+          "shap_value": 0.362
+        },
+        {
+          "feature": "transformer_headroom_kw",
+          "label": "Transformer Headroom (kW)",
+          "value": 1473.0,
+          "shap_value": -0.358
+        },
+        {
+          "feature": "pop_density_sqkm",
+          "label": "Population Density (/km\u00b2)",
+          "value": 37725.0,
+          "shap_value": -0.314
+        },
+        {
+          "feature": "substation_dist_m",
+          "label": "IESCO Substation Dist (m)",
+          "value": 649.1,
+          "shap_value": -0.206
+        },
+        {
+          "feature": "ev_ownership_propensity",
+          "label": "EV Ownership Propensity",
+          "value": 0.371,
+          "shap_value": -0.188
+        },
+        {
+          "feature": "land_cost_pkr_sqft",
+          "label": "Commercial Land Cost",
+          "value": 3700.0,
+          "shap_value": 0.167
+        },
+        {
+          "feature": "highway_dist_m",
+          "label": "Highway Detour Distance (m)",
+          "value": 0.0,
+          "shap_value": 0.052
+        },
+        {
+          "feature": "poi_healthcare_edu_1km",
+          "label": "Health/Edu POIs (1km Buffer)",
+          "value": 9.0,
+          "shap_value": -0.022
+        },
+        {
+          "feature": "grid_adequacy_index",
+          "label": "Electrical Grid Adequacy",
+          "value": 0.928,
+          "shap_value": 0.012
+        },
+        {
+          "feature": "median_household_income_pkr",
+          "label": "Median Household Income",
+          "value": 222924.0,
+          "shap_value": -0.003
+        }
+      ]
+    },
+    "RWP_01": {
+      "base_value": 99.35,
+      "prediction": 185.09,
+      "top_contributions": [
+        {
+          "feature": "parking_accessibility_ratio",
+          "label": "Parking Accessibility Ratio",
+          "value": 80.0,
+          "shap_value": 29.8
+        },
+        {
+          "feature": "passby_ev_flux_idx",
+          "label": "Pass-by EV Traffic Flux",
+          "value": 0.781,
+          "shap_value": 20.484
+        },
+        {
+          "feature": "arterial_adt_traffic",
+          "label": "Arterial Daily Traffic (ADT)",
+          "value": 135952.0,
+          "shap_value": 9.864
+        },
+        {
+          "feature": "commercial_dwell_gravity",
+          "label": "Commercial Dwell Gravity",
+          "value": 113.6,
+          "shap_value": 7.636
+        },
+        {
+          "feature": "betweenness_centrality",
+          "label": "Graph Betweenness Centrality",
+          "value": 0.878,
+          "shap_value": 6.04
+        },
+        {
+          "feature": "parking_bays",
+          "label": "Available Parking Stalls",
+          "value": 80.0,
+          "shap_value": 3.221
+        },
+        {
+          "feature": "poi_retail_500m",
+          "label": "Retail POIs (500m Buffer)",
+          "value": 49.0,
+          "shap_value": 2.205
+        },
+        {
+          "feature": "poi_dining_500m",
+          "label": "Dining POIs (500m Buffer)",
+          "value": 31.0,
+          "shap_value": 1.869
+        },
+        {
+          "feature": "Land_Use_Category",
+          "label": "Land-Use Typology",
+          "value": 1.0,
+          "shap_value": 1.375
+        },
+        {
+          "feature": "urban_compactness_score",
+          "label": "Urban Compactness Synergy",
+          "value": 0.604,
+          "shap_value": 1.368
+        },
+        {
+          "feature": "closeness_centrality",
+          "label": "Graph Closeness Centrality",
+          "value": 0.55,
+          "shap_value": 0.753
+        },
+        {
+          "feature": "solar_canopy_potential_kw",
+          "label": "Solar PV Canopy Potential",
+          "value": 182.6,
+          "shap_value": 0.69
+        }
+      ],
+      "all_contributions": [
+        {
+          "feature": "parking_accessibility_ratio",
+          "label": "Parking Accessibility Ratio",
+          "value": 80.0,
+          "shap_value": 29.8
+        },
+        {
+          "feature": "passby_ev_flux_idx",
+          "label": "Pass-by EV Traffic Flux",
+          "value": 0.781,
+          "shap_value": 20.484
+        },
+        {
+          "feature": "arterial_adt_traffic",
+          "label": "Arterial Daily Traffic (ADT)",
+          "value": 135952.0,
+          "shap_value": 9.864
+        },
+        {
+          "feature": "commercial_dwell_gravity",
+          "label": "Commercial Dwell Gravity",
+          "value": 113.6,
+          "shap_value": 7.636
+        },
+        {
+          "feature": "betweenness_centrality",
+          "label": "Graph Betweenness Centrality",
+          "value": 0.878,
+          "shap_value": 6.04
+        },
+        {
+          "feature": "parking_bays",
+          "label": "Available Parking Stalls",
+          "value": 80.0,
+          "shap_value": 3.221
+        },
+        {
+          "feature": "poi_retail_500m",
+          "label": "Retail POIs (500m Buffer)",
+          "value": 49.0,
+          "shap_value": 2.205
+        },
+        {
+          "feature": "poi_dining_500m",
+          "label": "Dining POIs (500m Buffer)",
+          "value": 31.0,
+          "shap_value": 1.869
+        },
+        {
+          "feature": "Land_Use_Category",
+          "label": "Land-Use Typology",
+          "value": 1.0,
+          "shap_value": 1.375
+        },
+        {
+          "feature": "urban_compactness_score",
+          "label": "Urban Compactness Synergy",
+          "value": 0.604,
+          "shap_value": 1.368
+        },
+        {
+          "feature": "closeness_centrality",
+          "label": "Graph Closeness Centrality",
+          "value": 0.55,
+          "shap_value": 0.753
+        },
+        {
+          "feature": "solar_canopy_potential_kw",
+          "label": "Solar PV Canopy Potential",
+          "value": 182.6,
+          "shap_value": 0.69
+        },
+        {
+          "feature": "poi_workplace_1km",
+          "label": "Workplace POIs (1km Buffer)",
+          "value": 47.0,
+          "shap_value": 0.667
+        },
+        {
+          "feature": "avg_corridor_speed_kmh",
+          "label": "Corridor Speed (km/h)",
+          "value": 32.1,
+          "shap_value": -0.556
+        },
+        {
+          "feature": "feeder_11kv_dist_m",
+          "label": "11kV Feeder Line Dist (m)",
+          "value": 328.6,
+          "shap_value": 0.406
+        },
+        {
+          "feature": "highway_dist_m",
+          "label": "Highway Detour Distance (m)",
+          "value": 0.0,
+          "shap_value": -0.346
+        },
+        {
+          "feature": "grid_voltage_stability_idx",
+          "label": "Grid Voltage Stability",
+          "value": 0.85,
+          "shap_value": 0.335
+        },
+        {
+          "feature": "median_household_income_pkr",
+          "label": "Median Household Income",
+          "value": 193596.0,
+          "shap_value": 0.256
+        },
+        {
+          "feature": "transit_stop_dist_m",
+          "label": "Transit Terminal Distance (m)",
+          "value": 298.7,
+          "shap_value": -0.242
+        },
+        {
+          "feature": "evening_congestion_idx",
+          "label": "Evening Rush Congestion",
+          "value": 0.965,
+          "shap_value": -0.222
+        },
+        {
+          "feature": "grid_adequacy_index",
+          "label": "Electrical Grid Adequacy",
+          "value": 0.503,
+          "shap_value": 0.219
+        },
+        {
+          "feature": "transformer_headroom_kw",
+          "label": "Transformer Headroom (kW)",
+          "value": 916.0,
+          "shap_value": -0.201
+        },
+        {
+          "feature": "ev_ownership_propensity",
+          "label": "EV Ownership Propensity",
+          "value": 0.45,
+          "shap_value": -0.107
+        },
+        {
+          "feature": "vehicle_density_per_hh",
+          "label": "Vehicles per Household",
+          "value": 1.05,
+          "shap_value": -0.104
+        },
+        {
+          "feature": "substation_dist_m",
+          "label": "IESCO Substation Dist (m)",
+          "value": 762.1,
+          "shap_value": 0.092
+        },
+        {
+          "feature": "pop_density_sqkm",
+          "label": "Population Density (/km\u00b2)",
+          "value": 54854.0,
+          "shap_value": 0.084
+        },
+        {
+          "feature": "land_cost_pkr_sqft",
+          "label": "Commercial Land Cost",
+          "value": 3750.0,
+          "shap_value": 0.061
+        },
+        {
+          "feature": "commercial_floor_ratio",
+          "label": "Commercial Floor Area Ratio",
+          "value": 2.15,
+          "shap_value": 0.053
+        },
+        {
+          "feature": "poi_healthcare_edu_1km",
+          "label": "Health/Edu POIs (1km Buffer)",
+          "value": 11.0,
+          "shap_value": 0.035
+        }
+      ]
+    }
+  },
+  "optimization_benchmarks": {
+    "nominal_220m": {
+      "status": "optimal",
+      "risk_mode": "nominal",
+      "budget_pkr": 220000000,
+      "invested_pkr": 218544620,
+      "budget_utilization_pct": 99.3,
+      "hubs_selected": 6,
+      "total_chargers": 43,
+      "total_reserved_grid_kw": 3612.0,
+      "daily_demand_served": 1032.0,
+      "total_metro_demand": 16936.7,
+      "coverage_pct": 6.1,
+      "selected_hubs": [
+        {
+          "site_id": "ISB_16",
+          "name": "Shifa International H-8",
+          "land_use_type": "Institutional_Tech",
+          "lat": 33.6765,
+          "lon": 73.0785,
+          "installed_chargers": 7,
+          "rated_power_kw": 840,
+          "reserved_grid_kw": 588.0,
+          "ml_pred_mean": 165.5,
+          "ml_pred_q95": 189.2,
+          "surge_factor": 1.14,
+          "sessions_allocated": 168.0,
+          "utilization_pct": 100.0,
+          "capex_pkr": 35725880,
+          "nearest_substation": "IESCO I-8 Grid Station",
+          "cluster_archetype": "Transit & Highway Corridor"
+        },
+        {
+          "site_id": "ISB_18",
+          "name": "Expressway PSO Service Khanna",
+          "land_use_type": "Highway_Fuel_Plaza",
+          "lat": 33.626,
+          "lon": 73.111,
+          "installed_chargers": 5,
+          "rated_power_kw": 600,
+          "reserved_grid_kw": 420.0,
+          "ml_pred_mean": 156.1,
+          "ml_pred_q95": 168.9,
+          "surge_factor": 1.08,
+          "sessions_allocated": 120.0,
+          "utilization_pct": 100.0,
+          "capex_pkr": 26785680,
+          "nearest_substation": "IESCO Khanna Pul Grid",
+          "cluster_archetype": "Transit & Highway Corridor"
+        },
+        {
+          "site_id": "RWP_01",
+          "name": "Saddar Bank Road CBD Core",
+          "land_use_type": "Commercial_Core",
+          "lat": 33.598,
+          "lon": 73.055,
+          "installed_chargers": 8,
+          "rated_power_kw": 960,
+          "reserved_grid_kw": 672.0,
+          "ml_pred_mean": 184.3,
+          "ml_pred_q95": 196.3,
+          "surge_factor": 1.07,
+          "sessions_allocated": 192.0,
+          "utilization_pct": 100.0,
+          "capex_pkr": 40195460,
+          "nearest_substation": "IESCO Cantt / Saddar Grid",
+          "cluster_archetype": "Transit & Highway Corridor"
+        },
+        {
+          "site_id": "RWP_02",
+          "name": "Saddar Metro Bus Terminal",
+          "land_use_type": "Transit_Interchange",
+          "lat": 33.5935,
+          "lon": 73.0515,
+          "installed_chargers": 8,
+          "rated_power_kw": 960,
+          "reserved_grid_kw": 672.0,
+          "ml_pred_mean": 133.8,
+          "ml_pred_q95": 153.3,
+          "surge_factor": 1.15,
+          "sessions_allocated": 192.0,
+          "utilization_pct": 100.0,
+          "capex_pkr": 39781720,
+          "nearest_substation": "IESCO Cantt / Saddar Grid",
+          "cluster_archetype": "Transit & Highway Corridor"
+        },
+        {
+          "site_id": "RWP_04",
+          "name": "Shamsabad Metro Park & Ride",
+          "land_use_type": "Transit_Interchange",
+          "lat": 33.645,
+          "lon": 73.078,
+          "installed_chargers": 8,
+          "rated_power_kw": 960,
+          "reserved_grid_kw": 672.0,
+          "ml_pred_mean": 213.0,
+          "ml_pred_q95": 197.4,
+          "surge_factor": 1.05,
+          "sessions_allocated": 192.0,
+          "utilization_pct": 100.0,
+          "capex_pkr": 39641140,
+          "nearest_substation": "IESCO Shamsabad Grid",
+          "cluster_archetype": "Transit & Highway Corridor"
+        },
+        {
+          "site_id": "RWP_12",
+          "name": "PWD Main Commercial Boulevard",
+          "land_use_type": "Commercial_Core",
+          "lat": 33.573,
+          "lon": 73.129,
+          "installed_chargers": 7,
+          "rated_power_kw": 840,
+          "reserved_grid_kw": 588.0,
+          "ml_pred_mean": 127.6,
+          "ml_pred_q95": 152.9,
+          "surge_factor": 1.2,
+          "sessions_allocated": 168.0,
+          "utilization_pct": 100.0,
+          "capex_pkr": 36414740,
+          "nearest_substation": "IESCO Koral / Gulberg Grid",
+          "cluster_archetype": "Transit & Highway Corridor"
+        }
+      ]
+    },
+    "robust_q95_220m": {
+      "status": "optimal",
+      "risk_mode": "robust_q95",
+      "budget_pkr": 220000000,
+      "invested_pkr": 218544620,
+      "budget_utilization_pct": 99.3,
+      "hubs_selected": 6,
+      "total_chargers": 43,
+      "total_reserved_grid_kw": 4022.5,
+      "daily_demand_served": 1032.0,
+      "total_metro_demand": 16936.7,
+      "coverage_pct": 6.1,
+      "selected_hubs": [
+        {
+          "site_id": "ISB_16",
+          "name": "Shifa International H-8",
+          "land_use_type": "Institutional_Tech",
+          "lat": 33.6765,
+          "lon": 73.0785,
+          "installed_chargers": 7,
+          "rated_power_kw": 840,
+          "reserved_grid_kw": 672.2,
+          "ml_pred_mean": 165.5,
+          "ml_pred_q95": 189.2,
+          "surge_factor": 1.14,
+          "sessions_allocated": 168.0,
+          "utilization_pct": 100.0,
+          "capex_pkr": 35725880,
+          "nearest_substation": "IESCO I-8 Grid Station",
+          "cluster_archetype": "Transit & Highway Corridor"
+        },
+        {
+          "site_id": "ISB_18",
+          "name": "Expressway PSO Service Khanna",
+          "land_use_type": "Highway_Fuel_Plaza",
+          "lat": 33.626,
+          "lon": 73.111,
+          "installed_chargers": 5,
+          "rated_power_kw": 600,
+          "reserved_grid_kw": 454.4,
+          "ml_pred_mean": 156.1,
+          "ml_pred_q95": 168.9,
+          "surge_factor": 1.08,
+          "sessions_allocated": 120.0,
+          "utilization_pct": 100.0,
+          "capex_pkr": 26785680,
+          "nearest_substation": "IESCO Khanna Pul Grid",
+          "cluster_archetype": "Transit & Highway Corridor"
+        },
+        {
+          "site_id": "RWP_01",
+          "name": "Saddar Bank Road CBD Core",
+          "land_use_type": "Commercial_Core",
+          "lat": 33.598,
+          "lon": 73.055,
+          "installed_chargers": 8,
+          "rated_power_kw": 960,
+          "reserved_grid_kw": 715.8,
+          "ml_pred_mean": 184.3,
+          "ml_pred_q95": 196.3,
+          "surge_factor": 1.07,
+          "sessions_allocated": 192.0,
+          "utilization_pct": 100.0,
+          "capex_pkr": 40195460,
+          "nearest_substation": "IESCO Cantt / Saddar Grid",
+          "cluster_archetype": "Transit & Highway Corridor"
+        },
+        {
+          "site_id": "RWP_02",
+          "name": "Saddar Metro Bus Terminal",
+          "land_use_type": "Transit_Interchange",
+          "lat": 33.5935,
+          "lon": 73.0515,
+          "installed_chargers": 8,
+          "rated_power_kw": 960,
+          "reserved_grid_kw": 769.9,
+          "ml_pred_mean": 133.8,
+          "ml_pred_q95": 153.3,
+          "surge_factor": 1.15,
+          "sessions_allocated": 192.0,
+          "utilization_pct": 100.0,
+          "capex_pkr": 39781720,
+          "nearest_substation": "IESCO Cantt / Saddar Grid",
+          "cluster_archetype": "Transit & Highway Corridor"
+        },
+        {
+          "site_id": "RWP_04",
+          "name": "Shamsabad Metro Park & Ride",
+          "land_use_type": "Transit_Interchange",
+          "lat": 33.645,
+          "lon": 73.078,
+          "installed_chargers": 8,
+          "rated_power_kw": 960,
+          "reserved_grid_kw": 705.6,
+          "ml_pred_mean": 213.0,
+          "ml_pred_q95": 197.4,
+          "surge_factor": 1.05,
+          "sessions_allocated": 192.0,
+          "utilization_pct": 100.0,
+          "capex_pkr": 39641140,
+          "nearest_substation": "IESCO Shamsabad Grid",
+          "cluster_archetype": "Transit & Highway Corridor"
+        },
+        {
+          "site_id": "RWP_12",
+          "name": "PWD Main Commercial Boulevard",
+          "land_use_type": "Commercial_Core",
+          "lat": 33.573,
+          "lon": 73.129,
+          "installed_chargers": 7,
+          "rated_power_kw": 840,
+          "reserved_grid_kw": 704.6,
+          "ml_pred_mean": 127.6,
+          "ml_pred_q95": 152.9,
+          "surge_factor": 1.2,
+          "sessions_allocated": 168.0,
+          "utilization_pct": 100.0,
+          "capex_pkr": 36414740,
+          "nearest_substation": "IESCO Koral / Gulberg Grid",
+          "cluster_archetype": "Transit & Highway Corridor"
+        }
+      ]
+    },
+    "nevp_2030_robust_450m": {
+      "status": "optimal",
+      "risk_mode": "robust_q95",
+      "budget_pkr": 450000000,
+      "invested_pkr": 449766840,
+      "budget_utilization_pct": 99.9,
+      "hubs_selected": 12,
+      "total_chargers": 89,
+      "total_reserved_grid_kw": 8148.4,
+      "daily_demand_served": 2136.0,
+      "total_metro_demand": 47422.5,
+      "coverage_pct": 4.5,
+      "selected_hubs": [
+        {
+          "site_id": "ISB_10",
+          "name": "I-9 Industrial & Tech Park",
+          "land_use_type": "Institutional_Tech",
+          "lat": 33.66,
+          "lon": 73.055,
+          "installed_chargers": 8,
+          "rated_power_kw": 960,
+          "reserved_grid_kw": 705.6,
+          "ml_pred_mean": 135.5,
+          "ml_pred_q95": 138.7,
+          "surge_factor": 1.05,
+          "sessions_allocated": 192.0,
+          "utilization_pct": 100.0,
+          "capex_pkr": 40703960,
+          "nearest_substation": "IESCO I-8 Grid Station",
+          "cluster_archetype": "Transit & Highway Corridor"
+        },
+        {
+          "site_id": "ISB_16",
+          "name": "Shifa International H-8",
+          "land_use_type": "Institutional_Tech",
+          "lat": 33.6765,
+          "lon": 73.0785,
+          "installed_chargers": 7,
+          "rated_power_kw": 840,
+          "reserved_grid_kw": 672.2,
+          "ml_pred_mean": 165.5,
+          "ml_pred_q95": 189.2,
+          "surge_factor": 1.14,
+          "sessions_allocated": 168.0,
+          "utilization_pct": 100.0,
+          "capex_pkr": 35725880,
+          "nearest_substation": "IESCO I-8 Grid Station",
+          "cluster_archetype": "Transit & Highway Corridor"
+        },
+        {
+          "site_id": "ISB_18",
+          "name": "Expressway PSO Service Khanna",
+          "land_use_type": "Highway_Fuel_Plaza",
+          "lat": 33.626,
+          "lon": 73.111,
+          "installed_chargers": 5,
+          "rated_power_kw": 600,
+          "reserved_grid_kw": 454.4,
+          "ml_pred_mean": 156.1,
+          "ml_pred_q95": 168.9,
+          "surge_factor": 1.08,
+          "sessions_allocated": 120.0,
+          "utilization_pct": 100.0,
+          "capex_pkr": 26785680,
+          "nearest_substation": "IESCO Khanna Pul Grid",
+          "cluster_archetype": "Transit & Highway Corridor"
+        },
+        {
+          "site_id": "ISB_20",
+          "name": "Gulberg Greens Civic Markaz",
+          "land_use_type": "Commercial_Core",
+          "lat": 33.578,
+          "lon": 73.148,
+          "installed_chargers": 8,
+          "rated_power_kw": 960,
+          "reserved_grid_kw": 747.0,
+          "ml_pred_mean": 175.5,
+          "ml_pred_q95": 195.1,
+          "surge_factor": 1.11,
+          "sessions_allocated": 192.0,
+          "utilization_pct": 100.0,
+          "capex_pkr": 39846660,
+          "nearest_substation": "IESCO Koral / Gulberg Grid",
+          "cluster_archetype": "Transit & Highway Corridor"
+        },
+        {
+          "site_id": "ISB_21",
+          "name": "Giga Mall WTC DHA Phase-2",
+          "land_use_type": "Shopping_Mall",
+          "lat": 33.523,
+          "lon": 73.161,
+          "installed_chargers": 8,
+          "rated_power_kw": 960,
+          "reserved_grid_kw": 732.8,
+          "ml_pred_mean": 180.2,
+          "ml_pred_q95": 196.5,
+          "surge_factor": 1.09,
+          "sessions_allocated": 192.0,
+          "utilization_pct": 100.0,
+          "capex_pkr": 40148640,
+          "nearest_substation": "IESCO DHA-2 / Giga Grid",
+          "cluster_archetype": "Commercial & Mall Dwell Hub"
+        },
+        {
+          "site_id": "ISB_22",
+          "name": "DHA Phase-2 Central Boulevard",
+          "land_use_type": "Commercial_Core",
+          "lat": 33.535,
+          "lon": 73.155,
+          "installed_chargers": 7,
+          "rated_power_kw": 840,
+          "reserved_grid_kw": 617.4,
+          "ml_pred_mean": 188.2,
+          "ml_pred_q95": 197.5,
+          "surge_factor": 1.05,
+          "sessions_allocated": 168.0,
+          "utilization_pct": 100.0,
+          "capex_pkr": 35870540,
+          "nearest_substation": "IESCO DHA-2 / Giga Grid",
+          "cluster_archetype": "Commercial & Mall Dwell Hub"
+        },
+        {
+          "site_id": "RWP_01",
+          "name": "Saddar Bank Road CBD Core",
+          "land_use_type": "Commercial_Core",
+          "lat": 33.598,
+          "lon": 73.055,
+          "installed_chargers": 8,
+          "rated_power_kw": 960,
+          "reserved_grid_kw": 715.8,
+          "ml_pred_mean": 184.3,
+          "ml_pred_q95": 196.3,
+          "surge_factor": 1.07,
+          "sessions_allocated": 192.0,
+          "utilization_pct": 100.0,
+          "capex_pkr": 40195460,
+          "nearest_substation": "IESCO Cantt / Saddar Grid",
+          "cluster_archetype": "Transit & Highway Corridor"
+        },
+        {
+          "site_id": "RWP_02",
+          "name": "Saddar Metro Bus Terminal",
+          "land_use_type": "Transit_Interchange",
+          "lat": 33.5935,
+          "lon": 73.0515,
+          "installed_chargers": 8,
+          "rated_power_kw": 960,
+          "reserved_grid_kw": 769.9,
+          "ml_pred_mean": 133.8,
+          "ml_pred_q95": 153.3,
+          "surge_factor": 1.15,
+          "sessions_allocated": 192.0,
+          "utilization_pct": 100.0,
+          "capex_pkr": 39781720,
+          "nearest_substation": "IESCO Cantt / Saddar Grid",
+          "cluster_archetype": "Transit & Highway Corridor"
+        },
+        {
+          "site_id": "RWP_04",
+          "name": "Shamsabad Metro Park & Ride",
+          "land_use_type": "Transit_Interchange",
+          "lat": 33.645,
+          "lon": 73.078,
+          "installed_chargers": 8,
+          "rated_power_kw": 960,
+          "reserved_grid_kw": 705.6,
+          "ml_pred_mean": 213.0,
+          "ml_pred_q95": 197.4,
+          "surge_factor": 1.05,
+          "sessions_allocated": 192.0,
+          "utilization_pct": 100.0,
+          "capex_pkr": 39641140,
+          "nearest_substation": "IESCO Shamsabad Grid",
+          "cluster_archetype": "Transit & Highway Corridor"
+        },
+        {
+          "site_id": "RWP_05",
+          "name": "Pirwadhai Inter-City Terminal",
+          "land_use_type": "Transit_Interchange",
+          "lat": 33.638,
+          "lon": 73.037,
+          "installed_chargers": 8,
+          "rated_power_kw": 960,
+          "reserved_grid_kw": 705.6,
+          "ml_pred_mean": 188.4,
+          "ml_pred_q95": 192.0,
+          "surge_factor": 1.05,
+          "sessions_allocated": 192.0,
+          "utilization_pct": 100.0,
+          "capex_pkr": 39675080,
+          "nearest_substation": "IESCO Pirwadhai / I-10 Grid",
+          "cluster_archetype": "Transit & Highway Corridor"
+        },
+        {
+          "site_id": "RWP_12",
+          "name": "PWD Main Commercial Boulevard",
+          "land_use_type": "Commercial_Core",
+          "lat": 33.573,
+          "lon": 73.129,
+          "installed_chargers": 7,
+          "rated_power_kw": 840,
+          "reserved_grid_kw": 704.6,
+          "ml_pred_mean": 127.6,
+          "ml_pred_q95": 152.9,
+          "surge_factor": 1.2,
+          "sessions_allocated": 168.0,
+          "utilization_pct": 100.0,
+          "capex_pkr": 36414740,
+          "nearest_substation": "IESCO Koral / Gulberg Grid",
+          "cluster_archetype": "Transit & Highway Corridor"
+        },
+        {
+          "site_id": "RWP_14",
+          "name": "Rawat T-Chowk GT/Expressway Hub",
+          "land_use_type": "Transit_Interchange",
+          "lat": 33.492,
+          "lon": 73.189,
+          "installed_chargers": 7,
+          "rated_power_kw": 840,
+          "reserved_grid_kw": 617.4,
+          "ml_pred_mean": 180.5,
+          "ml_pred_q95": 187.6,
+          "surge_factor": 1.05,
+          "sessions_allocated": 168.0,
+          "utilization_pct": 100.0,
+          "capex_pkr": 34977340,
+          "nearest_substation": "IESCO Rawat 220kV Complex",
+          "cluster_archetype": "Commercial & Mall Dwell Hub"
+        }
+      ]
+    }
+  }
+}

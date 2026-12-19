@@ -1,0 +1,22 @@
+{
+"type": "FeatureCollection",
+"name": "iesco_substations",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "sub_id": "GS_ISB_01", "name": "IESCO I-8 Grid Station", "voltage_kv": 132, "rated_mva": 40, "headroom_kw": 6500, "voltage_stability": 0.94, "lat": 33.671, "lon": 73.069 }, "geometry": { "type": "Point", "coordinates": [ 73.069, 33.671 ] } },
+{ "type": "Feature", "properties": { "sub_id": "GS_ISB_02", "name": "IESCO F-6 Diplomatic Grid", "voltage_kv": 132, "rated_mva": 30, "headroom_kw": 4200, "voltage_stability": 0.96, "lat": 33.726, "lon": 73.082 }, "geometry": { "type": "Point", "coordinates": [ 73.082, 33.726 ] } },
+{ "type": "Feature", "properties": { "sub_id": "GS_ISB_03", "name": "IESCO H-11 / NUST Grid", "voltage_kv": 132, "rated_mva": 35, "headroom_kw": 5800, "voltage_stability": 0.93, "lat": 33.649, "lon": 73.008 }, "geometry": { "type": "Point", "coordinates": [ 73.008, 33.649 ] } },
+{ "type": "Feature", "properties": { "sub_id": "GS_ISB_04", "name": "IESCO Zero Point / G-7 Grid", "voltage_kv": 132, "rated_mva": 50, "headroom_kw": 7500, "voltage_stability": 0.95, "lat": 33.699, "lon": 73.058 }, "geometry": { "type": "Point", "coordinates": [ 73.058, 33.699 ] } },
+{ "type": "Feature", "properties": { "sub_id": "GS_ISB_05", "name": "IESCO Rawal / Club Grid", "voltage_kv": 132, "rated_mva": 25, "headroom_kw": 2400, "voltage_stability": 0.87, "lat": 33.704, "lon": 73.109 }, "geometry": { "type": "Point", "coordinates": [ 73.109, 33.704 ] } },
+{ "type": "Feature", "properties": { "sub_id": "GS_ISB_06", "name": "IESCO G-11 Grid Station", "voltage_kv": 132, "rated_mva": 30, "headroom_kw": 4600, "voltage_stability": 0.91, "lat": 33.673, "lon": 72.991 }, "geometry": { "type": "Point", "coordinates": [ 72.991, 33.673 ] } },
+{ "type": "Feature", "properties": { "sub_id": "GS_ISB_07", "name": "IESCO Khanna Pul Grid", "voltage_kv": 132, "rated_mva": 40, "headroom_kw": 3100, "voltage_stability": 0.85, "lat": 33.621, "lon": 73.118 }, "geometry": { "type": "Point", "coordinates": [ 73.118, 33.621 ] } },
+{ "type": "Feature", "properties": { "sub_id": "GS_ISB_08", "name": "IESCO Koral / Gulberg Grid", "voltage_kv": 132, "rated_mva": 35, "headroom_kw": 4900, "voltage_stability": 0.9, "lat": 33.582, "lon": 73.142 }, "geometry": { "type": "Point", "coordinates": [ 73.142, 33.582 ] } },
+{ "type": "Feature", "properties": { "sub_id": "GS_ISB_09", "name": "IESCO DHA-2 / Giga Grid", "voltage_kv": 132, "rated_mva": 45, "headroom_kw": 6200, "voltage_stability": 0.95, "lat": 33.526, "lon": 73.167 }, "geometry": { "type": "Point", "coordinates": [ 73.167, 33.526 ] } },
+{ "type": "Feature", "properties": { "sub_id": "GS_RWP_01", "name": "IESCO Cantt / Saddar Grid", "voltage_kv": 132, "rated_mva": 45, "headroom_kw": 3800, "voltage_stability": 0.88, "lat": 33.592, "lon": 73.059 }, "geometry": { "type": "Point", "coordinates": [ 73.059, 33.592 ] } },
+{ "type": "Feature", "properties": { "sub_id": "GS_RWP_02", "name": "IESCO Shamsabad Grid", "voltage_kv": 132, "rated_mva": 35, "headroom_kw": 2700, "voltage_stability": 0.84, "lat": 33.642, "lon": 73.071 }, "geometry": { "type": "Point", "coordinates": [ 73.071, 33.642 ] } },
+{ "type": "Feature", "properties": { "sub_id": "GS_RWP_03", "name": "IESCO Pirwadhai / I-10 Grid", "voltage_kv": 132, "rated_mva": 40, "headroom_kw": 5000, "voltage_stability": 0.89, "lat": 33.644, "lon": 73.032 }, "geometry": { "type": "Point", "coordinates": [ 73.032, 33.644 ] } },
+{ "type": "Feature", "properties": { "sub_id": "GS_RWP_04", "name": "IESCO Bahria Ph-7 Grid", "voltage_kv": 132, "rated_mva": 30, "headroom_kw": 4800, "voltage_stability": 0.93, "lat": 33.521, "lon": 73.088 }, "geometry": { "type": "Point", "coordinates": [ 73.088, 33.521 ] } },
+{ "type": "Feature", "properties": { "sub_id": "GS_RWP_05", "name": "IESCO Chaklala Grid", "voltage_kv": 132, "rated_mva": 30, "headroom_kw": 3400, "voltage_stability": 0.88, "lat": 33.589, "lon": 73.082 }, "geometry": { "type": "Point", "coordinates": [ 73.082, 33.589 ] } },
+{ "type": "Feature", "properties": { "sub_id": "GS_RWP_06", "name": "IESCO Rawat 220kV Complex", "voltage_kv": 220, "rated_mva": 80, "headroom_kw": 11500, "voltage_stability": 0.97, "lat": 33.488, "lon": 73.195 }, "geometry": { "type": "Point", "coordinates": [ 73.195, 33.488 ] } }
+]
+}
