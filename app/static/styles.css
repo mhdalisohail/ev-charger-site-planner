@@ -522,9 +522,24 @@ body {
   border: 1px solid var(--border);
   padding: 10px 14px;
   border-radius: var(--radius-sm);
-  font-size: 0.8rem;
+  font-size: 0.81rem;
   color: var(--ink-secondary);
   margin-top: 14px;
+}
+
+.plain-guide {
+  background: #eff7f2;
+  border: 1px solid #cbe2d3;
+  color: #173b27;
+  padding: 11px 15px;
+  border-radius: 7px;
+  font-size: 0.83rem;
+  line-height: 1.5;
+  margin-bottom: 18px;
+}
+
+.plain-guide strong {
+  color: #0f301e;
 }
 
 /* ==================== MAPS ==================== */

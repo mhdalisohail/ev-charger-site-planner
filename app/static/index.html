@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TwinCities EV — Spatial ML &amp; Grid Workbench</title>
+  <title>TwinCities EV — Islamabad &amp; Rawalpindi EV Station Planner</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <link rel="stylesheet" href="/static/styles.css?v=5" />
+  <link rel="stylesheet" href="/static/styles.css?v=8" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 </head>
@@ -13,7 +13,7 @@
 
 <div class="app-shell">
 
-  <!-- ==================== LIGHT GREEN SIDEBAR ==================== -->
+  <!-- ==================== LIGHT GREEN SIDEBAR (8 EASY PAGES) ==================== -->
   <aside class="sidebar">
     <div class="sidebar-brand">
       <div class="brand-mark">
@@ -22,75 +22,59 @@
         </span>
         <div>
           <h1 class="brand-title">TwinCities EV</h1>
-          <p class="brand-caption">Spatial ML Workbench</p>
+          <p class="brand-caption">EV Station Planner</p>
         </div>
       </div>
       <div class="status-row">
-        <span class="dot-pulse"></span> Inference Engine Active
+        <span class="dot-pulse"></span> AI Models Ready
       </div>
     </div>
 
     <div class="nav-section">
-      <div class="nav-section-title">Planning Workspace</div>
+      <div class="nav-section-title">Planning Tools</div>
       <button class="nav-link active" data-page="page-map">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
-        Spatial Map
+        City Map
       </button>
       <button class="nav-link" data-page="page-predictor">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
-        Scenario Simulator
+        Demand Calculator
       </button>
       <button class="nav-link" data-page="page-temporal">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-        Hourly Load Profile
+        24-Hour Electricity
       </button>
-      <button class="nav-link" data-page="page-optimization">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-        Grid Siting (Gurobi)
-      </button>
-      <button class="nav-link" data-page="page-batch">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>
-        Batch CSV Scoring
-      </button>
-    </div>
-
-    <div class="nav-section">
-      <div class="nav-section-title">Spatial Insights</div>
-      <button class="nav-link" data-page="page-unsupervised">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="18" r="3"/></svg>
-        Urban Clusters
-      </button>
-      <button class="nav-link" data-page="page-xai">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-        Explainability (XAI)
-      </button>
-    </div>
-
-    <div class="nav-section">
-      <div class="nav-section-title">Model Validation &amp; About</div>
-      <button class="nav-link" data-page="page-regression">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-        Regression Models
-      </button>
-      <button class="nav-link" data-page="page-classification">
+      <button class="nav-link" data-page="page-planner">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-        Viability Classifier
+        Station Picker &amp; CSV
       </button>
-      <button class="nav-link" data-page="page-diagnostics">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-        Validation &amp; Ablation
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-section-title">ML Insights &amp; Proofs</div>
+      <button class="nav-link" data-page="page-clusters">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="18" r="3"/></svg>
+        Area Clustering
       </button>
-      <button class="nav-link" data-page="page-overview">
+      <button class="nav-link" data-page="page-why">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        Why This Score?
+      </button>
+      <button class="nav-link" data-page="page-accuracy">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        Model Accuracy
+      </button>
+      <button class="nav-link" data-page="page-about">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-        About &amp; Scorecard
+        About &amp; Data Sources
       </button>
     </div>
 
     <div class="sidebar-footer">
-      <strong>SCEE / IGIS &middot; NUST</strong><br>
-      M. Ali Sohail &middot; 472381<br>
+      <strong>CS-471 &middot; NUST IGIS</strong><br>
+      Meha Almas &middot; 463142<br>
       Ruba Fatima &middot; 455168<br>
-      Meha Almas &middot; 463142
+      M. Ali Sohail &middot; 472381
     </div>
   </aside>
 
@@ -99,166 +83,46 @@
     <div class="page-wrapper">
 
       <!-- ============================================================
-           ABOUT & TECHNICAL SCORECARD (BACK SECTION)
-           ============================================================ -->
-      <section id="page-overview" class="page-view">
-        <div class="page-header">
-          <div>
-            <div class="page-eyebrow">11 &middot; Documentation &amp; Technical Summary</div>
-            <h2 class="page-title">About the Project &amp; Model Validation Scorecard</h2>
-            <p class="page-desc">
-              System architecture, dataset scale, out-of-fold validation summary, and research team details for the Islamabad&ndash;Rawalpindi EV Charging ML Workbench.
-            </p>
-          </div>
-          <button class="btn" onclick="goToPage('page-map')">&larr; Back to Spatial Map</button>
-        </div>
-
-        <div class="card">
-          <div class="card-header">
-            <div>
-              <h3 class="card-title">Project Scope &amp; System Architecture</h3>
-              <div class="card-subtitle">Department of Geoinformatics, SCEE / IGIS &middot; National University of Sciences and Technology (NUST), Islamabad</div>
-            </div>
-          </div>
-          <p style="margin:0 0 12px 0;font-size:0.88rem;color:#43594d;line-height:1.65;">
-            <b>TwinCities EV</b> integrates multi-paradigm Machine Learning with electrical grid capacity constraints to plan fast-charging infrastructure across the Islamabad&ndash;Rawalpindi metropolitan corridor (projected in <code>EPSG:32643</code> / UTM Zone 43N). Rather than relying on single-point estimates, the platform combines continuous demand regression, 3-tier viability classification, conformalized prediction intervals, diurnal 24-hour load forecasting, unsupervised urban clustering, game-theoretic Shapley explainability, and Gurobi Mixed-Integer Linear Programming.
-          </p>
-          <div style="font-size:0.83rem;color:#13261c;background:#f2f6f3;padding:12px 16px;border-radius:6px;border:1px solid #dfe8e2;">
-            <b>Research Team:</b> Muhammad Ali Sohail (<code>472381</code>) &middot; Ruba Fatima (<code>455168</code>) &middot; Meha Almas (<code>463142</code>)
-          </div>
-        </div>
-
-        <div class="grid-kpi-3">
-          <div class="stat-card">
-            <div class="stat-label">Dataset Coverage</div>
-            <div class="stat-value" id="kpi-zones">1,640 Zones</div>
-            <div class="stat-note">40 commercial landmarks + 1,600 urban micro-zones across 34 engineered spatial, traffic, and electrical attributes.</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-label">Demand Regression Accuracy</div>
-            <div class="stat-value" id="kpi-r2">—</div>
-            <div class="stat-note" id="kpi-reg-name">Explains 91.7% of demand variance across held-out geographic districts.</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-label">3-Tier Viability Classifier</div>
-            <div class="stat-value" id="kpi-auc">—</div>
-            <div class="stat-note" id="kpi-cls-name">Separates High-ROI, Grid-Constrained, and Low-Demand sites.</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-label">90% Safety Range Coverage</div>
-            <div class="stat-value" id="kpi-picp">—</div>
-            <div class="stat-note" id="kpi-mpiw">Percentage of unseen sites whose true demand falls inside our predicted [Low &ndash; High] interval.</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-label">24-Hour Load Forecaster</div>
-            <div class="stat-value" id="kpi-hr-r2">—</div>
-            <div class="stat-note" id="kpi-hr-auc">Trained on 11,520 hourly observations across seasons and IESCO peak tariffs.</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-label">Feeder Bottleneck Sites</div>
-            <div class="stat-value" id="kpi-anomalies">—</div>
-            <div class="stat-note">High-demand locations (&ge; 105 cars/day) where local 11kV headroom is &le; 680 kW.</div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-header">
-            <div>
-              <h3 class="card-title">Workbench Modules</h3>
-              <div class="card-subtitle">Select a module to inspect models, run live predictions, or export scored datasets</div>
-            </div>
-          </div>
-          <div class="nav-card-grid">
-            <div class="quick-card" onclick="goToPage('page-map')">
-              <div class="quick-card-top"><span class="quick-num">01</span><span class="quick-arrow">&rarr;</span></div>
-              <h4>Spatial Map</h4>
-              <p>Explore 1,640 scored zones or click any street coordinate across the twin cities for live feature extraction and inference.</p>
-            </div>
-            <div class="quick-card" onclick="goToPage('page-predictor')">
-              <div class="quick-card-top"><span class="quick-num">02</span><span class="quick-arrow">&rarr;</span></div>
-              <h4>Scenario Simulator</h4>
-              <p>Adjust arterial traffic, POI density, parking stalls, and transformer headroom to compare all 10 trained models live.</p>
-            </div>
-            <div class="quick-card" onclick="goToPage('page-temporal')">
-              <div class="quick-card-top"><span class="quick-num">03</span><span class="quick-arrow">&rarr;</span></div>
-              <h4>Hourly Load Profile</h4>
-              <p>Simulate 24-hour kW demand curves across temperatures (6&deg;C&ndash;43&deg;C), weekends, and IESCO peak tariff hours.</p>
-            </div>
-            <div class="quick-card" onclick="goToPage('page-regression')">
-              <div class="quick-card-top"><span class="quick-num">04</span><span class="quick-arrow">&rarr;</span></div>
-              <h4>Regression Models</h4>
-              <p>Compare 10 algorithms under 5-Fold Spatial Block CV versus naive Random CV to quantify spatial leakage.</p>
-            </div>
-            <div class="quick-card" onclick="goToPage('page-classification')">
-              <div class="quick-card-top"><span class="quick-num">05</span><span class="quick-arrow">&rarr;</span></div>
-              <h4>Viability Classifier</h4>
-              <p>Review 8 multi-class classifiers with One-vs-Rest ROC curves, Precision-Recall curves, Confusion Matrix, and Calibration.</p>
-            </div>
-            <div class="quick-card" onclick="goToPage('page-unsupervised')">
-              <div class="quick-card-top"><span class="quick-num">06</span><span class="quick-arrow">&rarr;</span></div>
-              <h4>Urban Clusters</h4>
-              <p>Inspect 2D PCA manifolds, 4 K-Means urban charging archetypes, and IsolationForest transformer bottleneck alerts.</p>
-            </div>
-            <div class="quick-card" onclick="goToPage('page-xai')">
-              <div class="quick-card-top"><span class="quick-num">07</span><span class="quick-arrow">&rarr;</span></div>
-              <h4>Explainability (XAI)</h4>
-              <p>Examine global Permutation Importance, Partial Dependence (PDP/ICE) curves, and per-site Shapley attributions.</p>
-            </div>
-            <div class="quick-card" onclick="goToPage('page-batch')">
-              <div class="quick-card-top"><span class="quick-num">08</span><span class="quick-arrow">&rarr;</span></div>
-              <h4>Batch CSV Scoring</h4>
-              <p>Upload candidate site tables for automated KNN imputation, ensemble scoring, interval estimation, and CSV export.</p>
-            </div>
-            <div class="quick-card" onclick="goToPage('page-optimization')">
-              <div class="quick-card-top"><span class="quick-num">09</span><span class="quick-arrow">&rarr;</span></div>
-              <h4>Grid Siting (Gurobi)</h4>
-              <p>Couple 95th-percentile conformal demand bounds into Gurobi MILP to allocate charging hubs within IESCO feeder limits.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ============================================================
-           PAGE 2: SPATIAL MAP
+           PAGE 1: CITY MAP (DEFAULT HOME)
            ============================================================ -->
       <section id="page-map" class="page-view active">
         <div class="page-header">
           <div>
-            <div class="page-eyebrow">Islamabad &ndash; Rawalpindi Corridor &middot; Interactive Siting Map</div>
-            <h2 class="page-title">Metropolitan EV Demand &amp; Grid Explorer</h2>
+            <div class="page-eyebrow">Islamabad &amp; Rawalpindi &middot; Interactive EV Map</div>
+            <h2 class="page-title">Find the Best Places for EV Charging Stations</h2>
             <p class="page-desc">
-              Select any candidate hub or click any street location on the map to estimate daily EV charging demand, grid feasibility, and 24-hour load profiles.
+              Click any dot or click any street on the map to see how many electric cars will charge there per day and whether the local IESCO transformer has enough spare power.
             </p>
           </div>
-          <button class="btn btn-outline" onclick="goToPage('page-predictor')">Scenario Simulator &rarr;</button>
+          <button class="btn btn-outline" onclick="goToPage('page-predictor')">Try Demand Calculator &rarr;</button>
         </div>
 
         <div class="grid-map">
           <div class="card card-compact">
             <div class="map-controls">
               <div>
-                <label style="font-weight:600;margin-right:6px;">Overlay Metric:</label>
+                <label style="font-weight:600;margin-right:6px;">Color Map By:</label>
                 <select id="map-color-mode" style="width:auto;display:inline-block;">
-                  <option value="demand">Predicted Demand (Sessions / Day)</option>
-                  <option value="tier">Viability Classification Tier</option>
-                  <option value="cluster">K-Means Urban Archetype</option>
-                  <option value="bottleneck">Transformer Bottleneck Hotspots</option>
+                  <option value="demand">Expected Daily Cars (Demand)</option>
+                  <option value="tier">Site Grade (Grade A / B / C)</option>
+                  <option value="cluster">Area Type (4 K-Means Groups)</option>
+                  <option value="bottleneck">Transformer Power Shortages</option>
                 </select>
               </div>
               <div class="checkbox-row">
-                <label><input type="checkbox" id="chk-microzones" checked /> Micro-Zones</label>
-                <label><input type="checkbox" id="chk-flagships" checked /> Commercial Hubs</label>
-                <label><input type="checkbox" id="chk-substations" checked /> IESCO 132kV</label>
-                <label><input type="checkbox" id="chk-roads" checked /> Corridors</label>
+                <label><input type="checkbox" id="chk-microzones" checked /> 1,600 Zones</label>
+                <label><input type="checkbox" id="chk-flagships" checked /> 40 Famous Spots</label>
+                <label><input type="checkbox" id="chk-substations" checked /> IESCO Grids</label>
+                <label><input type="checkbox" id="chk-roads" checked /> Main Roads</label>
               </div>
             </div>
             <div id="geoai-map"></div>
             <div class="map-legend">
-              <span><span class="legend-dot" style="background:#166534;"></span>Tier-1 High-ROI</span>
-              <span><span class="legend-dot" style="background:#b45309;"></span>Tier-2 Grid-Limited</span>
-              <span><span class="legend-dot" style="background:#64748b;"></span>Tier-3 Low-Demand</span>
-              <span><span class="legend-dot" style="background:#0f766e;"></span>IESCO 132kV Grid</span>
-              <span><span class="legend-dot" style="background:#be123c;"></span>Bottleneck / Custom Pin</span>
+              <span><span class="legend-dot" style="background:#166534;"></span>Grade A (Best to Build)</span>
+              <span><span class="legend-dot" style="background:#b45309;"></span>Grade B (Medium / Power Limit)</span>
+              <span><span class="legend-dot" style="background:#64748b;"></span>Grade C (Low Demand)</span>
+              <span><span class="legend-dot" style="background:#0f766e;"></span>IESCO 132kV Grid Station</span>
+              <span><span class="legend-dot" style="background:#be123c;"></span>Power Shortage / Clicked Spot</span>
             </div>
           </div>
 
@@ -266,55 +130,55 @@
             <div class="card-header">
               <div>
                 <h3 class="card-title" id="insp-title">Centaurus Mall Blue Area</h3>
-                <div class="card-subtitle" id="insp-sub">ISB_01 &middot; Shopping_Mall</div>
+                <div class="card-subtitle" id="insp-sub">ISB_01 &middot; Shopping Mall</div>
               </div>
-              <span class="badge badge-sage" id="insp-archetype">Commercial Hub</span>
+              <span class="badge badge-sage" id="insp-archetype">Commercial Area</span>
             </div>
 
             <div class="pred-hero">
               <div>
-                <div class="stat-label">Predicted Daily Sessions</div>
-                <div class="pred-big"><span id="insp-sessions">—</span> <span style="font-size:0.86rem;font-weight:500;color:#43594d;font-family:'Plus Jakarta Sans',sans-serif;">/ day</span></div>
-                <div class="pred-meta mono" id="insp-ci">90% CQR: [— to —]</div>
+                <div class="stat-label">AI Predicted EV Demand</div>
+                <div class="pred-big"><span id="insp-sessions">—</span> <span style="font-size:0.86rem;font-weight:500;color:#43594d;font-family:'Plus Jakarta Sans',sans-serif;">cars / day</span></div>
+                <div class="pred-meta mono" id="insp-ci">Expected Range: — to — cars/day</div>
               </div>
               <div style="text-align:right;">
-                <span class="badge badge-emerald" id="insp-tier-badge">Tier-1</span>
-                <div class="pred-meta" id="insp-anomaly-badge" style="margin-top:6px;">Grid Healthy</div>
+                <span class="badge badge-emerald" id="insp-tier-badge">Grade A</span>
+                <div class="pred-meta" id="insp-anomaly-badge" style="margin-top:6px;">Transformer OK</div>
               </div>
             </div>
 
             <div class="subtab-bar" style="width:100%;justify-content:space-between;">
-              <button class="subtab-btn active" onclick="switchSubTab('map-insp', 'insp-pane-probs', this)" style="flex:1;">Probabilities</button>
-              <button class="subtab-btn" onclick="switchSubTab('map-insp', 'insp-pane-shap', this)" style="flex:1;">Shapley Drivers</button>
-              <button class="subtab-btn" onclick="switchSubTab('map-insp', 'insp-pane-24h', this)" style="flex:1;">24h Profile</button>
+              <button class="subtab-btn active" onclick="switchSubTab('map-insp', 'insp-pane-probs', this)" style="flex:1;">Site Rating</button>
+              <button class="subtab-btn" onclick="switchSubTab('map-insp', 'insp-pane-shap', this)" style="flex:1;">Why This Number?</button>
+              <button class="subtab-btn" onclick="switchSubTab('map-insp', 'insp-pane-24h', this)" style="flex:1;">24h Power</button>
             </div>
 
             <div id="insp-pane-probs" class="subtab-pane active" data-group="map-insp">
-              <div class="stat-label" style="margin-bottom:12px;">Class Assignment Probabilities</div>
+              <div class="stat-label" style="margin-bottom:12px;">AI Confidence in Site Grade</div>
               <div class="prob-row">
-                <div class="prob-label-line"><span>Tier-1 &middot; Prime High-ROI Hub</span><span class="mono" id="prob-t1">0%</span></div>
+                <div class="prob-label-line"><span>Grade A &middot; Best Place to Build</span><span class="mono" id="prob-t1">0%</span></div>
                 <div class="prob-track"><div class="prob-fill" id="bar-t1" style="width:0%;background:#166534;"></div></div>
               </div>
               <div class="prob-row">
-                <div class="prob-label-line"><span>Tier-2 &middot; Moderate / Grid-Constrained</span><span class="mono" id="prob-t2">0%</span></div>
+                <div class="prob-label-line"><span>Grade B &middot; Medium or Low Grid Power</span><span class="mono" id="prob-t2">0%</span></div>
                 <div class="prob-track"><div class="prob-fill" id="bar-t2" style="width:0%;background:#b45309;"></div></div>
               </div>
               <div class="prob-row">
-                <div class="prob-label-line"><span>Tier-3 &middot; Low-Viability / Subsidy</span><span class="mono" id="prob-t3">0%</span></div>
+                <div class="prob-label-line"><span>Grade C &middot; Too Few Cars (Low Demand)</span><span class="mono" id="prob-t3">0%</span></div>
                 <div class="prob-track"><div class="prob-fill" id="bar-t3" style="width:0%;background:#6c8276;"></div></div>
               </div>
               <div class="insight-box" style="margin-top:18px;">
-                Click any unmarked point on the map to extract Inverse-Distance Weighted (IDW) spatial features and substation proximity on the fly.
+                <b>Tip:</b> Click anywhere on the map (even an empty road) and the AI will automatically measure nearby traffic, shops, and the closest IESCO grid station to predict demand live.
               </div>
             </div>
 
             <div id="insp-pane-shap" class="subtab-pane" data-group="map-insp">
-              <div class="card-subtitle mono" id="insp-shap-base" style="margin-bottom:8px;">Baseline &rarr; Prediction</div>
+              <div class="card-subtitle" id="insp-shap-base" style="margin-bottom:8px;">Green bars pushed demand UP &middot; Red bars pushed it DOWN</div>
               <div class="chart-md"><canvas id="chart-map-shap"></canvas></div>
             </div>
 
             <div id="insp-pane-24h" class="subtab-pane" data-group="map-insp">
-              <div class="card-subtitle mono" id="insp-peak-info" style="margin-bottom:8px;">Peak Load Summary</div>
+              <div class="card-subtitle mono" id="insp-peak-info" style="margin-bottom:8px;">Busy Hour Power Draw</div>
               <div class="chart-md"><canvas id="chart-map-24h"></canvas></div>
             </div>
           </div>
@@ -322,85 +186,85 @@
       </section>
 
       <!-- ============================================================
-           PAGE 3: SCENARIO SIMULATOR
+           PAGE 2: DEMAND CALCULATOR ("WHAT-IF" SLIDERS)
            ============================================================ -->
       <section id="page-predictor" class="page-view">
         <div class="page-header">
           <div>
-            <div class="page-eyebrow">02 &middot; Parametric Inference</div>
-            <h2 class="page-title">Site Scenario Simulator</h2>
+            <div class="page-eyebrow">Tool 02 &middot; Live What-If Calculator</div>
+            <h2 class="page-title">Site Demand Calculator</h2>
             <p class="page-desc">
-              Test site parameters or load reference locations to inspect real-time predictions across all 10 regression families and Shapley attributions.
+              Move the sliders to test a hypothetical charging site (more parking, busier road, more shops, or smaller transformer) and see what all 10 ML models predict.
             </p>
           </div>
         </div>
 
         <div class="grid-predictor">
           <div class="card">
-            <div class="stat-label" style="margin-bottom:8px;">Reference Locations</div>
+            <div class="stat-label" style="margin-bottom:8px;">Quick Sample Locations</div>
             <div class="preset-bar">
-              <button class="preset-chip" onclick="applyPreset('centaurus')">Centaurus CBD</button>
-              <button class="preset-chip" onclick="applyPreset('faizabad')">Faizabad Transit</button>
+              <button class="preset-chip" onclick="applyPreset('centaurus')">Centaurus Mall</button>
+              <button class="preset-chip" onclick="applyPreset('faizabad')">Faizabad Bus Hub</button>
               <button class="preset-chip" onclick="applyPreset('nust')">NUST H-12</button>
-              <button class="preset-chip" onclick="applyPreset('bottleneck')">Khanna Feeder</button>
-              <button class="preset-chip" onclick="applyPreset('suburban')">Sector E-11</button>
+              <button class="preset-chip" onclick="applyPreset('bottleneck')">Khanna (Low Power)</button>
+              <button class="preset-chip" onclick="applyPreset('suburban')">Quiet Sector E-11</button>
             </div>
 
             <div class="control-group">
-              <div class="control-label"><span>Land-Use Category</span></div>
+              <div class="control-label"><span>Type of Area</span></div>
               <select id="sim-lu" onchange="triggerWhatIf()">
-                <option value="Commercial_Core">Commercial Core / Markaz</option>
-                <option value="Shopping_Mall">Shopping Mall Plaza</option>
-                <option value="Transit_Interchange">Transit Interchange Hub</option>
-                <option value="Highway_Fuel_Plaza">Highway Fuel Service Plaza</option>
-                <option value="Institutional_Tech">Institutional / Tech Campus</option>
-                <option value="Suburban_Residential">Suburban Residential</option>
+                <option value="Commercial_Core">Commercial Market / Markaz</option>
+                <option value="Shopping_Mall">Shopping Mall</option>
+                <option value="Transit_Interchange">Bus / Highway Interchange</option>
+                <option value="Highway_Fuel_Plaza">Petrol Pump on Main Road</option>
+                <option value="Institutional_Tech">University / Office Area</option>
+                <option value="Suburban_Residential">Residential Housing Sector</option>
               </select>
             </div>
 
-            <div class="control-section-title">Mobility &amp; Network Graph</div>
+            <div class="control-section-title">1. Traffic &amp; Road Position</div>
             <div class="control-group">
-              <div class="control-label"><span>Arterial Daily Traffic</span><span class="control-val" id="lbl-adt">85,000</span></div>
+              <div class="control-label"><span>Daily Passing Traffic (cars/day)</span><span class="control-val" id="lbl-adt">85,000</span></div>
               <input type="range" id="sim-adt" min="10000" max="145000" step="2500" value="85000" oninput="syncSimLabel('adt', this.value)" onchange="triggerWhatIf()" />
             </div>
             <div class="control-group">
-              <div class="control-label"><span>Betweenness Centrality</span><span class="control-val" id="lbl-betw">0.72</span></div>
+              <div class="control-label"><span>Main Corridor Importance (0 to 1)</span><span class="control-val" id="lbl-betw">0.72</span></div>
               <input type="range" id="sim-betw" min="0.05" max="0.98" step="0.02" value="0.72" oninput="syncSimLabel('betw', this.value)" onchange="triggerWhatIf()" />
             </div>
             <div class="control-group">
-              <div class="control-label"><span>Highway Access Distance (m)</span><span class="control-val" id="lbl-hwy">280</span></div>
+              <div class="control-label"><span>Distance from Main Highway (m)</span><span class="control-val" id="lbl-hwy">280</span></div>
               <input type="range" id="sim-hwy" min="30" max="3500" step="50" value="280" oninput="syncSimLabel('hwy', this.value)" onchange="triggerWhatIf()" />
             </div>
             <div class="control-group">
-              <div class="control-label"><span>Evening Congestion Index</span><span class="control-val" id="lbl-cong">0.55</span></div>
+              <div class="control-label"><span>Evening Traffic Jam Level (0 to 1)</span><span class="control-val" id="lbl-cong">0.55</span></div>
               <input type="range" id="sim-cong" min="0.15" max="0.96" step="0.02" value="0.55" oninput="syncSimLabel('cong', this.value)" onchange="triggerWhatIf()" />
             </div>
 
-            <div class="control-section-title">Catchment &amp; Amenities</div>
+            <div class="control-section-title">2. Nearby Shops &amp; EV Owners</div>
             <div class="control-group">
-              <div class="control-label"><span>EV Ownership Propensity</span><span class="control-val" id="lbl-evp">0.68</span></div>
+              <div class="control-label"><span>Local EV Ownership Rate (0 to 1)</span><span class="control-val" id="lbl-evp">0.68</span></div>
               <input type="range" id="sim-evp" min="0.08" max="0.95" step="0.02" value="0.68" oninput="syncSimLabel('evp', this.value)" onchange="triggerWhatIf()" />
             </div>
             <div class="control-group">
-              <div class="control-label"><span>Retail POIs (500m)</span><span class="control-val" id="lbl-retail">54</span></div>
+              <div class="control-label"><span>Nearby Shops within 500m</span><span class="control-val" id="lbl-retail">54</span></div>
               <input type="range" id="sim-retail" min="2" max="110" step="2" value="54" oninput="syncSimLabel('retail', this.value)" onchange="triggerWhatIf()" />
             </div>
             <div class="control-group">
-              <div class="control-label"><span>Dining POIs (500m)</span><span class="control-val" id="lbl-dining">34</span></div>
+              <div class="control-label"><span>Restaurants / Cafes within 500m</span><span class="control-val" id="lbl-dining">34</span></div>
               <input type="range" id="sim-dining" min="1" max="75" step="2" value="34" oninput="syncSimLabel('dining', this.value)" onchange="triggerWhatIf()" />
             </div>
 
-            <div class="control-section-title">Site &amp; Electrical Feeder</div>
+            <div class="control-section-title">3. Parking &amp; IESCO Electricity</div>
             <div class="control-group">
-              <div class="control-label"><span>Parking Stalls</span><span class="control-val" id="lbl-park">80</span></div>
+              <div class="control-label"><span>Parking Spaces Available</span><span class="control-val" id="lbl-park">80</span></div>
               <input type="range" id="sim-park" min="12" max="160" step="4" value="80" oninput="syncSimLabel('park', this.value)" onchange="triggerWhatIf()" />
             </div>
             <div class="control-group">
-              <div class="control-label"><span>Transformer Headroom (kW)</span><span class="control-val" id="lbl-head">1,200</span></div>
+              <div class="control-label"><span>Spare IESCO Transformer Power (kW)</span><span class="control-val" id="lbl-head">1,200</span></div>
               <input type="range" id="sim-head" min="280" max="2500" step="40" value="1200" oninput="syncSimLabel('head', this.value)" onchange="triggerWhatIf()" />
             </div>
             <div class="control-group">
-              <div class="control-label"><span>11kV Feeder Distance (m)</span><span class="control-val" id="lbl-feed">310</span></div>
+              <div class="control-label"><span>Distance to 11kV Power Line (m)</span><span class="control-val" id="lbl-feed">310</span></div>
               <input type="range" id="sim-feed" min="80" max="1300" step="20" value="310" oninput="syncSimLabel('feed', this.value)" onchange="triggerWhatIf()" />
             </div>
           </div>
@@ -408,27 +272,27 @@
           <div>
             <div class="grid-kpi-3">
               <div class="stat-card">
-                <div class="stat-label">Stacking Ensemble Estimate</div>
+                <div class="stat-label">Best AI Model Estimate</div>
                 <div class="stat-value" id="sim-out-mean">—</div>
-                <div class="stat-note mono" id="sim-out-ci">90% Interval: [— , —]</div>
+                <div class="stat-note mono" id="sim-out-ci">Safe Range: — to —</div>
               </div>
               <div class="stat-card">
-                <div class="stat-label">Predicted Viability Tier</div>
+                <div class="stat-label">Site Recommendation</div>
                 <div class="stat-value" style="font-size:1.18rem;font-family:'Plus Jakarta Sans',sans-serif;" id="sim-out-tier">—</div>
-                <div class="stat-note mono" id="sim-out-probs">Class Probabilities</div>
+                <div class="stat-note mono" id="sim-out-probs">Grade Confidence</div>
               </div>
               <div class="stat-card">
-                <div class="stat-label">Assigned Urban Cluster</div>
+                <div class="stat-label">Detected Area Type</div>
                 <div class="stat-value" style="font-size:1.06rem;font-family:'Plus Jakarta Sans',sans-serif;" id="sim-out-arch">—</div>
-                <div class="stat-note" id="sim-out-grid">Grid Check</div>
+                <div class="stat-note" id="sim-out-grid">Electricity Check</div>
               </div>
             </div>
 
             <div class="card">
               <div class="card-header">
                 <div>
-                  <h3 class="card-title">Cross-Model Prediction Spread (10 Regressors)</h3>
-                  <div class="card-subtitle">Comparing linear, kernel, tree ensemble, neural network, and stacking outputs on identical inputs</div>
+                  <h3 class="card-title">What All 10 Machine Learning Models Predict for This Site</h3>
+                  <div class="card-subtitle">Dark green bar = our winning Stacking Ensemble model; lighter bars = the other 9 ML models</div>
                 </div>
               </div>
               <div class="chart-md"><canvas id="chart-sim-models"></canvas></div>
@@ -437,8 +301,8 @@
             <div class="card">
               <div class="card-header">
                 <div>
-                  <h3 class="card-title">Local Shapley Feature Attribution</h3>
-                  <div class="card-subtitle mono" id="sim-shap-eq">Baseline + sum(SHAP) = Prediction</div>
+                  <h3 class="card-title">Why Did the AI Predict This Number?</h3>
+                  <div class="card-subtitle mono" id="sim-shap-eq">City Average + Top Factors = Final Prediction</div>
                 </div>
               </div>
               <div class="chart-md"><canvas id="chart-sim-shap"></canvas></div>
@@ -448,40 +312,44 @@
       </section>
 
       <!-- ============================================================
-           PAGE 4: HOURLY LOAD PROFILE
+           PAGE 3: 24-HOUR ELECTRICITY LOAD
            ============================================================ -->
       <section id="page-temporal" class="page-view">
         <div class="page-header">
           <div>
-            <div class="page-eyebrow">03 &middot; Diurnal Demand &amp; Tariff Elasticity</div>
-            <h2 class="page-title">24-Hour Charging Load &amp; Peak Overload Profile</h2>
+            <div class="page-eyebrow">Tool 03 &middot; Hourly Power Forecast</div>
+            <h2 class="page-title">24-Hour Electricity Usage &amp; Rush-Hour Check</h2>
             <p class="page-desc">
-              Calibrated on 11,520 hourly observations (Test R&sup2; = 0.9739) incorporating cyclical hour harmonics, ambient thermal HVAC load, and IESCO peak-hour tariff response.
+              Shows which hours of the day EV charging uses the most electricity (in kW), and warns if evening charging clashes with IESCO's expensive 6:00 PM – 10:00 PM peak hours.
             </p>
           </div>
+        </div>
+
+        <div class="plain-guide">
+          <strong>Easy explanation:</strong> Offices and universities peak around noon, shopping malls peak in the evening, and hot 40&deg;C summer days draw extra power for battery cooling. The dashed orange line warns if the station risks overloading the transformer between 6 PM and 10 PM.
         </div>
 
         <div class="card">
           <div class="grid-kpi-4" style="margin-bottom:4px;">
             <div class="control-group" style="margin:0;">
-              <div class="control-label"><span>Urban Cluster Regime</span></div>
+              <div class="control-label"><span>Area Type</span></div>
               <select id="tmp-arch" onchange="updateTemporalPage()">
-                <option value="0">Transit &amp; Highway Corridor</option>
-                <option value="1" selected>Commercial &amp; Mall Dwell Hub</option>
-                <option value="2">Institutional &amp; Workplace Zone</option>
-                <option value="3">Suburban &amp; Residential Catchment</option>
+                <option value="0">Highway / Bus Corridor</option>
+                <option value="1" selected>Shopping Mall / Market</option>
+                <option value="2">Office / University Zone</option>
+                <option value="3">Residential Housing Sector</option>
               </select>
             </div>
             <div class="control-group" style="margin:0;">
-              <div class="control-label"><span>Ambient Temperature</span><span class="control-val" id="lbl-tmp-temp">34&deg;C</span></div>
+              <div class="control-label"><span>Weather Temperature</span><span class="control-val" id="lbl-tmp-temp">34&deg;C</span></div>
               <input type="range" id="tmp-temp" min="6" max="43" step="1" value="34" oninput="document.getElementById('lbl-tmp-temp').textContent=this.value+'°C'" onchange="updateTemporalPage()" />
             </div>
             <div class="control-group" style="margin:0;">
-              <div class="control-label"><span>Station Sizing (120kW)</span><span class="control-val" id="lbl-tmp-chg">5 Plugs (600 kW)</span></div>
-              <input type="range" id="tmp-chg" min="2" max="8" step="1" value="5" oninput="document.getElementById('lbl-tmp-chg').textContent=this.value+' Plugs ('+(this.value*120)+' kW)'" onchange="updateTemporalPage()" />
+              <div class="control-label"><span>Number of Fast Chargers</span><span class="control-val" id="lbl-tmp-chg">5 Chargers</span></div>
+              <input type="range" id="tmp-chg" min="2" max="8" step="1" value="5" oninput="document.getElementById('lbl-tmp-chg').textContent=this.value+' Chargers'" onchange="updateTemporalPage()" />
             </div>
             <div class="control-group" style="margin:0;">
-              <div class="control-label"><span>Day Schedule</span></div>
+              <div class="control-label"><span>Day of Week</span></div>
               <select id="tmp-wknd" onchange="updateTemporalPage()">
                 <option value="0">Weekday (Mon&ndash;Fri)</option>
                 <option value="1">Weekend (Sat&ndash;Sun)</option>
@@ -492,32 +360,32 @@
 
         <div class="grid-kpi-4">
           <div class="stat-card">
-            <div class="stat-label">Peak Coincident Load</div>
+            <div class="stat-label">Busiest Hour Power</div>
             <div class="stat-value" id="tmp-kpi-peak">—</div>
             <div class="stat-note" id="tmp-kpi-hour">Peak Hour</div>
           </div>
           <div class="stat-card">
-            <div class="stat-label">Daily Energy Delivered</div>
+            <div class="stat-label">Total Daily Electricity</div>
             <div class="stat-value" id="tmp-kpi-kwh">—</div>
-            <div class="stat-note">24-hour integrated load</div>
+            <div class="stat-note">Total kWh used in 24 hours</div>
           </div>
           <div class="stat-card">
-            <div class="stat-label">IESCO Peak Window (18&ndash;22h)</div>
+            <div class="stat-label">6 PM &ndash; 10 PM Average Load</div>
             <div class="stat-value" id="tmp-kpi-tou">—</div>
-            <div class="stat-note">TOU Peak Tariff: PKR 68 / kWh</div>
+            <div class="stat-note">IESCO Peak Rate: PKR 68/kWh</div>
           </div>
           <div class="stat-card">
-            <div class="stat-label">Overload Alert Probability</div>
+            <div class="stat-label">Transformer Overload Risk</div>
             <div class="stat-value" id="tmp-kpi-risk">—</div>
-            <div class="stat-note">Peak feeder stress risk</div>
+            <div class="stat-note">Chance of evening overload</div>
           </div>
         </div>
 
         <div class="card">
           <div class="card-header">
             <div>
-              <h3 class="card-title">Diurnal Station Demand (kW) &amp; Feeder Stress Risk (%)</h3>
-              <div class="card-subtitle">Solid curve = expected station draw (kW) &middot; Dashed curve = classifier overload probability during peak tariff window</div>
+              <h3 class="card-title">24-Hour Power Curve (Midnight to Midnight)</h3>
+              <div class="card-subtitle">Green curve = Electricity needed (kW) &middot; Dashed orange curve = Chance of transformer overload (%)</div>
             </div>
           </div>
           <div class="chart-lg"><canvas id="chart-temporal-main"></canvas></div>
@@ -525,104 +393,84 @@
       </section>
 
       <!-- ============================================================
-           PAGE 5: BATCH CSV SCORING
+           PAGE 4: STATION PICKER & BULK CSV CHECKER
            ============================================================ -->
-      <section id="page-batch" class="page-view">
+      <section id="page-planner" class="page-view">
         <div class="page-header">
           <div>
-            <div class="page-eyebrow">04 &middot; Bulk Scoring Pipeline</div>
-            <h2 class="page-title">Batch CSV Imputation &amp; Scoring</h2>
+            <div class="page-eyebrow">Tool 04 &middot; Budget Planner &amp; Bulk File Scorer</div>
+            <h2 class="page-title">Automatic Best Station Picker &amp; CSV File Checker</h2>
             <p class="page-desc">
-              Upload a CSV table of candidate parcels for automated KNN missing-value imputation, interaction engineering, conformal interval prediction, and scored CSV export.
-            </p>
-          </div>
-        </div>
-
-        <div class="card">
-          <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
-            <input type="file" id="batch-csv-input" accept=".csv" style="max-width:340px;" />
-            <button class="btn" onclick="uploadCustomBatchCSV()">Score Uploaded File</button>
-            <button class="btn btn-emerald" onclick="runSampleBatchDemo()">Load 12-Site Reference Batch</button>
-            <button class="btn btn-outline" id="btn-download-scored" style="display:none;margin-left:auto;" onclick="downloadScoredCSV()">Export Scored CSV</button>
-          </div>
-        </div>
-
-        <div id="batch-kpi-row" class="grid-kpi-4" style="display:none;">
-          <div class="stat-card"><div class="stat-label">Records Processed</div><div class="stat-value" id="bkpi-rows">—</div></div>
-          <div class="stat-card"><div class="stat-label">Mean Daily Demand</div><div class="stat-value" id="bkpi-mean">—</div></div>
-          <div class="stat-card"><div class="stat-label">Tier-1 Prime Sites</div><div class="stat-value" id="bkpi-t1">—</div></div>
-          <div class="stat-card"><div class="stat-label">Feeder Upgrade Alerts</div><div class="stat-value" id="bkpi-alert">—</div></div>
-        </div>
-
-        <div class="card">
-          <div class="card-header">
-            <h3 class="card-title">Scored Candidate Table</h3>
-          </div>
-          <div class="table-wrap">
-            <table class="ml-table" id="tbl-batch-results">
-              <thead>
-                <tr>
-                  <th>Site Name</th>
-                  <th>Predicted Demand</th>
-                  <th>90% CQR Interval</th>
-                  <th>Viability Tier</th>
-                  <th>Urban Archetype</th>
-                  <th>Charger Allocation</th>
-                  <th>Feeder Status</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr><td colspan="7" style="text-align:center;color:#6c8276;padding:34px;">Select <b>Load 12-Site Reference Batch</b> or upload a local CSV file to run bulk scoring.</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- ============================================================
-           PAGE 6: REGRESSION MODELS
-           ============================================================ -->
-      <section id="page-regression" class="page-view">
-        <div class="page-header">
-          <div>
-            <div class="page-eyebrow">05 &middot; Continuous Evaluation</div>
-            <h2 class="page-title">Regression Benchmark &amp; Spatial Leakage Audit</h2>
-            <p class="page-desc">
-              Evaluating 10 regression models under 5-Fold Spatial Block Cross-Validation alongside naive Random 5-Fold CV to quantify spatial autocorrelation inflation.
+              Either let the optimizer automatically pick the best charging stations within your budget, or upload an Excel/CSV list of locations to score them all at once.
             </p>
           </div>
         </div>
 
         <div class="subtab-bar">
-          <button class="subtab-btn active" onclick="switchSubTab('reg-grp', 'reg-pane-lb', this)">Leaderboard &amp; Spatial Leakage</button>
-          <button class="subtab-btn" onclick="switchSubTab('reg-grp', 'reg-pane-resid', this)">Parity &amp; Residual Diagnostics</button>
+          <button class="subtab-btn active" onclick="switchSubTab('plan-grp', 'plan-pane-opt', this); setTimeout(()=>{if(OPT_MAP)OPT_MAP.invalidateSize();},80);">Pick Best Stations by Budget</button>
+          <button class="subtab-btn" onclick="switchSubTab('plan-grp', 'plan-pane-csv', this)">Check Bulk CSV File</button>
         </div>
 
-        <div id="reg-pane-lb" class="subtab-pane active" data-group="reg-grp">
-          <div class="card">
-            <div class="card-header">
-              <div>
-                <h3 class="card-title">Spatial Block CV R&sup2; vs. Naive Random CV R&sup2;</h3>
-                <div class="card-subtitle">Local smoothers (MLP and RBF-SVR) show +0.027 to +0.042 optimistic leakage when spatial blocking is omitted</div>
-              </div>
-            </div>
-            <div class="chart-md"><canvas id="chart-reg-leaderboard"></canvas></div>
+        <!-- Sub-Tab A: Budget Optimizer -->
+        <div id="plan-pane-opt" class="subtab-pane active" data-group="plan-grp">
+          <div class="plain-guide">
+            <strong>How this works:</strong> Set your total budget (in Million PKR) and click <b>Find Best Stations</b>. The solver picks the highest-demand stations across Islamabad &amp; Rawalpindi while making sure no IESCO grid station gets overloaded.
           </div>
 
           <div class="card">
-            <div class="card-header"><h3 class="card-title">Regression Performance Summary</h3></div>
+            <div class="grid-kpi-4" style="margin-bottom:12px;">
+              <div class="control-group" style="margin:0;">
+                <div class="control-label"><span>Total Budget</span><span class="control-val" id="lbl-opt-budget">PKR 220M</span></div>
+                <input type="range" id="opt-budget" min="100" max="550" step="10" value="220" oninput="document.getElementById('lbl-opt-budget').textContent='PKR '+this.value+'M'" />
+              </div>
+              <div class="control-group" style="margin:0;">
+                <div class="control-label"><span>Max Driving Distance</span><span class="control-val" id="lbl-opt-detour">4.8 km</span></div>
+                <input type="range" id="opt-detour" min="2.5" max="7.5" step="0.2" value="4.8" oninput="document.getElementById('lbl-opt-detour').textContent=this.value+' km'" />
+              </div>
+              <div class="control-group" style="margin:0;">
+                <div class="control-label"><span>Future EV Growth</span><span class="control-val" id="lbl-opt-mult">1.0x</span></div>
+                <input type="range" id="opt-mult" min="0.8" max="3.5" step="0.2" value="1.0" oninput="document.getElementById('lbl-opt-mult').textContent=this.value+'x'" />
+              </div>
+              <div class="control-group" style="margin:0;">
+                <div class="control-label"><span>Grid Safety Margin</span></div>
+                <select id="opt-risk" onchange="solveLiveGurobi()">
+                  <option value="robust_q95">Extra Safe (Protects Against Busy Peaks)</option>
+                  <option value="nominal">Normal Average Load</option>
+                </select>
+              </div>
+            </div>
+            <button class="btn" onclick="solveLiveGurobi()">Find Best Stations</button>
+          </div>
+
+          <div class="grid-kpi-4">
+            <div class="stat-card"><div class="stat-label">Chosen Stations</div><div class="stat-value" id="okpi-hubs">—</div><div class="stat-note" id="okpi-plugs">Total fast chargers</div></div>
+            <div class="stat-card"><div class="stat-label">Total Cost</div><div class="stat-value" id="okpi-capex">—</div><div class="stat-note" id="okpi-util">Of available budget</div></div>
+            <div class="stat-card"><div class="stat-label">Electricity Reserved</div><div class="stat-value" id="okpi-kw">—</div><div class="stat-note" id="okpi-mode">Within IESCO limits</div></div>
+            <div class="stat-card"><div class="stat-label">Cars Served Per Day</div><div class="stat-value" id="okpi-served">—</div><div class="stat-note" id="okpi-cov">City demand covered</div></div>
+          </div>
+
+          <div class="card card-compact">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Map of Automatically Selected Charging Hubs</h3>
+                <div class="card-subtitle">Large dark-green circles = Selected EV stations &middot; Small teal dots = IESCO 132kV Grid Substations</div>
+              </div>
+            </div>
+            <div id="opt-map"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header"><h3 class="card-title">List of Selected Charging Stations</h3></div>
             <div class="table-wrap">
-              <table class="ml-table" id="tbl-reg-leaderboard">
+              <table class="ml-table" id="tbl-opt-hubs">
                 <thead>
                   <tr>
-                    <th>Model</th>
-                    <th>Spatial Block R&sup2;</th>
-                    <th>Random CV R&sup2;</th>
-                    <th>Leakage &Delta;R&sup2;</th>
-                    <th>RMSE</th>
-                    <th>MAE</th>
-                    <th>MAPE</th>
-                    <th>Latency</th>
+                    <th>Station Location</th>
+                    <th>120kW Chargers</th>
+                    <th>Avg / Peak Cars</th>
+                    <th>Power Reserved</th>
+                    <th>Estimated Cost</th>
+                    <th>Connected IESCO Grid</th>
                   </tr>
                 </thead>
                 <tbody></tbody>
@@ -631,194 +479,82 @@
           </div>
         </div>
 
-        <div id="reg-pane-resid" class="subtab-pane" data-group="reg-grp">
-          <div class="grid-2">
-            <div class="card">
-              <div class="card-header">
-                <div>
-                  <h3 class="card-title">Out-of-Fold Predicted vs. Observed</h3>
-                  <div class="card-subtitle">Held-out geographic districts plotted against 1:1 parity</div>
-                </div>
-              </div>
-              <div class="chart-lg"><canvas id="chart-parity"></canvas></div>
+        <!-- Sub-Tab B: Bulk CSV File Checker -->
+        <div id="plan-pane-csv" class="subtab-pane" data-group="plan-grp">
+          <div class="plain-guide">
+            <strong>How this works:</strong> Click <b>Test With 12 Sample Sites</b> (or upload your own CSV file). The AI automatically fills any missing numbers, predicts daily EV demand for every row, and lets you download the results.
+          </div>
+
+          <div class="card">
+            <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
+              <input type="file" id="batch-csv-input" accept=".csv" style="max-width:340px;" />
+              <button class="btn" onclick="uploadCustomBatchCSV()">Score Uploaded CSV</button>
+              <button class="btn btn-emerald" onclick="runSampleBatchDemo()">Test With 12 Sample Sites</button>
+              <button class="btn btn-outline" id="btn-download-scored" style="display:none;margin-left:auto;" onclick="downloadScoredCSV()">Download Results CSV</button>
             </div>
-            <div class="card">
-              <div class="card-header">
-                <div>
-                  <h3 class="card-title">Out-of-Fold Residual Distribution</h3>
-                  <div class="card-subtitle">Unbiased zero-mean error distribution across 1,640 zones</div>
-                </div>
-              </div>
-              <div class="chart-lg"><canvas id="chart-residuals"></canvas></div>
+          </div>
+
+          <div id="batch-kpi-row" class="grid-kpi-4" style="display:none;">
+            <div class="stat-card"><div class="stat-label">Sites Checked</div><div class="stat-value" id="bkpi-rows">—</div></div>
+            <div class="stat-card"><div class="stat-label">Average Demand</div><div class="stat-value" id="bkpi-mean">—</div></div>
+            <div class="stat-card"><div class="stat-label">Grade A (Best) Sites</div><div class="stat-value" id="bkpi-t1">—</div></div>
+            <div class="stat-card"><div class="stat-label">Power Shortage Warnings</div><div class="stat-value" id="bkpi-alert">—</div></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header"><h3 class="card-title">Bulk Prediction Results</h3></div>
+            <div class="table-wrap">
+              <table class="ml-table" id="tbl-batch-results">
+                <thead>
+                  <tr>
+                    <th>Location Name</th>
+                    <th>Predicted Cars/Day</th>
+                    <th>Expected Range</th>
+                    <th>Site Grade</th>
+                    <th>Area Type</th>
+                    <th>Suggested Chargers</th>
+                    <th>Transformer Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td colspan="7" style="text-align:center;color:#6c8276;padding:34px;">Click <b>Test With 12 Sample Sites</b> above to see bulk AI scoring in action.</td></tr>
+                </tbody>
+              </table>
             </div>
           </div>
         </div>
       </section>
 
       <!-- ============================================================
-           PAGE 7: VIABILITY CLASSIFIER
+           PAGE 5: AREA CLUSTERING (UNSUPERVISED ML)
            ============================================================ -->
-      <section id="page-classification" class="page-view">
+      <section id="page-clusters" class="page-view">
         <div class="page-header">
           <div>
-            <div class="page-eyebrow">06 &middot; Discrete Risk Evaluation</div>
-            <h2 class="page-title">Multi-Class Viability &amp; Grid Risk Classification</h2>
+            <div class="page-eyebrow">Unsupervised Machine Learning &middot; PCA, K-Means &amp; Anomaly Detection</div>
+            <h2 class="page-title">Automatic City Area Grouping &amp; Power Shortages</h2>
             <p class="page-desc">
-              Predicting site assignment across Tier-1 (Prime High-ROI), Tier-2 (Grid-Constrained), and Tier-3 (Low-Demand) under 5-Fold Spatial Block CV.
-            </p>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-header"><h3 class="card-title">Classifier Comparison (8 Architectures)</h3></div>
-          <div class="table-wrap">
-            <table class="ml-table" id="tbl-cls-leaderboard">
-              <thead>
-                <tr>
-                  <th>Classifier</th>
-                  <th>Accuracy</th>
-                  <th>Macro-F1</th>
-                  <th>Weighted-F1</th>
-                  <th>Macro-Precision</th>
-                  <th>Macro-Recall</th>
-                  <th>OvR ROC-AUC</th>
-                </tr>
-              </thead>
-              <tbody></tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="grid-2">
-          <div class="card">
-            <div class="card-header">
-              <div>
-                <h3 class="card-title">One-vs-Rest ROC Curves</h3>
-                <div class="card-subtitle">Macro OvR AUC = 0.9459 across held-out spatial blocks</div>
-              </div>
-            </div>
-            <div class="chart-md"><canvas id="chart-roc"></canvas></div>
-          </div>
-
-          <div class="card">
-            <div class="card-header">
-              <div>
-                <h3 class="card-title">Precision-Recall Curves</h3>
-                <div class="card-subtitle">Class-imbalance evaluation across minority and majority tiers</div>
-              </div>
-            </div>
-            <div class="chart-md"><canvas id="chart-pr"></canvas></div>
-          </div>
-
-          <div class="card">
-            <div class="card-header">
-              <div>
-                <h3 class="card-title">3&times;3 Out-of-Fold Confusion Matrix</h3>
-                <div class="card-subtitle">Rows: True Tier &middot; Columns: Predicted Tier</div>
-              </div>
-            </div>
-            <div id="confusion-matrix-container"></div>
-          </div>
-
-          <div class="card">
-            <div class="card-header">
-              <div>
-                <h3 class="card-title">Probability Calibration (Reliability Curve)</h3>
-                <div class="card-subtitle">Predicted Tier-1 confidence versus empirical positive frequency</div>
-              </div>
-            </div>
-            <div class="chart-md"><canvas id="chart-calibration"></canvas></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ============================================================
-           PAGE 8: VALIDATION & ABLATION
-           ============================================================ -->
-      <section id="page-diagnostics" class="page-view">
-        <div class="page-header">
-          <div>
-            <div class="page-eyebrow">07 &middot; Generalization Diagnostics</div>
-            <h2 class="page-title">Learning Curves, Tuning &amp; Feature Ablation</h2>
-            <p class="page-desc">
-              Bias-variance convergence across sample sizes, tree depth regularization sweeps, recursive feature elimination (RFECV), and domain ablation experiments.
-            </p>
-          </div>
-        </div>
-
-        <div class="grid-2">
-          <div class="card">
-            <div class="card-header">
-              <div>
-                <h3 class="card-title">Learning Curve (Sample Size Convergence)</h3>
-                <div class="card-subtitle">Training R&sup2; vs. 5-Fold Spatial Block Validation R&sup2;</div>
-              </div>
-            </div>
-            <div class="chart-md"><canvas id="chart-learning-curve"></canvas></div>
-            <div class="insight-box">Out-of-block validation R&sup2; stabilizes above 0.90 beyond 1,000 training zones with minimal generalization gap.</div>
-          </div>
-
-          <div class="card">
-            <div class="card-header">
-              <div>
-                <h3 class="card-title">Validation Curve (Tree Depth Regularization)</h3>
-                <div class="card-subtitle mono" id="tuned-params-subtitle">RandomizedSearchCV Optimal Parameters</div>
-              </div>
-            </div>
-            <div class="chart-md"><canvas id="chart-validation-curve"></canvas></div>
-            <div class="insight-box">Shallow trees (depth &lt; 4) underfit spatial interactions; L2-regularized depth 5 maximizes unseen block performance.</div>
-          </div>
-
-          <div class="card">
-            <div class="card-header">
-              <div>
-                <h3 class="card-title">Recursive Feature Elimination (RFECV)</h3>
-                <div class="card-subtitle mono" id="rfecv-subtitle">Optimal feature subset curve</div>
-              </div>
-            </div>
-            <div class="chart-md"><canvas id="chart-rfecv"></canvas></div>
-            <div class="insight-box">Predictive performance saturates at 18 core mobility, catchment, and engineered interaction attributes.</div>
-          </div>
-
-          <div class="card">
-            <div class="card-header">
-              <div>
-                <h3 class="card-title">Domain Feature Group Ablation</h3>
-                <div class="card-subtitle">Validation R&sup2; drop when each physical domain is withheld</div>
-              </div>
-            </div>
-            <div class="chart-md"><canvas id="chart-ablation"></canvas></div>
-            <div class="insight-box">Withholding road-graph mobility or commercial POI catchment variables produces the largest accuracy drop.</div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ============================================================
-           PAGE 9: URBAN CLUSTERS & ANOMALIES
-           ============================================================ -->
-      <section id="page-unsupervised" class="page-view">
-        <div class="page-header">
-          <div>
-            <div class="page-eyebrow">08 &middot; Unsupervised Structure</div>
-            <h2 class="page-title">Principal Components, Urban Clusters &amp; Grid Anomalies</h2>
-            <p class="page-desc">
-              Unsupervised segmentation of metropolitan EV charging environments via PCA and K-Means, paired with IsolationForest grid-bottleneck detection.
+              Shows how Unsupervised Learning (K-Means &amp; PCA) automatically discovers 4 types of neighborhoods without labels, and flags places where electricity transformers are too small.
             </p>
           </div>
         </div>
 
         <div class="subtab-bar">
-          <button class="subtab-btn active" onclick="switchSubTab('unsup-grp', 'unsup-pane-clusters', this)">PCA &amp; K-Means Archetypes</button>
-          <button class="subtab-btn" onclick="switchSubTab('unsup-grp', 'unsup-pane-anomalies', this)">IsolationForest Feeder Anomalies</button>
+          <button class="subtab-btn active" onclick="switchSubTab('unsup-grp', 'unsup-pane-clusters', this)">4 City Area Groups (PCA &amp; K-Means)</button>
+          <button class="subtab-btn" onclick="switchSubTab('unsup-grp', 'unsup-pane-anomalies', this)">Transformer Power Shortages</button>
         </div>
 
         <div id="unsup-pane-clusters" class="subtab-pane active" data-group="unsup-grp">
+          <div class="plain-guide">
+            <strong>What to tell the teacher:</strong> We used <b>PCA</b> to compress 28 city features into 2D coordinates, and <b>K-Means Clustering</b> automatically grouped Islamabad &amp; Rawalpindi into 4 natural zones: <b>Highways</b>, <b>Shopping Malls</b>, <b>Offices/Universities</b>, and <b>Residential Areas</b>.
+          </div>
+
           <div class="grid-2">
             <div class="card">
               <div class="card-header">
                 <div>
-                  <h3 class="card-title">2D PCA Projection by K-Means Cluster (K = 4)</h3>
-                  <div class="card-subtitle">Latent separation across transit corridors, commercial malls, workplaces, and residential zones</div>
+                  <h3 class="card-title">4 Automatically Discovered Area Types (PCA 2D Plot)</h3>
+                  <div class="card-subtitle">Each dot is a city zone colored by its K-Means group</div>
                 </div>
               </div>
               <div class="chart-lg"><canvas id="chart-pca-scatter"></canvas></div>
@@ -826,28 +562,38 @@
 
             <div>
               <div class="card">
-                <div class="card-header"><h3 class="card-title">K-Means Cardinality Sweep (K = 2..9)</h3></div>
+                <div class="card-header">
+                  <div>
+                    <h3 class="card-title">How We Chose K = 4 Groups (Elbow &amp; Silhouette)</h3>
+                    <div class="card-subtitle">Testing K = 2 to 9 clusters to find clean separation</div>
+                  </div>
+                </div>
                 <div class="chart-sm"><canvas id="chart-kmeans-elbow"></canvas></div>
               </div>
               <div class="card">
-                <div class="card-header"><h3 class="card-title">PCA Explained Variance Scree</h3></div>
+                <div class="card-header">
+                  <div>
+                    <h3 class="card-title">Information Captured by PCA Components</h3>
+                    <div class="card-subtitle">First 5 components keep nearly 80% of all data patterns</div>
+                  </div>
+                </div>
                 <div class="chart-sm"><canvas id="chart-pca-scree"></canvas></div>
               </div>
             </div>
           </div>
 
           <div class="card">
-            <div class="card-header"><h3 class="card-title">Cluster Centroid Summary</h3></div>
+            <div class="card-header"><h3 class="card-title">Summary of the 4 Discovered Area Groups</h3></div>
             <div class="table-wrap">
               <table class="ml-table" id="tbl-clusters">
                 <thead>
                   <tr>
-                    <th>Archetype</th>
-                    <th>Zones (Share)</th>
-                    <th>Mean Demand</th>
-                    <th>Mean Arterial ADT</th>
-                    <th>Dwell Gravity</th>
-                    <th>Mean Headroom</th>
+                    <th>Area Group Name</th>
+                    <th>Number of Zones</th>
+                    <th>Average EV Demand</th>
+                    <th>Average Daily Traffic</th>
+                    <th>Shop / Mall Score</th>
+                    <th>Avg Transformer Power</th>
                   </tr>
                 </thead>
                 <tbody></tbody>
@@ -857,26 +603,24 @@
         </div>
 
         <div id="unsup-pane-anomalies" class="subtab-pane" data-group="unsup-grp">
+          <div class="plain-guide">
+            <strong>What to tell the teacher:</strong> Using <b>Isolation Forest (Anomaly Detection)</b>, the AI found high-demand locations (&ge; 105 cars/day) where the local IESCO 11kV transformer has low spare power (&le; 680 kW). IESCO must upgrade these transformers first.
+          </div>
+
           <div class="card">
-            <div class="card-header">
-              <div>
-                <h3 class="card-title">IsolationForest Grid-Bottleneck Hotspots</h3>
-                <div class="card-subtitle">Locations combining high EV charging demand (&ge; 105 sessions/day) with constrained 11kV transformer capacity (&le; 680 kW)</div>
-              </div>
-            </div>
+            <div class="card-header"><h3 class="card-title">Top Locations Needing an IESCO Transformer Upgrade</h3></div>
             <div class="table-wrap">
               <table class="ml-table" id="tbl-anomalies">
                 <thead>
                   <tr>
-                    <th>Site ID</th>
-                    <th>Location</th>
-                    <th>District</th>
-                    <th>Daily Demand</th>
-                    <th>Headroom</th>
-                    <th>Feeder Dist</th>
-                    <th>Parent Substation</th>
-                    <th>Anomaly Score</th>
-                    <th>Inspect</th>
+                    <th>ID</th>
+                    <th>Location Name</th>
+                    <th>Area</th>
+                    <th>EV Demand</th>
+                    <th>Spare Power</th>
+                    <th>Power Line Dist</th>
+                    <th>IESCO Grid Station</th>
+                    <th>Show on Map</th>
                   </tr>
                 </thead>
                 <tbody></tbody>
@@ -887,31 +631,36 @@
       </section>
 
       <!-- ============================================================
-           PAGE 10: EXPLAINABILITY (XAI)
+           PAGE 6: WHY THIS SCORE? (EXPLAINABLE AI)
            ============================================================ -->
-      <section id="page-xai" class="page-view">
+      <section id="page-xai" class="page-view" style="display:none;"></section>
+      <section id="page-why" class="page-view">
         <div class="page-header">
           <div>
-            <div class="page-eyebrow">09 &middot; Model Interpretability</div>
-            <h2 class="page-title">Global Partial Dependence &amp; Local Shapley Studio</h2>
+            <div class="page-eyebrow">Explainable AI &middot; Opening the Black Box</div>
+            <h2 class="page-title">Why Does the AI Predict High or Low Demand?</h2>
             <p class="page-desc">
-              Global feature sensitivity via out-of-bag permutation shuffling and ICE-banded Partial Dependence curves, alongside exact additive Shapley decompositions.
+              Shows which city features matter most overall, and breaks down why any specific place (like Centaurus Mall or Saddar) got its exact score.
             </p>
           </div>
         </div>
 
         <div class="subtab-bar">
-          <button class="subtab-btn active" onclick="switchSubTab('xai-grp', 'xai-pane-global', this)">Global Importance &amp; PDP Curves</button>
-          <button class="subtab-btn" onclick="switchSubTab('xai-grp', 'xai-pane-local', this)">Per-Site Local Shapley Explorer</button>
+          <button class="subtab-btn active" onclick="switchSubTab('xai-grp', 'xai-pane-global', this)">Most Important Features Overall</button>
+          <button class="subtab-btn" onclick="switchSubTab('xai-grp', 'xai-pane-local', this)">Explain One Specific Location</button>
         </div>
 
         <div id="xai-pane-global" class="subtab-pane active" data-group="xai-grp">
+          <div class="plain-guide">
+            <strong>Easy explanation:</strong> The left chart shows how much accuracy drops if we hide a feature from the AI (longer bar = more important feature). The right chart shows how EV demand rises or falls as you increase one feature at a time.
+          </div>
+
           <div class="grid-2">
             <div class="card">
               <div class="card-header">
                 <div>
-                  <h3 class="card-title">Permutation Feature Importance (&Delta;R&sup2;)</h3>
-                  <div class="card-subtitle">Mean R&sup2; reduction across 12 random feature shuffles</div>
+                  <h3 class="card-title">Top Features That Drive EV Charging Demand</h3>
+                  <div class="card-subtitle">Parking access, passing EV traffic, and nearby shops/malls matter most</div>
                 </div>
               </div>
               <div class="chart-lg"><canvas id="chart-perm-imp"></canvas></div>
@@ -920,40 +669,26 @@
             <div class="card">
               <div class="card-header">
                 <div>
-                  <h3 class="card-title">Partial Dependence (PDP) &amp; 15th&ndash;85th ICE Band</h3>
-                  <div class="card-subtitle">Non-linear marginal response across feature quantiles</div>
+                  <h3 class="card-title">How Demand Changes When One Feature Increases</h3>
+                  <div class="card-subtitle">Pick any feature from the dropdown to see its effect curve</div>
                 </div>
                 <select id="pdp-feature-select" style="width:235px;" onchange="renderPDPChart()"></select>
               </div>
               <div class="chart-lg"><canvas id="chart-pdp"></canvas></div>
             </div>
           </div>
-
-          <div class="card">
-            <div class="card-header"><h3 class="card-title">Mutual Information vs. Linear Pearson Correlation</h3></div>
-            <div class="table-wrap">
-              <table class="ml-table" id="tbl-mi-ranking">
-                <thead>
-                  <tr>
-                    <th>Rank</th>
-                    <th>Feature</th>
-                    <th>Mutual Info (Regression)</th>
-                    <th>Mutual Info (Classification)</th>
-                    <th>Pearson r</th>
-                  </tr>
-                </thead>
-                <tbody></tbody>
-              </table>
-            </div>
-          </div>
         </div>
 
         <div id="xai-pane-local" class="subtab-pane" data-group="xai-grp">
+          <div class="plain-guide">
+            <strong>Easy explanation:</strong> Every site starts at the Twin Cities average (around <b>99 cars/day</b>). <b>Green bars</b> show features that added extra cars, and <b>red bars</b> show features that subtracted cars to reach that site's final prediction.
+          </div>
+
           <div class="card">
             <div class="card-header">
               <div>
-                <h3 class="card-title">Individual Hub Shapley Decomposition</h3>
-                <div class="card-subtitle mono" id="xai-local-eq">Select a commercial hub to inspect additive feature contributions</div>
+                <h3 class="card-title">Step-by-Step Score Breakdown for Any Famous Location</h3>
+                <div class="card-subtitle mono" id="xai-local-eq">Select a location on the right</div>
               </div>
               <select id="xai-site-select" style="width:310px;" onchange="loadFlagshipShapleyExplorer()"></select>
             </div>
@@ -963,86 +698,263 @@
       </section>
 
       <!-- ============================================================
-           PAGE 11: GRID SITING (GUROBI)
+           PAGE 7: MODEL ACCURACY & PROOFS (FOR CS-471 VIVA)
            ============================================================ -->
-      <section id="page-optimization" class="page-view">
+      <section id="page-accuracy" class="page-view">
         <div class="page-header">
           <div>
-            <div class="page-eyebrow">10 &middot; Prescriptive Allocation</div>
-            <h2 class="page-title">Conformal Uncertainty-Aware Hub Siting (Gurobi MILP)</h2>
+            <div class="page-eyebrow">CS-471 Evaluation &middot; Regression, Classification &amp; Overfitting Checks</div>
+            <h2 class="page-title">Machine Learning Accuracy &amp; Model Comparison</h2>
             <p class="page-desc">
-              Coupling 95th-percentile Conformal Quantile demand bounds into a sparse Mixed-Integer Linear Program under capital budget, detour, and IESCO substation capacity constraints.
+              Complete comparison of our 10 Regression models, 8 Classification models (Confusion Matrix &amp; ROC Curves), and proof that our models do not overfit.
             </p>
           </div>
-          <button class="btn" onclick="solveLiveGurobi()">Run Gurobi Solver</button>
         </div>
 
-        <div class="card">
-          <div class="grid-kpi-4" style="margin-bottom:4px;">
-            <div class="control-group" style="margin:0;">
-              <div class="control-label"><span>Capital Budget</span><span class="control-val" id="lbl-opt-budget">PKR 220M</span></div>
-              <input type="range" id="opt-budget" min="100" max="550" step="10" value="220" oninput="document.getElementById('lbl-opt-budget').textContent='PKR '+this.value+'M'" />
+        <div class="subtab-bar">
+          <button class="subtab-btn active" onclick="switchSubTab('acc-grp', 'acc-pane-reg', this)">1. Number Models (10 Regressors)</button>
+          <button class="subtab-btn" onclick="switchSubTab('acc-grp', 'acc-pane-cls', this)">2. Grade Models (8 Classifiers)</button>
+          <button class="subtab-btn" onclick="switchSubTab('acc-grp', 'acc-pane-overfit', this)">3. No-Overfitting Proof</button>
+        </div>
+
+        <!-- Sub-Tab 1: Regression -->
+        <div id="acc-pane-reg" class="subtab-pane active" data-group="acc-grp">
+          <div class="plain-guide">
+            <strong>What to tell the teacher:</strong> We tested 10 Regression models to predict daily car counts. Instead of random train/test splitting (which lets nearby streets leak answers), we held out entire city districts (<b>Spatial Cross-Validation</b>). Our <b>Stacking Ensemble</b> won with <b>R&sup2; = 0.9174 (91.7%)</b> and an average error (MAE) of just <b>8.7 cars/day</b>.
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Comparing All 10 Regression Models (R&sup2; Accuracy Score — Higher is Better)</h3>
+                <div class="card-subtitle">Dark green = Honest District-by-District Test &middot; Light green = Normal Random Test</div>
+              </div>
             </div>
-            <div class="control-group" style="margin:0;">
-              <div class="control-label"><span>Max Detour Radius</span><span class="control-val" id="lbl-opt-detour">4.8 km</span></div>
-              <input type="range" id="opt-detour" min="2.5" max="7.5" step="0.2" value="4.8" oninput="document.getElementById('lbl-opt-detour').textContent=this.value+' km'" />
+            <div class="chart-md"><canvas id="chart-reg-leaderboard"></canvas></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header"><h3 class="card-title">10-Model Scoreboard Table</h3></div>
+            <div class="table-wrap">
+              <table class="ml-table" id="tbl-reg-leaderboard">
+                <thead>
+                  <tr>
+                    <th>Model Name</th>
+                    <th>Honest Spatial R&sup2;</th>
+                    <th>Random Split R&sup2;</th>
+                    <th>Avg Error (MAE)</th>
+                    <th>RMSE</th>
+                    <th>Error % (MAPE)</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
             </div>
-            <div class="control-group" style="margin:0;">
-              <div class="control-label"><span>Fleet Scaling Factor</span><span class="control-val" id="lbl-opt-mult">1.0x</span></div>
-              <input type="range" id="opt-mult" min="0.8" max="3.5" step="0.2" value="1.0" oninput="document.getElementById('lbl-opt-mult').textContent=this.value+'x'" />
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Predicted vs. Actual Cars/Day</h3>
+                  <div class="card-subtitle">Dots close to the dashed diagonal line mean accurate predictions</div>
+                </div>
+              </div>
+              <div class="chart-md"><canvas id="chart-parity"></canvas></div>
             </div>
-            <div class="control-group" style="margin:0;">
-              <div class="control-label"><span>Grid Headroom Policy</span></div>
-              <select id="opt-risk" onchange="solveLiveGurobi()">
-                <option value="robust_q95">Robust 95th-Percentile Buffer (Q95)</option>
-                <option value="nominal">Nominal Mean Forecast</option>
-              </select>
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Prediction Error Spread (Residuals)</h3>
+                  <div class="card-subtitle">Errors cluster tightly around 0 (no systematic bias)</div>
+                </div>
+              </div>
+              <div class="chart-md"><canvas id="chart-residuals"></canvas></div>
             </div>
           </div>
         </div>
 
-        <div class="grid-kpi-4">
-          <div class="stat-card"><div class="stat-label">Selected Charging Hubs</div><div class="stat-value" id="okpi-hubs">—</div><div class="stat-note" id="okpi-plugs">Installed 120kW units</div></div>
-          <div class="stat-card"><div class="stat-label">Capital Committed</div><div class="stat-value" id="okpi-capex">—</div><div class="stat-note" id="okpi-util">Budget utilization</div></div>
-          <div class="stat-card"><div class="stat-label">Reserved Feeder Load</div><div class="stat-value" id="okpi-kw">—</div><div class="stat-note" id="okpi-mode">Headroom mode</div></div>
-          <div class="stat-card"><div class="stat-label">Allocated Daily Demand</div><div class="stat-value" id="okpi-served">—</div><div class="stat-note" id="okpi-cov">Metropolitan share</div></div>
-        </div>
+        <!-- Sub-Tab 2: Classification -->
+        <div id="acc-pane-cls" class="subtab-pane" data-group="acc-grp">
+          <div class="plain-guide">
+            <strong>What to tell the teacher:</strong> We also trained 8 Classification models to grade sites into <b>Grade A (Best)</b>, <b>Grade B (Medium / Grid Limit)</b>, and <b>Grade C (Low Demand)</b>. The <b>Stacking Classifier</b> won with <b>84.33% accuracy</b> and <b>0.9459 ROC-AUC</b>.
+          </div>
 
-        <div class="card card-compact">
-          <div class="card-header">
-            <div>
-              <h3 class="card-title">Optimal Siting Footprint &amp; IESCO 132kV Network</h3>
-              <div class="card-subtitle">Forest markers = Selected charging hubs &middot; Teal markers = IESCO 132kV primary substations</div>
+          <div class="card">
+            <div class="card-header"><h3 class="card-title">Comparing All 8 Classification Models</h3></div>
+            <div class="table-wrap">
+              <table class="ml-table" id="tbl-cls-leaderboard">
+                <thead>
+                  <tr>
+                    <th>Classifier Name</th>
+                    <th>Accuracy</th>
+                    <th>Macro F1-Score</th>
+                    <th>Precision</th>
+                    <th>Recall</th>
+                    <th>ROC-AUC Score</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
             </div>
           </div>
-          <div id="opt-map"></div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">3&times;3 Confusion Matrix</h3>
+                  <div class="card-subtitle">Green diagonal boxes = Correct grade predictions</div>
+                </div>
+              </div>
+              <div id="confusion-matrix-container"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">ROC Curves (Class Separation)</h3>
+                  <div class="card-subtitle">Closer to top-left corner (1.0) = stronger classifier</div>
+                </div>
+              </div>
+              <div class="chart-md"><canvas id="chart-roc"></canvas></div>
+            </div>
+          </div>
         </div>
 
-        <div class="card">
-          <div class="card-header"><h3 class="card-title">Selected Hub Portfolio &amp; Substation Allocation</h3></div>
-          <div class="table-wrap">
-            <table class="ml-table" id="tbl-opt-hubs">
-              <thead>
-                <tr>
-                  <th>Hub Location</th>
-                  <th>120kW Units</th>
-                  <th>ML Mean / Q95</th>
-                  <th>Reserved Load</th>
-                  <th>Capital Cost</th>
-                  <th>Parent IESCO Substation</th>
-                </tr>
-              </thead>
-              <tbody></tbody>
-            </table>
+        <!-- Sub-Tab 3: Overfitting & Ablation -->
+        <div id="acc-pane-overfit" class="subtab-pane" data-group="acc-grp">
+          <div class="plain-guide">
+            <strong>What to tell the teacher:</strong> The <b>Learning Curve</b> (top-left) proves our model does not overfit because validation accuracy rises smoothly above 0.90 and stays close to training accuracy. The <b>Feature Group Test</b> (bottom-right) shows accuracy drops if we remove parking, shops, or traffic data.
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Learning Curve (Training vs. Unseen District Score)</h3>
+                  <div class="card-subtitle">Adding more training locations improves unseen district accuracy smoothly</div>
+                </div>
+              </div>
+              <div class="chart-md"><canvas id="chart-learning-curve"></canvas></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Tree Depth Tuning (Avoiding Overfitting)</h3>
+                  <div class="card-subtitle mono" id="tuned-params-subtitle">Optimal Depth = 5</div>
+                </div>
+              </div>
+              <div class="chart-md"><canvas id="chart-validation-curve"></canvas></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Automatic Feature Selection (RFECV)</h3>
+                  <div class="card-subtitle mono" id="rfecv-subtitle">18 core features capture peak accuracy</div>
+                </div>
+              </div>
+              <div class="chart-md"><canvas id="chart-rfecv"></canvas></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">What Happens If We Remove Feature Groups?</h3>
+                  <div class="card-subtitle">Removing Parking, Shops, or Traffic noticeably lowers R&sup2; accuracy</div>
+                </div>
+              </div>
+              <div class="chart-md"><canvas id="chart-ablation"></canvas></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           PAGE 8: ABOUT PROJECT & DATA SOURCES
+           ============================================================ -->
+      <section id="page-about" class="page-view">
+        <div class="page-header">
+          <div>
+            <div class="page-eyebrow">Project Summary &amp; Dataset Origins</div>
+            <h2 class="page-title">About This Project &amp; Where Data Comes From</h2>
+            <p class="page-desc">
+              Course submission details, plain-English accuracy summary, and data sources for Islamabad &amp; Rawalpindi.
+            </p>
+          </div>
+          <button class="btn" onclick="goToPage('page-map')">&larr; Back to City Map</button>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header"><h3 class="card-title">Course &amp; Team Information</h3></div>
+            <p style="margin:0 0 12px 0;font-size:0.88rem;color:#43594d;line-height:1.65;">
+              <b>Course:</b> CS-471: Machine Learning Algorithm (Fall 2026 &middot; BEGI-2023)<br>
+              <b>Submitted To:</b> Ma'am Alvina Anjum<br>
+              <b>Institute:</b> SCEE / IGIS, National University of Sciences &amp; Technology (NUST), Islamabad
+            </p>
+            <div style="font-size:0.84rem;color:#13261c;background:#f2f6f3;padding:12px 15px;border-radius:6px;border:1px solid #dfe8e2;line-height:1.7;">
+              <b>Group Members:</b><br>
+              1. Meha Almas (<code>463142</code>)<br>
+              2. Ruba Fatima (<code>455168</code>)<br>
+              3. Muhammad Ali Sohail (<code>472381</code>)
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header"><h3 class="card-title">Where Was the Data Collected From?</h3></div>
+            <p style="margin:0;font-size:0.86rem;color:#43594d;line-height:1.65;">
+              Because Islamabad &amp; Rawalpindi do not yet have 1,640 public EV charging stations, we built a <b>Hybrid Twin-Cities Geospatial Dataset</b> projected in metric <code>UTM Zone 43N (EPSG:32643)</code>:
+            </p>
+            <ul style="margin:10px 0 0 0;padding-left:18px;font-size:0.84rem;color:#13261c;line-height:1.65;">
+              <li><b>OpenStreetMap (OSM):</b> Real coordinates of 40 major commercial hubs (Centaurus, Giga Mall, Faizabad, Saddar, NUST) and 8 main highway corridors.</li>
+              <li><b>IESCO &amp; NEPRA Reports:</b> Real locations and MVA ratings of 15 primary 132 kV grid substations plus the 6 PM &ndash; 10 PM peak electricity tariff schedule.</li>
+              <li><b>PBS / WorldPop &amp; Corridor Scales:</b> Calibrated to Twin Cities sector population densities, daily road traffic scales, and Islamabad seasonal temperatures (6&deg;C &ndash; 42&deg;C).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="grid-kpi-3">
+          <div class="stat-card">
+            <div class="stat-label">Locations Studied</div>
+            <div class="stat-value" id="kpi-zones">1,640 Zones</div>
+            <div class="stat-note">40 famous hubs + 1,600 city zones across Islamabad &amp; Rawalpindi.</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Car Count Prediction Accuracy</div>
+            <div class="stat-value" id="kpi-r2">—</div>
+            <div class="stat-note" id="kpi-reg-name">Predicts daily EVs within ~9 cars/day on unseen city districts.</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Site Grading Accuracy (A / B / C)</div>
+            <div class="stat-value" id="kpi-auc">—</div>
+            <div class="stat-note" id="kpi-cls-name">Classifies sites into Best, Medium/Grid-Short, or Low Demand.</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Safe Range Reliability</div>
+            <div class="stat-value" id="kpi-picp">—</div>
+            <div class="stat-note" id="kpi-mpiw">How often real demand stays inside our predicted [Low &ndash; High] range.</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">24-Hour Power Curve Accuracy</div>
+            <div class="stat-value" id="kpi-hr-r2">—</div>
+            <div class="stat-note" id="kpi-hr-auc">Trained on 11,520 hourly records across winter &amp; summer.</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Transformer Upgrade Alerts</div>
+            <div class="stat-value" id="kpi-anomalies">—</div>
+            <div class="stat-note">Busy locations where local IESCO spare power is below 680 kW.</div>
           </div>
         </div>
       </section>
 
       <!-- Bottom Stepper -->
       <div class="page-stepper">
-        <button class="btn btn-outline" id="btn-prev-page" onclick="stepPage(-1)">&larr; Previous</button>
-        <span class="mono" style="font-size:0.78rem;color:#6c8276;" id="stepper-indicator">01 / 11</span>
-        <button class="btn" id="btn-next-page" onclick="stepPage(1)">Next &rarr;</button>
+        <button class="btn btn-outline" id="btn-prev-page" onclick="stepPage(-1)">&larr; Previous Page</button>
+        <span class="mono" style="font-size:0.78rem;color:#6c8276;" id="stepper-indicator">01 / 08</span>
+        <button class="btn" id="btn-next-page" onclick="stepPage(1)">Next Page &rarr;</button>
       </div>
 
     </div>
@@ -1050,6 +962,6 @@
 
 </div>
 
-<script src="/static/app.js?v=6"></script>
+<script src="/static/app.js?v=8"></script>
 </body>
 </html>
