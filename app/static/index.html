@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TwinCities EV — Islamabad &amp; Rawalpindi EV Station Planner</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <link rel="stylesheet" href="/static/styles.css?v=8" />
+  <link rel="stylesheet" href="/static/styles.css?v=9" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 </head>
@@ -62,7 +62,7 @@
       </button>
       <button class="nav-link" data-page="page-accuracy">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-        Model Accuracy
+        Models &amp; Weights
       </button>
       <button class="nav-link" data-page="page-about">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
@@ -698,113 +698,150 @@
       </section>
 
       <!-- ============================================================
-           PAGE 7: MODEL ACCURACY & PROOFS
+           PAGE 7: MODELS, LEARNED WEIGHTS & ACCURACY (SIMPLIFIED)
            ============================================================ -->
       <section id="page-accuracy" class="page-view">
         <div class="page-header">
           <div>
-            <div class="page-eyebrow">CS-471 Evaluation &middot; Regression, Classification &amp; Overfitting Checks</div>
-            <h2 class="page-title">Machine Learning Accuracy &amp; Model Comparison</h2>
+            <div class="page-eyebrow">CS-471 Model Summary &middot; Weights, Winning Model &amp; Accuracy</div>
+            <h2 class="page-title">Which Model We Used, How Weights Work &amp; Accuracy</h2>
             <p class="page-desc">
-              Complete comparison of our 10 Regression models, 8 Classification models (Confusion Matrix &amp; ROC Curves), and proof that our models do not overfit.
+              A clear, straightforward overview of how the AI learned feature weights automatically from data, which Machine Learning model won, and how accurate it is.
+            </p>
+          </div>
+        </div>
+
+        <!-- 3-CARD EXECUTIVE SUMMARY -->
+        <div class="grid-kpi-3">
+          <div class="card" style="margin-bottom:0;padding:18px 20px;">
+            <div class="page-eyebrow" style="margin-bottom:4px;">1. How Feature Weights Were Set</div>
+            <h3 class="card-title" style="margin-bottom:8px;">Learned Automatically (Not Guessed)</h3>
+            <p style="margin:0;font-size:0.82rem;color:#43594d;line-height:1.58;">
+              No human guessed percentages like &ldquo;40% traffic&rdquo;. During training on <b>1,640 zones</b>, the ML models automatically measured which features reduce prediction error most: <b>Parking Access (~59%)</b>, <b>Passing EV Traffic (~15%)</b>, and <b>Shops &amp; Dining (~13%)</b>.
+            </p>
+          </div>
+
+          <div class="card" style="margin-bottom:0;padding:18px 20px;">
+            <div class="page-eyebrow" style="margin-bottom:4px;">2. Winning ML Model &amp; Why</div>
+            <h3 class="card-title" style="margin-bottom:8px;">Stacking Ensemble (91.7% Accuracy)</h3>
+            <p style="margin:0;font-size:0.82rem;color:#43594d;line-height:1.58;">
+              Linear models struggle with non-linear city rules (busy highway + zero parking = zero charging). Our <b>Stacking Ensemble</b> blends 5 models using learned Ridge weights (<b>43% Extra Trees</b>, <b>31% Gradient Boosting</b>, <b>19% Neural Net</b>, <b>7% SVR</b>) for <b>&plusmn;8.7 cars/day</b> error.
+            </p>
+          </div>
+
+          <div class="card" style="margin-bottom:0;padding:18px 20px;">
+            <div class="page-eyebrow" style="margin-bottom:4px;">3. How We Tested Honestly</div>
+            <h3 class="card-title" style="margin-bottom:8px;">Tested on Unseen City Districts</h3>
+            <p style="margin:0;font-size:0.82rem;color:#43594d;line-height:1.58;">
+              If two points on the same street are split randomly into Train and Test, the model can memorize the street. Instead, we divided the Twin Cities into <b>5 whole geographic districts</b>, trained on 4, and tested on <b>1 completely unseen district</b> at a time.
             </p>
           </div>
         </div>
 
         <div class="subtab-bar">
-          <button class="subtab-btn active" onclick="switchSubTab('acc-grp', 'acc-pane-reg', this)">1. Number Models (10 Regressors)</button>
-          <button class="subtab-btn" onclick="switchSubTab('acc-grp', 'acc-pane-cls', this)">2. Grade Models (8 Classifiers)</button>
-          <button class="subtab-btn" onclick="switchSubTab('acc-grp', 'acc-pane-overfit', this)">3. No-Overfitting Proof</button>
+          <button class="subtab-btn active" onclick="switchSubTab('acc-grp', 'acc-pane-weights', this)">1. How Weights Were Learned</button>
+          <button class="subtab-btn" onclick="switchSubTab('acc-grp', 'acc-pane-reg', this)">2. Daily Cars Models (10 Tested)</button>
+          <button class="subtab-btn" onclick="switchSubTab('acc-grp', 'acc-pane-cls', this)">3. Site Grade Models (A / B / C)</button>
         </div>
 
-        <!-- Sub-Tab 1: Regression -->
-        <div id="acc-pane-reg" class="subtab-pane active" data-group="acc-grp">
+        <!-- Sub-Tab 1: How Weights Were Learned -->
+        <div id="acc-pane-weights" class="subtab-pane active" data-group="acc-grp">
           <div class="plain-guide">
-            <strong>Methodology Summary:</strong> Ten regression models were benchmarked to predict daily charging demand. Instead of random train/test splitting (which allows nearby streets to leak spatial patterns), entire city districts were held out via <b>Spatial Cross-Validation</b>. The <b>Stacking Ensemble</b> ranked #1 with <b>R&sup2; = 0.9174 (91.7%)</b> and a mean error (MAE) of <b>8.7 cars/day</b>.
+            <strong>Key Concept:</strong> Traditional GIS methods (like AHP) ask humans to manually type weights. Here, <b>two levels of weights were learned mathematically from data</b>: (1) how much each city feature matters, and (2) how much voting power each base ML model gets inside the final Stacking Ensemble.
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Learned Feature Weights (% Share of Predictive Power)</h3>
+                  <div class="card-subtitle">Automatically discovered from 1,640 locations via Permutation Importance</div>
+                </div>
+              </div>
+              <div class="chart-md"><canvas id="chart-learned-weights"></canvas></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">How the Winning Stacking Model Combines 5 Models</h3>
+                  <div class="card-subtitle">Ridge Meta-Learner weights learned automatically via 5-Fold Cross-Validation</div>
+                </div>
+              </div>
+              <div class="chart-md"><canvas id="chart-stacking-weights"></canvas></div>
+            </div>
           </div>
 
           <div class="card">
             <div class="card-header">
               <div>
-                <h3 class="card-title">Comparing All 10 Regression Models (R&sup2; Accuracy Score — Higher is Better)</h3>
-                <div class="card-subtitle">Dark green = Honest District-by-District Test &middot; Light green = Normal Random Test</div>
+                <h3 class="card-title">Proof That Removing Any Feature Group Drops Accuracy</h3>
+                <div class="card-subtitle">Each bar shows what happens to accuracy when we delete one group of data and retrain</div>
               </div>
             </div>
-            <div class="chart-md"><canvas id="chart-reg-leaderboard"></canvas></div>
+            <div class="chart-sm"><canvas id="chart-ablation"></canvas></div>
           </div>
+        </div>
 
-          <div class="card">
-            <div class="card-header"><h3 class="card-title">10-Model Scoreboard Table</h3></div>
-            <div class="table-wrap">
-              <table class="ml-table" id="tbl-reg-leaderboard">
-                <thead>
-                  <tr>
-                    <th>Model Name</th>
-                    <th>Honest Spatial R&sup2;</th>
-                    <th>Random Split R&sup2;</th>
-                    <th>Avg Error (MAE)</th>
-                    <th>RMSE</th>
-                    <th>Error % (MAPE)</th>
-                  </tr>
-                </thead>
-                <tbody></tbody>
-              </table>
-            </div>
+        <!-- Sub-Tab 2: Regression Models (Daily Car Count) -->
+        <div id="acc-pane-reg" class="subtab-pane" data-group="acc-grp">
+          <div class="plain-guide">
+            <strong>Model Comparison:</strong> We trained 10 different Regression algorithms to predict daily EV charging sessions. <b>Stacking Ensemble</b> came #1 because combining tree models (which capture IF-THEN rules like <i>high traffic + good parking</i>) with smooth neural/kernel models cancels out individual errors.
           </div>
 
           <div class="grid-2">
             <div class="card">
               <div class="card-header">
                 <div>
-                  <h3 class="card-title">Predicted vs. Actual Cars/Day</h3>
-                  <div class="card-subtitle">Dots close to the dashed diagonal line mean accurate predictions</div>
+                  <h3 class="card-title">Accuracy of All 10 Models (% Score on Unseen Districts)</h3>
+                  <div class="card-subtitle">Dark green = Winning Stacking Ensemble (91.7%)</div>
+                </div>
+              </div>
+              <div class="chart-md"><canvas id="chart-reg-leaderboard"></canvas></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">AI Predicted Cars vs. Actual Cars Per Day</h3>
+                  <div class="card-subtitle">Dots sitting tight along the dashed diagonal line prove accurate predictions</div>
                 </div>
               </div>
               <div class="chart-md"><canvas id="chart-parity"></canvas></div>
             </div>
-            <div class="card">
-              <div class="card-header">
-                <div>
-                  <h3 class="card-title">Prediction Error Spread (Residuals)</h3>
-                  <div class="card-subtitle">Errors cluster tightly around 0 (no systematic bias)</div>
-                </div>
-              </div>
-              <div class="chart-md"><canvas id="chart-residuals"></canvas></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Sub-Tab 2: Classification -->
-        <div id="acc-pane-cls" class="subtab-pane" data-group="acc-grp">
-          <div class="plain-guide">
-            <strong>Methodology Summary:</strong> Eight classification models were trained to categorize sites into <b>Grade A (Best)</b>, <b>Grade B (Medium / Grid Limit)</b>, and <b>Grade C (Low Demand)</b>. The <b>Stacking Classifier</b> achieved the top performance with <b>84.33% accuracy</b> and <b>0.9459 ROC-AUC</b>.
           </div>
 
           <div class="card">
-            <div class="card-header"><h3 class="card-title">Comparing All 8 Classification Models</h3></div>
+            <div class="card-header"><h3 class="card-title">All 10 Regression Models Ranked (Best to Lowest)</h3></div>
             <div class="table-wrap">
-              <table class="ml-table" id="tbl-cls-leaderboard">
+              <table class="ml-table" id="tbl-reg-leaderboard">
                 <thead>
                   <tr>
-                    <th>Classifier Name</th>
-                    <th>Accuracy</th>
-                    <th>Macro F1-Score</th>
-                    <th>Precision</th>
-                    <th>Recall</th>
-                    <th>ROC-AUC Score</th>
+                    <th>Rank &amp; Model Name</th>
+                    <th>Model Type</th>
+                    <th>Unseen District Accuracy (R&sup2;)</th>
+                    <th>Average Error (&plusmn; Cars/Day)</th>
+                    <th>Why It Performed This Way</th>
                   </tr>
                 </thead>
                 <tbody></tbody>
               </table>
             </div>
           </div>
+        </div>
+
+        <!-- Sub-Tab 3: Classification & No-Overfitting -->
+        <div id="acc-pane-cls" class="subtab-pane" data-group="acc-grp">
+          <div class="plain-guide">
+            <strong>Site Grading &amp; No-Overfitting Check:</strong> Besides predicting car numbers, 8 Classification models sort locations into <b>Grade A (Best to Build)</b>, <b>Grade B (Medium / Transformer Limit)</b>, and <b>Grade C (Low Demand)</b>. Our Stacking Classifier achieved <b>84.33% accuracy</b>.
+          </div>
 
           <div class="grid-2">
             <div class="card">
               <div class="card-header">
                 <div>
-                  <h3 class="card-title">3&times;3 Confusion Matrix</h3>
-                  <div class="card-subtitle">Green diagonal boxes = Correct grade predictions</div>
+                  <h3 class="card-title">Grade Prediction Scorecard (Confusion Matrix)</h3>
+                  <div class="card-subtitle">Green diagonal boxes = Sites graded correctly by the AI</div>
                 </div>
               </div>
               <div id="confusion-matrix-container"></div>
@@ -813,60 +850,28 @@
             <div class="card">
               <div class="card-header">
                 <div>
-                  <h3 class="card-title">ROC Curves (Class Separation)</h3>
-                  <div class="card-subtitle">Closer to top-left corner (1.0) = stronger classifier</div>
-                </div>
-              </div>
-              <div class="chart-md"><canvas id="chart-roc"></canvas></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Sub-Tab 3: Overfitting & Ablation -->
-        <div id="acc-pane-overfit" class="subtab-pane" data-group="acc-grp">
-          <div class="plain-guide">
-            <strong>Diagnostic Summary:</strong> The <b>Learning Curve</b> (top-left) confirms strong generalization without overfitting, as unseen-district validation accuracy rises smoothly above 0.90 and tracks training performance closely. The <b>Feature Group Test</b> (bottom-right) shows how accuracy drops when parking, retail, or traffic data are removed.
-          </div>
-
-          <div class="grid-2">
-            <div class="card">
-              <div class="card-header">
-                <div>
-                  <h3 class="card-title">Learning Curve (Training vs. Unseen District Score)</h3>
-                  <div class="card-subtitle">Adding more training locations improves unseen district accuracy smoothly</div>
+                  <h3 class="card-title">No-Overfitting Proof (Learning Curve)</h3>
+                  <div class="card-subtitle">Unseen-district accuracy rises smoothly above 90% and stays close to training score</div>
                 </div>
               </div>
               <div class="chart-md"><canvas id="chart-learning-curve"></canvas></div>
             </div>
+          </div>
 
-            <div class="card">
-              <div class="card-header">
-                <div>
-                  <h3 class="card-title">Tree Depth Tuning (Avoiding Overfitting)</h3>
-                  <div class="card-subtitle mono" id="tuned-params-subtitle">Optimal Depth = 5</div>
-                </div>
-              </div>
-              <div class="chart-md"><canvas id="chart-validation-curve"></canvas></div>
-            </div>
-
-            <div class="card">
-              <div class="card-header">
-                <div>
-                  <h3 class="card-title">Automatic Feature Selection (RFECV)</h3>
-                  <div class="card-subtitle mono" id="rfecv-subtitle">18 core features capture peak accuracy</div>
-                </div>
-              </div>
-              <div class="chart-md"><canvas id="chart-rfecv"></canvas></div>
-            </div>
-
-            <div class="card">
-              <div class="card-header">
-                <div>
-                  <h3 class="card-title">What Happens If We Remove Feature Groups?</h3>
-                  <div class="card-subtitle">Removing Parking, Shops, or Traffic noticeably lowers R&sup2; accuracy</div>
-                </div>
-              </div>
-              <div class="chart-md"><canvas id="chart-ablation"></canvas></div>
+          <div class="card">
+            <div class="card-header"><h3 class="card-title">All 8 Site-Grading Classification Models Compared</h3></div>
+            <div class="table-wrap">
+              <table class="ml-table" id="tbl-cls-leaderboard">
+                <thead>
+                  <tr>
+                    <th>Rank &amp; Classifier Name</th>
+                    <th>Overall Accuracy</th>
+                    <th>Balanced F1-Score</th>
+                    <th>Class Separation (ROC-AUC)</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
             </div>
           </div>
         </div>
@@ -962,6 +967,6 @@
 
 </div>
 
-<script src="/static/app.js?v=8"></script>
+<script src="/static/app.js?v=9"></script>
 </body>
 </html>
