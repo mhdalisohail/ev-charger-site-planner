@@ -326,7 +326,7 @@
         </div>
 
         <div class="plain-guide">
-          <strong>Easy explanation:</strong> Offices and universities peak around noon, shopping malls peak in the evening, and hot 40&deg;C summer days draw extra power for battery cooling. The dashed orange line warns if the station risks overloading the transformer between 6 PM and 10 PM.
+          <strong>Overview:</strong> Offices and universities peak around noon, shopping malls peak in the evening, and hot 40&deg;C summer days draw extra power for battery cooling. The dashed orange line warns if the station risks overloading the transformer between 6 PM and 10 PM.
         </div>
 
         <div class="card">
@@ -546,7 +546,7 @@
 
         <div id="unsup-pane-clusters" class="subtab-pane active" data-group="unsup-grp">
           <div class="plain-guide">
-            <strong>What to tell the teacher:</strong> We used <b>PCA</b> to compress 28 city features into 2D coordinates, and <b>K-Means Clustering</b> automatically grouped Islamabad &amp; Rawalpindi into 4 natural zones: <b>Highways</b>, <b>Shopping Malls</b>, <b>Offices/Universities</b>, and <b>Residential Areas</b>.
+            <strong>Key Finding:</strong> Using <b>PCA</b> to project 28 city features into 2D coordinates, <b>K-Means Clustering</b> automatically grouped Islamabad &amp; Rawalpindi into 4 distinct urban profiles: <b>Highways</b>, <b>Shopping Malls</b>, <b>Offices/Universities</b>, and <b>Residential Areas</b>.
           </div>
 
           <div class="grid-2">
@@ -604,7 +604,7 @@
 
         <div id="unsup-pane-anomalies" class="subtab-pane" data-group="unsup-grp">
           <div class="plain-guide">
-            <strong>What to tell the teacher:</strong> Using <b>Isolation Forest (Anomaly Detection)</b>, the AI found high-demand locations (&ge; 105 cars/day) where the local IESCO 11kV transformer has low spare power (&le; 680 kW). IESCO must upgrade these transformers first.
+            <strong>Key Finding:</strong> Using <b>Isolation Forest (Anomaly Detection)</b>, the system identified high-demand locations (&ge; 105 cars/day) where the local IESCO 11kV transformer has limited spare power (&le; 680 kW), highlighting priority feeders for capacity upgrades.
           </div>
 
           <div class="card">
@@ -652,7 +652,7 @@
 
         <div id="xai-pane-global" class="subtab-pane active" data-group="xai-grp">
           <div class="plain-guide">
-            <strong>Easy explanation:</strong> The left chart shows how much accuracy drops if we hide a feature from the AI (longer bar = more important feature). The right chart shows how EV demand rises or falls as you increase one feature at a time.
+            <strong>How to read these charts:</strong> The left chart shows how much accuracy drops when a feature is hidden from the model (longer bar = higher importance). The right chart shows how predicted EV demand rises or falls as one feature increases at a time.
           </div>
 
           <div class="grid-2">
@@ -681,7 +681,7 @@
 
         <div id="xai-pane-local" class="subtab-pane" data-group="xai-grp">
           <div class="plain-guide">
-            <strong>Easy explanation:</strong> Every site starts at the Twin Cities average (around <b>99 cars/day</b>). <b>Green bars</b> show features that added extra cars, and <b>red bars</b> show features that subtracted cars to reach that site's final prediction.
+            <strong>How to read this chart:</strong> Every site begins at the Twin Cities baseline (around <b>99 cars/day</b>). <b>Green bars</b> indicate local features that added extra cars, and <b>red bars</b> indicate features that reduced demand to reach that site's final prediction.
           </div>
 
           <div class="card">
@@ -698,7 +698,7 @@
       </section>
 
       <!-- ============================================================
-           PAGE 7: MODEL ACCURACY & PROOFS (FOR CS-471 VIVA)
+           PAGE 7: MODEL ACCURACY & PROOFS
            ============================================================ -->
       <section id="page-accuracy" class="page-view">
         <div class="page-header">
@@ -720,7 +720,7 @@
         <!-- Sub-Tab 1: Regression -->
         <div id="acc-pane-reg" class="subtab-pane active" data-group="acc-grp">
           <div class="plain-guide">
-            <strong>What to tell the teacher:</strong> We tested 10 Regression models to predict daily car counts. Instead of random train/test splitting (which lets nearby streets leak answers), we held out entire city districts (<b>Spatial Cross-Validation</b>). Our <b>Stacking Ensemble</b> won with <b>R&sup2; = 0.9174 (91.7%)</b> and an average error (MAE) of just <b>8.7 cars/day</b>.
+            <strong>Methodology Summary:</strong> Ten regression models were benchmarked to predict daily charging demand. Instead of random train/test splitting (which allows nearby streets to leak spatial patterns), entire city districts were held out via <b>Spatial Cross-Validation</b>. The <b>Stacking Ensemble</b> ranked #1 with <b>R&sup2; = 0.9174 (91.7%)</b> and a mean error (MAE) of <b>8.7 cars/day</b>.
           </div>
 
           <div class="card">
@@ -777,7 +777,7 @@
         <!-- Sub-Tab 2: Classification -->
         <div id="acc-pane-cls" class="subtab-pane" data-group="acc-grp">
           <div class="plain-guide">
-            <strong>What to tell the teacher:</strong> We also trained 8 Classification models to grade sites into <b>Grade A (Best)</b>, <b>Grade B (Medium / Grid Limit)</b>, and <b>Grade C (Low Demand)</b>. The <b>Stacking Classifier</b> won with <b>84.33% accuracy</b> and <b>0.9459 ROC-AUC</b>.
+            <strong>Methodology Summary:</strong> Eight classification models were trained to categorize sites into <b>Grade A (Best)</b>, <b>Grade B (Medium / Grid Limit)</b>, and <b>Grade C (Low Demand)</b>. The <b>Stacking Classifier</b> achieved the top performance with <b>84.33% accuracy</b> and <b>0.9459 ROC-AUC</b>.
           </div>
 
           <div class="card">
@@ -825,7 +825,7 @@
         <!-- Sub-Tab 3: Overfitting & Ablation -->
         <div id="acc-pane-overfit" class="subtab-pane" data-group="acc-grp">
           <div class="plain-guide">
-            <strong>What to tell the teacher:</strong> The <b>Learning Curve</b> (top-left) proves our model does not overfit because validation accuracy rises smoothly above 0.90 and stays close to training accuracy. The <b>Feature Group Test</b> (bottom-right) shows accuracy drops if we remove parking, shops, or traffic data.
+            <strong>Diagnostic Summary:</strong> The <b>Learning Curve</b> (top-left) confirms strong generalization without overfitting, as unseen-district validation accuracy rises smoothly above 0.90 and tracks training performance closely. The <b>Feature Group Test</b> (bottom-right) shows how accuracy drops when parking, retail, or traffic data are removed.
           </div>
 
           <div class="grid-2">
