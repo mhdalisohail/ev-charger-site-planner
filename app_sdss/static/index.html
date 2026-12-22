@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TwinCities EV SDSS — Spatial Decision Support System (GIE-419)</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="/sdss-static/styles.css?v=2" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- ==================== NAVY SDSS SIDEBAR ==================== -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-mark">
+        <div class="brand-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+        </div>
+        <div>
+          <h1 class="brand-title">TwinCities EV SDSS</h1>
+          <p class="brand-sub">GIE-419 Decision Support</p>
+        </div>
+      </div>
+      <div class="status-pill"><span class="dot-live"></span> Gurobi MILP Ready</div>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-label">SDSS Subsystems</div>
+      <button class="nav-btn active" data-page="page-map">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+        Decision Map
+        <span class="nav-badge">SDBMS</span>
+      </button>
+      <button class="nav-btn" data-page="page-optimize">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        Optimization &amp; What-If
+        <span class="nav-badge">MBMS</span>
+      </button>
+      <button class="nav-btn" data-page="page-scenarios">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="18"/><rect x="14" y="8" width="7" height="13"/></svg>
+        Scenario Comparison
+      </button>
+      <button class="nav-btn" data-page="page-mcda">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+        Suitability &amp; MCDA
+        <span class="nav-badge">Rules</span>
+      </button>
+      <button class="nav-btn" data-page="page-grid">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        Grid &amp; Equity Audit
+      </button>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-label">Documentation</div>
+      <button class="nav-btn" data-page="page-arch">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        SDSS Architecture
+      </button>
+      <a href="/" class="nav-btn" style="text-decoration:none;margin-top:8px;border-color:#c3d5e6;background:#ffffff;color:#1e3a5f;font-weight:600;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+        Switch to ML View
+      </a>
+    </div>
+
+    <div class="sidebar-footer">
+      <strong>GIE-419 &middot; SDSS</strong><br>
+      Dr. Shahid Nawaz Khan<br>
+      SCEE / IGIS, NUST Islamabad<br>
+      Muhammad Ali Sohail &middot; 472381<br>
+      Ruba Fatima &middot; 455168<br>
+      Meha Almas &middot; 463142
+    </div>
+  </aside>
+
+  <!-- ==================== MAIN WORKSPACE ==================== -->
+  <main class="workspace">
+
+    <!-- ==================== PAGE 1: DECISION MAP ==================== -->
+    <section id="page-map" class="page-view active">
+      <div class="page-header">
+        <div>
+          <div class="eyebrow">Subsystem 1 &amp; 4 &middot; SDBMS + Dialogue Interface (DGMS)</div>
+          <h2 class="page-title">Spatial Decision Map &amp; Feasibility Inspector</h2>
+          <p class="page-desc">
+            Explore 1,640 spatial micro-zones, 40 candidate commercial hubs, 15 IESCO 132 kV substations, and optimal Gurobi-selected charging stations. Click anywhere on the map to run the Knowledge-Base Rule Engine.
+          </p>
+        </div>
+        <div class="header-actions">
+          <button class="btn btn-emerald" onclick="goToPage('page-optimize')">Open MILP Optimizer &rarr;</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid-5" id="overview-kpis">
+        <div class="kpi-card accent-navy"><div class="kpi-label">Spatial Zones</div><div class="kpi-value" id="kpi-zones">—</div><div class="kpi-note">40 flagship + 1,600 micro</div></div>
+        <div class="kpi-card accent-blue"><div class="kpi-label">IESCO Substations</div><div class="kpi-value" id="kpi-subs">—</div><div class="kpi-note" id="kpi-headroom">— MW total headroom</div></div>
+        <div class="kpi-card accent-emerald"><div class="kpi-label">Selected Hubs (Active)</div><div class="kpi-value" id="kpi-hubs">—</div><div class="kpi-note" id="kpi-chargers">— DC fast plugs</div></div>
+        <div class="kpi-card accent-amber"><div class="kpi-label">Grid Bottlenecks</div><div class="kpi-value" id="kpi-bottlenecks">—</div><div class="kpi-note">Zones needing TX upgrade</div></div>
+        <div class="kpi-card accent-emerald"><div class="kpi-label">Demand Coverage</div><div class="kpi-value" id="kpi-coverage">—</div><div class="kpi-note" id="kpi-districts">— / 14 districts served</div></div>
+      </div>
+
+      <div class="grid-map">
+        <div class="card">
+          <div class="map-toolbar">
+            <div>
+              <label for="map-color-mode" style="font-weight:700;margin-right:6px;">Symbolize By:</label>
+              <select id="map-color-mode">
+                <option value="demand">EV Demand Forecast (Sessions/day)</option>
+                <option value="mcda">MCDA Suitability Score (0–100)</option>
+                <option value="headroom">Transformer Headroom (kW)</option>
+                <option value="bottleneck">Grid Bottleneck Risk</option>
+              </select>
+            </div>
+            <div class="layer-checks">
+              <label><input type="checkbox" id="chk-zones" checked /> 1,600 Zones</label>
+              <label><input type="checkbox" id="chk-flagships" checked /> 40 Candidates</label>
+              <label><input type="checkbox" id="chk-optimal" checked /> Optimal Hubs</label>
+              <label><input type="checkbox" id="chk-radius" checked /> Service Radii</label>
+              <label><input type="checkbox" id="chk-subs" checked /> IESCO Grids</label>
+              <label><input type="checkbox" id="chk-roads" checked /> Corridors</label>
+            </div>
+          </div>
+          <div id="sdss-map"></div>
+          <div class="legend-bar" id="map-legend">
+            <span class="legend-item"><span class="swatch" style="background:#10b981;"></span> Optimal Gurobi Hub (ring)</span>
+            <span class="legend-item"><span class="swatch swatch-sq" style="background:#1e3a5f;"></span> IESCO 132 kV Substation</span>
+            <span class="legend-item"><span class="swatch" style="background:#dc2626;"></span> High Demand / Critical</span>
+            <span class="legend-item"><span class="swatch" style="background:#f59e0b;"></span> Moderate</span>
+            <span class="legend-item"><span class="swatch" style="background:#0284c7;"></span> Lower / Headroom OK</span>
+          </div>
+        </div>
+
+        <div class="card" id="site-inspector">
+          <h3 class="card-title">Spatial Rule-Engine Inspector</h3>
+          <p class="card-sub">Click any point on the map to check transformer safety, detour distance, and estimated CAPEX.</p>
+
+          <div class="control-group" style="margin-bottom:10px;">
+            <div class="control-top"><span>Test Charger Count (120 kW plugs)</span><span class="slider-val" id="insp-chg-val">4 plugs</span></div>
+            <input type="range" id="insp-chg-slider" min="2" max="8" step="1" value="4" />
+          </div>
+
+          <div id="inspector-body">
+            <div class="callout" style="margin-bottom:0;">
+              <strong>Ready for spatial query.</strong> Click anywhere in Islamabad or Rawalpindi on the map to evaluate that parcel against NEPRA / IESCO siting rules.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 2: OPTIMIZATION & WHAT-IF ==================== -->
+    <section id="page-optimize" class="page-view">
+      <div class="page-header">
+        <div>
+          <div class="eyebrow">Subsystem 2 &middot; Model Management (MBMS) — Gurobi MILP</div>
+          <h2 class="page-title">Prescriptive Siting Optimization &amp; Policy What-If</h2>
+          <p class="page-desc">
+            Adjust municipal budget, driver detour threshold, EV adoption growth, and grid risk mode to solve the Capacitated Maximal Covering Location Problem (MCLP + CFLP) live using Gurobi.
+          </p>
+        </div>
+        <div class="header-actions">
+          <button class="btn btn-preset active" id="preset-baseline" onclick="applyPreset('baseline_2026', this)">Baseline 2026 (160M)</button>
+          <button class="btn btn-preset" id="preset-midterm" onclick="applyPreset('midterm_2028', this)">Mid-Term 2028 (280M)</button>
+          <button class="btn btn-preset" id="preset-nevp" onclick="applyPreset('nevp_2030', this)">NEVP 2030 (450M)</button>
+        </div>
+      </div>
+
+      <div class="grid-opt">
+        <div class="card">
+          <h3 class="card-title">Decision Parameters</h3>
+          <p class="card-sub">Constraints enforced strictly by the Knowledge-Base Rule Engine.</p>
+
+          <div class="control-group">
+            <div class="control-top"><span>Capital Budget (PKR Millions)</span><span class="slider-val" id="opt-bud-val">160M</span></div>
+            <input type="range" id="opt-bud" min="60" max="600" step="10" value="160" />
+          </div>
+
+          <div class="control-group">
+            <div class="control-top"><span>Max Driver Detour Radius</span><span class="slider-val" id="opt-det-val">5.0 km</span></div>
+            <input type="range" id="opt-det" min="2.5" max="8.0" step="0.5" value="5.0" />
+          </div>
+
+          <div class="control-group">
+            <div class="control-top"><span>EV Adoption Demand Multiplier</span><span class="slider-val" id="opt-mult-val">1.0×</span></div>
+            <input type="range" id="opt-mult" min="0.5" max="3.5" step="0.1" value="1.0" />
+          </div>
+
+          <div class="control-group">
+            <div class="control-top"><span>Grid Capacity Risk Mode</span></div>
+            <div class="radio-row">
+              <div class="radio-card active" data-risk="robust_q95" onclick="selectRiskMode('robust_q95')">
+                <strong>Robust (Q95)</strong>
+                <span>Protects against peak surge</span>
+              </div>
+              <div class="radio-card" data-risk="nominal" onclick="selectRiskMode('nominal')">
+                <strong>Nominal Mean</strong>
+                <span>Average forecast load</span>
+              </div>
+            </div>
+          </div>
+
+          <button class="btn btn-emerald" style="width:100%;justify-content:center;padding:10px;" id="btn-run-opt" onclick="runLiveOptimization()">
+            Solve Optimal Siting Plan (Gurobi)
+          </button>
+
+          <div class="mt-14" style="border-top:1px solid var(--border);padding-top:12px;">
+            <div class="card-title" style="font-size:13px;">Financial ROI &amp; Sustainability</div>
+            <div id="opt-financials" style="margin-top:6px;"></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="kpi-grid">
+            <div class="kpi-card accent-emerald"><div class="kpi-label">Hubs Selected</div><div class="kpi-value" id="opt-kpi-hubs">—</div><div class="kpi-note" id="opt-kpi-chg">— fast plugs</div></div>
+            <div class="kpi-card accent-blue"><div class="kpi-label">Demand Coverage</div><div class="kpi-value" id="opt-kpi-cov">—</div><div class="kpi-note" id="opt-kpi-served">— sessions/day</div></div>
+            <div class="kpi-card accent-navy"><div class="kpi-label">Budget Invested</div><div class="kpi-value" id="opt-kpi-inv">—</div><div class="kpi-note" id="opt-kpi-butil">—% utilized</div></div>
+            <div class="kpi-card accent-amber"><div class="kpi-label">Grid Reserved</div><div class="kpi-value" id="opt-kpi-kw">—</div><div class="kpi-note" id="opt-kpi-dist">— / 14 districts</div></div>
+          </div>
+
+          <div class="card mb-14">
+            <h3 class="card-title">Optimal Selected Stations &amp; Charger Allocation</h3>
+            <p class="card-sub">Every site respects parking bay capacity, 11 kV feeder cost, and IESCO 132 kV substation headroom.</p>
+            <div class="table-wrap">
+              <table class="sdss-table" id="opt-hubs-table">
+                <thead>
+                  <tr>
+                    <th>Site ID</th>
+                    <th>Candidate Station</th>
+                    <th>Land Use</th>
+                    <th>IESCO Substation</th>
+                    <th class="num">Plugs</th>
+                    <th class="num">Reserved kW</th>
+                    <th class="num">Utilization</th>
+                    <th class="num">CAPEX (M PKR)</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 3: SCENARIO COMPARISON ==================== -->
+    <section id="page-scenarios" class="page-view">
+      <div class="page-header">
+        <div>
+          <div class="eyebrow">Policy Sensitivity Analysis &middot; NEVP 2030</div>
+          <h2 class="page-title">Scenario Comparison &amp; Why ML Alone Fails</h2>
+          <p class="page-desc">
+            Compare Baseline 2026, Mid-Term 2028, and NEVP 2030 target investments side by side—and quantify why unconstrained ML demand predictions cause transformer overloads and charging deserts.
+          </p>
+        </div>
+      </div>
+
+      <div class="callout callout-emerald">
+        <strong>Core SDSS Thesis:</strong> Predictive ML tells us <em>where demand is highest</em>, not <em>where infrastructure can safely be built</em>. The SDSS Optimization Layer prevents 11 kV / 132 kV transformer trips while maximizing metropolitan spatial equity.
+      </div>
+
+      <div class="grid-3 mb-14" id="scenario-cards"></div>
+
+      <div class="grid-2 mb-14">
+        <div class="card">
+          <h3 class="card-title">Policy Scenario Comparison</h3>
+          <p class="card-sub">Selected hubs, DC fast chargers, and coverage % across investment tiers.</p>
+          <canvas id="chart-scenarios" height="230"></canvas>
+        </div>
+        <div class="card">
+          <h3 class="card-title">ML-Only Greedy vs. SDSS Gurobi MILP (Active Budget)</h3>
+          <p class="card-sub">Same budget — comparing unconstrained ML hotspots against grid-safe SDSS placement.</p>
+          <div id="ml-vs-sdss-box"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 4: SUITABILITY & MCDA ==================== -->
+    <section id="page-mcda" class="page-view">
+      <div class="page-header">
+        <div>
+          <div class="eyebrow">Subsystem 3 &middot; Multi-Criteria Decision Analysis (SAW / AHP)</div>
+          <h2 class="page-title">Weighted Spatial Suitability &amp; Site Ranking</h2>
+          <p class="page-desc">
+            Adjust stakeholder priority weights (CDA planners, IESCO engineers, CPO investors) to dynamically recompute composite suitability scores across all 1,640 zones and re-rank candidate parcels.
+          </p>
+        </div>
+        <div class="header-actions">
+          <button class="btn" onclick="setMcdaPreset(30,25,20,15,10)">Balanced SDSS</button>
+          <button class="btn" onclick="setMcdaPreset(50,10,20,15,5)">Investor (Profit)</button>
+          <button class="btn" onclick="setMcdaPreset(15,45,15,10,15)">IESCO (Grid Safety)</button>
+          <button class="btn" onclick="setMcdaPreset(15,15,20,10,40)">CDA (Equity First)</button>
+        </div>
+      </div>
+
+      <div class="grid-opt">
+        <div class="card">
+          <h3 class="card-title">Criterion Weights</h3>
+          <p class="card-sub">Weights auto-normalize to 100%.</p>
+
+          <div class="control-group">
+            <div class="control-top"><span>EV Demand Potential</span><span class="slider-val" id="mcda-d-val">30%</span></div>
+            <input type="range" id="mcda-d" min="0" max="100" step="5" value="30" />
+          </div>
+          <div class="control-group">
+            <div class="control-top"><span>Grid Headroom &amp; Stability</span><span class="slider-val" id="mcda-g-val">25%</span></div>
+            <input type="range" id="mcda-g" min="0" max="100" step="5" value="25" />
+          </div>
+          <div class="control-group">
+            <div class="control-top"><span>Road &amp; Corridor Access</span><span class="slider-val" id="mcda-a-val">20%</span></div>
+            <input type="range" id="mcda-a" min="0" max="100" step="5" value="20" />
+          </div>
+          <div class="control-group">
+            <div class="control-top"><span>Land &amp; Feeder Cost Efficiency</span><span class="slider-val" id="mcda-c-val">15%</span></div>
+            <input type="range" id="mcda-c" min="0" max="100" step="5" value="15" />
+          </div>
+          <div class="control-group">
+            <div class="control-top"><span>Equity / Underserved Gap</span><span class="slider-val" id="mcda-e-val">10%</span></div>
+            <input type="range" id="mcda-e" min="0" max="100" step="5" value="10" />
+          </div>
+
+          <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="runMcda()">Recompute Suitability Scores</button>
+          <p class="card-sub mt-12" style="margin-bottom:0;">Tip: Updating weights also updates the <strong>MCDA Suitability Score</strong> color layer on the Decision Map!</p>
+        </div>
+
+        <div>
+          <div class="card mb-14">
+            <h3 class="card-title">Top 15 Ranked Candidate Sites (Weighted SAW)</h3>
+            <p class="card-sub">Score decomposition across the 5 spatial decision criteria.</p>
+            <div class="table-wrap">
+              <table class="sdss-table" id="mcda-table">
+                <thead>
+                  <tr>
+                    <th>Rank</th>
+                    <th>Candidate Site</th>
+                    <th>District</th>
+                    <th class="num">Composite</th>
+                    <th class="num">Demand</th>
+                    <th class="num">Grid</th>
+                    <th class="num">Access</th>
+                    <th class="num">Cost</th>
+                    <th class="num">Equity</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 5: GRID & EQUITY AUDIT ==================== -->
+    <section id="page-grid" class="page-view">
+      <div class="page-header">
+        <div>
+          <div class="eyebrow">Infrastructure Safety &amp; Spatial Justice</div>
+          <h2 class="page-title">IESCO Grid Headroom &amp; District Equity Audit</h2>
+          <p class="page-desc">
+            Verify that no 132 kV substation exceeds safe headroom under the active optimization plan and inspect coverage equity across all 14 Islamabad–Rawalpindi district zones.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-2 mb-14">
+        <div class="card">
+          <h3 class="card-title">IESCO 132 kV Substation Load vs. Headroom</h3>
+          <p class="card-sub">Active MILP reserved load (kW) compared against available transformer headroom.</p>
+          <canvas id="chart-subs" height="270"></canvas>
+        </div>
+        <div class="card">
+          <h3 class="card-title">District Coverage &amp; Equity Balance</h3>
+          <p class="card-sub">Chargers deployed across all 14 metropolitan sectors/zones.</p>
+          <canvas id="chart-districts" height="270"></canvas>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">Substation Capacity Safety Ledger</h3>
+        <p class="card-sub">Status thresholds: Safe (&le;65%), Watch (65–90%), Critical (&gt;90%).</p>
+        <div class="table-wrap">
+          <table class="sdss-table" id="subs-audit-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>IESCO Substation</th>
+                <th class="num">Rated MVA</th>
+                <th class="num">Headroom (kW)</th>
+                <th class="num">Reserved (kW)</th>
+                <th class="num">Remaining (kW)</th>
+                <th class="num">Utilization</th>
+                <th class="num">Hubs</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 6: ARCHITECTURE ==================== -->
+    <section id="page-arch" class="page-view">
+      <div class="page-header">
+        <div>
+          <div class="eyebrow">Theoretical Foundation &middot; Densham (1991) &amp; Malczewski (1999)</div>
+          <h2 class="page-title">Formal SDSS Architecture &amp; MILP Formulation</h2>
+          <p class="page-desc">
+            How every component of this live dashboard maps directly to the GIE-419 Spatial Decision Support System framework.
+          </p>
+        </div>
+      </div>
+
+      <div class="card mb-14">
+        <h3 class="card-title">5 Formal SDSS Subsystems</h3>
+        <div class="table-wrap mt-12">
+          <table class="sdss-table">
+            <thead>
+              <tr><th>SDSS Subsystem</th><th>Theoretical Role</th><th>Implementation in This Dashboard</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>1. SDBMS</strong></td><td>Spatial data storage &amp; layer queries</td><td>1,640 micro-zones, 40 flagship parcels, 15 IESCO 132 kV substations, 8 arterial corridors</td></tr>
+              <tr><td><strong>2. MBMS</strong></td><td>Predictive + prescriptive modeling</td><td>Stacking ML demand surface + live Gurobi MILP (MCLP + CFLP) optimization solver</td></tr>
+              <tr><td><strong>3. Knowledge-Base Rules</strong></td><td>Domain standards &amp; constraints</td><td>Headroom limit, 11 kV feeder &le; 1 km, detour radius, voltage stability &ge; 0.85, MCDA weights</td></tr>
+              <tr><td><strong>4. Dialogue (DGMS)</strong></td><td>Interactive UI &amp; visual cartography</td><td>Leaflet spatial map, what-if sliders, scenario presets, Chart.js audits, live site inspector</td></tr>
+              <tr><td><strong>5. Decision-Maker</strong></td><td>Strategic trade-off selection</td><td>CDA/RDA planners, NEPRA regulators, IESCO grid engineers, and CPO investors</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3 class="card-title">Gurobi MILP Formulation</h3>
+          <div class="formula-box mt-12">
+            <span class="cm">// Objective: Maximize served demand + ML hub quality - detour penalty</span><br>
+            <span class="hl">Max Z</span> = &Sigma; D<sub>i</sub> z<sub>i</sub> + &Sigma; (2.5 &middot; a<sub>j</sub> k<sub>j</sub>) &minus; 0.06 &Sigma; d<sub>ij</sub> x<sub>ij</sub><br><br>
+            <span class="cm">// Subject to Knowledge-Base Constraints:</span><br>
+            1. <span class="hl">Budget:</span> &Sigma; (C<sub>j</sub><sup>fix</sup> y<sub>j</sub> + C<sup>chg</sup> k<sub>j</sub>) &le; B<br>
+            2. <span class="hl">Sizing:</span> 2 y<sub>j</sub> &le; k<sub>j</sub> &le; min(Parking<sub>j</sub>/10, 8) y<sub>j</sub><br>
+            3. <span class="hl">Capacity:</span> &Sigma;<sub>i</sub> x<sub>ij</sub> &le; 24 &middot; k<sub>j</sub><br>
+            4. <span class="hl">Grid Safety:</span> &Sigma;<sub>j&isin;J<sub>s</sub></sub> P<sub>j</sub><sup>eff</sup> k<sub>j</sub> &le; Headroom<sub>s</sub> &nbsp;&forall;s<br>
+            5. <span class="hl">Detour:</span> x<sub>ij</sub> = 0 if d<sub>ij</sub> &gt; d<sub>max</sub>
+          </div>
+        </div>
+        <div class="card">
+          <h3 class="card-title">Course &amp; Team Metadata</h3>
+          <div class="mt-12">
+            <div class="kv-row"><span class="kv-k">Course</span><span class="kv-v">GIE-419 (SDSS)</span></div>
+            <div class="kv-row"><span class="kv-k">Instructor</span><span class="kv-v">Dr. Shahid Nawaz Khan</span></div>
+            <div class="kv-row"><span class="kv-k">Institution</span><span class="kv-v">SCEE / IGIS, NUST</span></div>
+            <div class="kv-row"><span class="kv-k">Study Area</span><span class="kv-v">Islamabad–Rawalpindi</span></div>
+            <div class="kv-row"><span class="kv-k">Muhammad Ali Sohail</span><span class="kv-v">CMS 472381</span></div>
+            <div class="kv-row"><span class="kv-k">Ruba Fatima</span><span class="kv-v">CMS 455168</span></div>
+            <div class="kv-row"><span class="kv-k">Meha Almas</span><span class="kv-v">CMS 463142</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script src="/sdss-static/app.js?v=1"></script>
+</body>
+</html>

@@ -541,3 +541,21 @@ async def api_batch_predict(file: UploadFile = File(...)):
         "preview_records": df_out[preview_cols].head(50).to_dict(orient="records"),
         "scored_csv": df_out.to_csv(index=False)
     }
+
+
+# ==================== INTEGRATED SDSS DASHBOARD (GIE-419) ====================
+from app_sdss import server as _sdss_mod
+
+app.mount("/sdss-static", StaticFiles(directory=_sdss_mod.STATIC_DIR), name="sdss-static")
+
+
+@app.get("/sdss")
+def serve_sdss_dashboard():
+    return FileResponse(os.path.join(_sdss_mod.STATIC_DIR, "index.html"))
+
+
+app.add_api_route("/api/sdss/overview", _sdss_mod.api_overview, methods=["GET"])
+app.add_api_route("/api/sdss/optimize", _sdss_mod.api_optimize, methods=["POST"])
+app.add_api_route("/api/sdss/mcda", _sdss_mod.api_mcda, methods=["POST"])
+app.add_api_route("/api/sdss/site-assess", _sdss_mod.api_site_assess, methods=["POST"])
+
