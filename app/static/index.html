@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TwinCities EV — Islamabad &amp; Rawalpindi EV Station Planner</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <link rel="stylesheet" href="/static/styles.css?v=9" />
+  <link rel="stylesheet" href="/static/styles.css?v=10" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 </head>
@@ -71,7 +71,7 @@
     </div>
 
     <div class="sidebar-footer">
-      <strong>CS-471 &middot; NUST IGIS</strong><br>
+      <strong>NUST SCEE &middot; IGIS</strong><br>
       Muhammad Ali Sohail &middot; 472381<br>
       Meha Almas &middot; 463142<br>
       Ruba Fatima &middot; 455168
@@ -393,31 +393,39 @@
       </section>
 
       <!-- ============================================================
-           PAGE 4: STATION PICKER & BULK CSV CHECKER
+           PAGE 4: STATION PICKER, CUSTOM WEIGHTS & BULK CSV CHECKER
            ============================================================ -->
       <section id="page-planner" class="page-view">
         <div class="page-header">
           <div>
-            <div class="page-eyebrow">Tool 04 &middot; Budget Planner &amp; Bulk File Scorer</div>
-            <h2 class="page-title">Automatic Best Station Picker &amp; CSV File Checker</h2>
+            <div class="page-eyebrow">Tool 04 &middot; Spatial Decision Support, Custom Weights &amp; Bulk Scorer</div>
+            <h2 class="page-title">Best Station Picker, Custom Priority Weights &amp; CSV Checker</h2>
             <p class="page-desc">
-              Either let the optimizer automatically pick the best charging stations within your budget, or upload an Excel/CSV list of locations to score them all at once.
+              Pick optimal charging hubs within your budget (with 2026 vs. 2030 policy presets), rank sites using your own custom priority sliders (MCDA), or score a bulk CSV file.
             </p>
           </div>
         </div>
 
         <div class="subtab-bar">
-          <button class="subtab-btn active" onclick="switchSubTab('plan-grp', 'plan-pane-opt', this); setTimeout(()=>{if(OPT_MAP)OPT_MAP.invalidateSize();},80);">Pick Best Stations by Budget</button>
-          <button class="subtab-btn" onclick="switchSubTab('plan-grp', 'plan-pane-csv', this)">Check Bulk CSV File</button>
+          <button class="subtab-btn active" onclick="switchSubTab('plan-grp', 'plan-pane-opt', this); setTimeout(()=>{if(OPT_MAP)OPT_MAP.invalidateSize();},80);">1. Pick Best Stations by Budget</button>
+          <button class="subtab-btn" onclick="switchSubTab('plan-grp', 'plan-pane-mcda', this)">2. Custom Priority Sliders (MCDA)</button>
+          <button class="subtab-btn" onclick="switchSubTab('plan-grp', 'plan-pane-csv', this)">3. Check Bulk CSV File</button>
         </div>
 
         <!-- Sub-Tab A: Budget Optimizer -->
         <div id="plan-pane-opt" class="subtab-pane active" data-group="plan-grp">
           <div class="plain-guide">
-            <strong>How this works:</strong> Set your total budget (in Million PKR) and click <b>Find Best Stations</b>. The solver picks the highest-demand stations across Islamabad &amp; Rawalpindi while making sure no IESCO grid station gets overloaded.
+            <strong>How this works:</strong> Pick a policy scenario or move the budget and distance sliders, then click <b>Find Best Stations</b>. The spatial optimizer selects the highest-demand stations while keeping every IESCO 132 kV grid station within safe power limits.
           </div>
 
           <div class="card">
+            <div class="stat-label" style="margin-bottom:8px;">Quick Policy Scenarios (One-Click Comparison)</div>
+            <div class="preset-bar" style="margin-bottom:14px;">
+              <button class="preset-chip" onclick="applyPolicyScenario('baseline')">2026 Baseline Plan (PKR 220M &middot; 1.0x EVs)</button>
+              <button class="preset-chip" onclick="applyPolicyScenario('policy2030')">2030 National EV Policy Boom (PKR 380M &middot; 2.2x EVs)</button>
+              <button class="preset-chip" onclick="applyPolicyScenario('starter')">Starter Pilot Network (PKR 130M &middot; Tight Budget)</button>
+            </div>
+
             <div class="grid-kpi-4" style="margin-bottom:12px;">
               <div class="control-group" style="margin:0;">
                 <div class="control-label"><span>Total Budget</span><span class="control-val" id="lbl-opt-budget">PKR 220M</span></div>
@@ -479,7 +487,79 @@
           </div>
         </div>
 
-        <!-- Sub-Tab B: Bulk CSV File Checker -->
+        <!-- Sub-Tab B: Custom Priority Sliders (Spatial MCDA / Weighted Suitability) -->
+        <div id="plan-pane-mcda" class="subtab-pane" data-group="plan-grp">
+          <div class="plain-guide">
+            <strong>Decision-Maker Priority Sliders (Spatial MCDA):</strong> While Machine Learning learns weights automatically from data, planners often want to test their own policy priorities. Move the 4 sliders below to adjust your criteria weights and re-rank candidate hubs live.
+          </div>
+
+          <div class="card">
+            <div class="preset-bar" style="margin-bottom:14px;">
+              <button class="preset-chip" onclick="setMCDAPreset(35,25,25,15,500)">Balanced Plan</button>
+              <button class="preset-chip" onclick="setMCDAPreset(55,25,10,10,400)">Traffic &amp; Commercial First</button>
+              <button class="preset-chip" onclick="setMCDAPreset(15,15,55,15,750)">IESCO Grid Safety First</button>
+              <button class="preset-chip" onclick="setMCDAPreset(20,15,25,40,500)">Low Construction Cost First</button>
+            </div>
+
+            <div class="grid-kpi-4" style="margin-bottom:8px;">
+              <div class="control-group" style="margin:0;">
+                <div class="control-label"><span>1. Road Traffic Priority</span><span class="control-val" id="lbl-mcda-traffic">35%</span></div>
+                <input type="range" id="mcda-traffic" min="0" max="100" step="5" value="35" oninput="runLiveMCDA()" />
+              </div>
+              <div class="control-group" style="margin:0;">
+                <div class="control-label"><span>2. Shops &amp; Parking Priority</span><span class="control-val" id="lbl-mcda-shops">25%</span></div>
+                <input type="range" id="mcda-shops" min="0" max="100" step="5" value="25" oninput="runLiveMCDA()" />
+              </div>
+              <div class="control-group" style="margin:0;">
+                <div class="control-label"><span>3. IESCO Grid Power Priority</span><span class="control-val" id="lbl-mcda-grid">25%</span></div>
+                <input type="range" id="mcda-grid" min="0" max="100" step="5" value="25" oninput="runLiveMCDA()" />
+              </div>
+              <div class="control-group" style="margin:0;">
+                <div class="control-label"><span>4. Low Land Cost Priority</span><span class="control-val" id="lbl-mcda-cost">15%</span></div>
+                <input type="range" id="mcda-cost" min="0" max="100" step="5" value="15" oninput="runLiveMCDA()" />
+              </div>
+            </div>
+
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:10px;padding-top:10px;border-top:1px solid #eef3ef;font-size:0.81rem;color:#43594d;">
+              <div>
+                <b>Minimum Required Spare Transformer Power:</b>
+                <select id="mcda-min-kw" style="width:auto;display:inline-block;margin-left:8px;" onchange="runLiveMCDA()">
+                  <option value="300">300 kW (Allow Smaller Feeders)</option>
+                  <option value="500" selected>500 kW (Standard Fast-Charging Hub)</option>
+                  <option value="750">750 kW (Strict High-Capacity Grid Only)</option>
+                </select>
+              </div>
+              <div id="mcda-summary-pill" class="mono" style="color:#166534;font-weight:600;">Normalized Weights: 35% / 25% / 25% / 15%</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Top Ranked Candidate Locations Under Your Custom Weights</h3>
+                <div class="card-subtitle">Compares your custom MCDA suitability score (0&ndash;100) side-by-side with the AI predicted daily car count</div>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="ml-table" id="tbl-mcda-results">
+                <thead>
+                  <tr>
+                    <th>Rank</th>
+                    <th>Candidate Location</th>
+                    <th>Suitability Score</th>
+                    <th>AI Predicted Demand</th>
+                    <th>Traffic / Shops / Grid / Cost</th>
+                    <th>Spare Grid Power</th>
+                    <th>View on Map</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sub-Tab C: Bulk CSV File Checker -->
         <div id="plan-pane-csv" class="subtab-pane" data-group="plan-grp">
           <div class="plain-guide">
             <strong>How this works:</strong> Click <b>Test With 12 Sample Sites</b> (or upload your own CSV file). The AI automatically fills any missing numbers, predicts daily EV demand for every row, and lets you download the results.
@@ -703,7 +783,7 @@
       <section id="page-accuracy" class="page-view">
         <div class="page-header">
           <div>
-            <div class="page-eyebrow">CS-471 Model Summary &middot; Weights, Winning Model &amp; Accuracy</div>
+            <div class="page-eyebrow">Model Summary &middot; Weights, Winning Model &amp; Accuracy</div>
             <h2 class="page-title">Which Model We Used, How Weights Work &amp; Accuracy</h2>
             <p class="page-desc">
               A clear, straightforward overview of how the AI learned feature weights automatically from data, which Machine Learning model won, and how accurate it is.
@@ -894,14 +974,14 @@
 
         <div class="grid-2">
           <div class="card">
-            <div class="card-header"><h3 class="card-title">Course &amp; Team Information</h3></div>
+            <div class="card-header"><h3 class="card-title">Project &amp; Team Information</h3></div>
             <p style="margin:0 0 12px 0;font-size:0.88rem;color:#43594d;line-height:1.65;">
-              <b>Course:</b> CS-471: Machine Learning Algorithm (Fall 2026 &middot; BEGI-2023)<br>
-              <b>Submitted To:</b> Ma'am Alvina Anjum<br>
-              <b>Institute:</b> SCEE / IGIS, National University of Sciences &amp; Technology (NUST), Islamabad
+              <b>System:</b> TwinCities EV &mdash; GeoAI &amp; Spatial Decision Support Platform<br>
+              <b>Study Area:</b> Islamabad &amp; Rawalpindi Metropolitan Corridors (<code>EPSG:32643</code>)<br>
+              <b>Institute:</b> SCEE / Institute of Geographical Information Systems (IGIS), NUST, Islamabad
             </p>
             <div style="font-size:0.84rem;color:#13261c;background:#f2f6f3;padding:12px 15px;border-radius:6px;border:1px solid #dfe8e2;line-height:1.7;">
-              <b>Group Members:</b><br>
+              <b>Group Members (BEGI-2023):</b><br>
               1. Muhammad Ali Sohail (<code>472381</code>)<br>
               2. Meha Almas (<code>463142</code>)<br>
               3. Ruba Fatima (<code>455168</code>)
@@ -918,6 +998,29 @@
               <li><b>IESCO &amp; NEPRA Reports:</b> Real locations and MVA ratings of 15 primary 132 kV grid substations plus the 6 PM &ndash; 10 PM peak electricity tariff schedule.</li>
               <li><b>PBS / WorldPop &amp; Corridor Scales:</b> Calibrated to Twin Cities sector population densities, daily road traffic scales, and Islamabad seasonal temperatures (6&deg;C &ndash; 42&deg;C).</li>
             </ul>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">How Machine Learning &amp; Spatial Decision Support (SDSS) Work Together</h3>
+              <div class="card-subtitle">Three integrated subsystems turning spatial data into grid-safe EV station decisions</div>
+            </div>
+          </div>
+          <div class="grid-kpi-3" style="margin-bottom:0;">
+            <div style="background:#f7f9f7;border:1px solid #dfe8e2;border-radius:7px;padding:14px 16px;">
+              <div class="page-eyebrow" style="margin-bottom:4px;">1. Spatial Database (SDBMS)</div>
+              <div style="font-size:0.83rem;color:#43594d;line-height:1.55;">Stores <b>1,640 spatial zones</b>, 500m/1km commercial POI buffers, road graph centrality, and <b>15 IESCO 132 kV grid stations</b> in metric <code>UTM 43N</code>.</div>
+            </div>
+            <div style="background:#f7f9f7;border:1px solid #dfe8e2;border-radius:7px;padding:14px 16px;">
+              <div class="page-eyebrow" style="margin-bottom:4px;">2. AI &amp; Optimization Models (MBMS)</div>
+              <div style="font-size:0.83rem;color:#43594d;line-height:1.55;">Combines <b>18+ ML models</b> (Clustering, Stacking Regression &amp; Classification, 24h Power) with <b>Gurobi MILP budget optimization</b> and <b>MCDA weighting</b>.</div>
+            </div>
+            <div style="background:#f7f9f7;border:1px solid #dfe8e2;border-radius:7px;padding:14px 16px;">
+              <div class="page-eyebrow" style="margin-bottom:4px;">3. Interactive Decision UI (DGMS)</div>
+              <div style="font-size:0.83rem;color:#43594d;line-height:1.55;">Lets planners click any coordinate on the map, test <b>2026 vs. 2030 scenarios</b>, adjust custom priority sliders, and export CSV investment tables.</div>
+            </div>
           </div>
         </div>
 
@@ -967,6 +1070,6 @@
 
 </div>
 
-<script src="/static/app.js?v=9"></script>
+<script src="/static/app.js?v=10"></script>
 </body>
 </html>

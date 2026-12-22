@@ -541,3 +541,82 @@ async def api_batch_predict(file: UploadFile = File(...)):
         "preview_records": df_out[preview_cols].head(50).to_dict(orient="records"),
         "scored_csv": df_out.to_csv(index=False)
     }
+
+
+class MCDARequest(BaseModel):
+    w_traffic: float = 35.0
+    w_shops: float = 25.0
+    w_grid: float = 25.0
+    w_cost: float = 15.0
+    min_headroom_kw: float = 500.0
+
+
+@app.post("/api/mcda")
+def api_mcda_rank(req: MCDARequest):
+    """
+    Spatial Multi-Criteria Decision Analysis (MCDA / Weighted Linear Combination)
+    for interactive stakeholder weighting across the 40 major Twin-Cities hubs
+    and 1,640 spatial zones.
+    """
+    load_platform_state()
+    df = STATE["df_zones"].copy()
+
+    def minmax(series):
+        lo, hi = float(series.min()), float(series.max())
+        return (series - lo) / max(hi - lo, 1e-9)
+
+    # Criterion 1: Traffic & Road Network Centrality
+    c_traffic = 0.50 * minmax(df["arterial_adt_traffic"]) + 0.30 * minmax(df["betweenness_centrality"]) + 0.20 * (1.0 - minmax(df["highway_dist_m"]))
+    # Criterion 2: Commercial Shops, Dining & Parking Access
+    c_shops = 0.55 * minmax(df["commercial_dwell_gravity"]) + 0.45 * minmax(df["parking_accessibility_ratio"])
+    # Criterion 3: IESCO Electrical Grid Readiness
+    c_grid = 0.65 * minmax(df["transformer_headroom_kw"]) + 0.35 * (1.0 - minmax(df["feeder_11kv_dist_m"]))
+    # Criterion 4: Low Land & Feeder Trenching Cost
+    c_cost = 0.60 * (1.0 - minmax(df["land_cost_pkr_sqft"])) + 0.40 * (1.0 - minmax(df["substation_dist_m"]))
+
+    w_sum = max(req.w_traffic + req.w_shops + req.w_grid + req.w_cost, 1e-6)
+    wt = req.w_traffic / w_sum
+    ws = req.w_shops / w_sum
+    wg = req.w_grid / w_sum
+    wc = req.w_cost / w_sum
+
+    df["mcda_score"] = np.round((wt * c_traffic + ws * c_shops + wg * c_grid + wc * c_cost) * 100.0, 1)
+    df["c_traffic_pct"] = np.round(c_traffic * 100.0, 0)
+    df["c_shops_pct"] = np.round(c_shops * 100.0, 0)
+    df["c_grid_pct"] = np.round(c_grid * 100.0, 0)
+    df["c_cost_pct"] = np.round(c_cost * 100.0, 0)
+    df["passes_grid_screen"] = df["transformer_headroom_kw"] >= req.min_headroom_kw
+
+    # Prioritize flagship candidate hubs that pass minimum IESCO transformer screen
+    hubs = df[(df["is_flagship"] == 1) & (df["passes_grid_screen"])].sort_values("mcda_score", ascending=False)
+    top_sites = []
+    for rank_idx, (_, r) in enumerate(hubs.head(15).iterrows(), start=1):
+        top_sites.append({
+            "rank": rank_idx,
+            "site_id": r["site_id"],
+            "name": r["name"],
+            "district_zone": r["district_zone"],
+            "lat": round(float(r["lat"]), 5),
+            "lon": round(float(r["lon"]), 5),
+            "mcda_score": float(r["mcda_score"]),
+            "ml_pred_cars": round(float(r["pred_sessions_mean"]), 0),
+            "headroom_kw": round(float(r["transformer_headroom_kw"]), 0),
+            "nearest_substation": r["nearest_substation_name"],
+            "c_traffic": int(r["c_traffic_pct"]),
+            "c_shops": int(r["c_shops_pct"]),
+            "c_grid": int(r["c_grid_pct"]),
+            "c_cost": int(r["c_cost_pct"]),
+        })
+
+    return {
+        "normalized_weights_pct": {
+            "traffic": round(wt * 100.0, 1),
+            "shops": round(ws * 100.0, 1),
+            "grid": round(wg * 100.0, 1),
+            "cost": round(wc * 100.0, 1),
+        },
+        "eligible_hubs": int(len(hubs)),
+        "screened_out_hubs": int(40 - len(hubs)),
+        "top_sites": top_sites,
+    }
+

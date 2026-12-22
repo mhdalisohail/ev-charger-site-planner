@@ -151,6 +151,7 @@ async function initApp() {
   renderUnsupervisedPage();
   renderWhyPage();
   renderOptimizationResults(OVERVIEW.xai_and_opt.optimization_benchmarks.robust_q95_220m);
+  await runLiveMCDA();
   await triggerWhatIf();
   await updateTemporalPage();
 
@@ -576,7 +577,7 @@ async function updateTemporalPage() {
   });
 }
 
-/* ==================== PAGE 4: STATION PICKER & BULK CSV ==================== */
+/* ==================== PAGE 4: STATION PICKER, MCDA & BULK CSV ==================== */
 function initOptimizationMap() {
   OPT_MAP = L.map("opt-map", { preferCanvas: true }).setView([33.61, 73.085], 11);
   L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
@@ -584,6 +585,71 @@ function initOptimizationMap() {
     attribution: "&copy; OpenStreetMap"
   }).addTo(OPT_MAP);
   OPT_MAP_LAYERS = L.layerGroup().addTo(OPT_MAP);
+}
+
+const POLICY_SCENARIOS = {
+  baseline: { budget: 220, detour: 4.8, mult: 1.0, risk: "robust_q95" },
+  policy2030: { budget: 380, detour: 4.4, mult: 2.2, risk: "robust_q95" },
+  starter: { budget: 130, detour: 5.4, mult: 1.0, risk: "nominal" }
+};
+
+function applyPolicyScenario(key) {
+  const sc = POLICY_SCENARIOS[key];
+  if (!sc) return;
+  document.getElementById("opt-budget").value = sc.budget;
+  document.getElementById("lbl-opt-budget").textContent = `PKR ${sc.budget}M`;
+  document.getElementById("opt-detour").value = sc.detour;
+  document.getElementById("lbl-opt-detour").textContent = `${sc.detour} km`;
+  document.getElementById("opt-mult").value = sc.mult;
+  document.getElementById("lbl-opt-mult").textContent = `${sc.mult.toFixed(1)}x`;
+  document.getElementById("opt-risk").value = sc.risk;
+  solveLiveGurobi();
+}
+
+function setMCDAPreset(wt, ws, wg, wc, minKw) {
+  document.getElementById("mcda-traffic").value = wt;
+  document.getElementById("mcda-shops").value = ws;
+  document.getElementById("mcda-grid").value = wg;
+  document.getElementById("mcda-cost").value = wc;
+  if (minKw) document.getElementById("mcda-min-kw").value = String(minKw);
+  runLiveMCDA();
+}
+
+async function runLiveMCDA() {
+  const wt = Number(document.getElementById("mcda-traffic").value);
+  const ws = Number(document.getElementById("mcda-shops").value);
+  const wg = Number(document.getElementById("mcda-grid").value);
+  const wc = Number(document.getElementById("mcda-cost").value);
+  const minKw = Number(document.getElementById("mcda-min-kw").value);
+
+  document.getElementById("lbl-mcda-traffic").textContent = `${wt}`;
+  document.getElementById("lbl-mcda-shops").textContent = `${ws}`;
+  document.getElementById("lbl-mcda-grid").textContent = `${wg}`;
+  document.getElementById("lbl-mcda-cost").textContent = `${wc}`;
+
+  const res = await fetch("/api/mcda", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ w_traffic: wt, w_shops: ws, w_grid: wg, w_cost: wc, min_headroom_kw: minKw })
+  });
+  const data = await res.json();
+  const nw = data.normalized_weights_pct;
+  document.getElementById("mcda-summary-pill").textContent =
+    `Normalized Weights: Traffic ${nw.traffic}% · Shops ${nw.shops}% · Grid ${nw.grid}% · Cost ${nw.cost}% (${data.eligible_hubs}/40 hubs pass grid check)`;
+
+  const tbody = document.querySelector("#tbl-mcda-results tbody");
+  if (!tbody) return;
+  tbody.innerHTML = data.top_sites.map((s) => `
+    <tr class="${s.rank <= 3 ? 'champion-row' : ''}">
+      <td class="num"><b>#${s.rank}</b></td>
+      <td><b>${s.name}</b><br><span style="font-size:0.74rem;color:#6c8276;">${s.district_zone} &middot; ${s.nearest_substation}</span></td>
+      <td class="num"><span class="badge badge-emerald">${s.mcda_score.toFixed(1)} / 100</span></td>
+      <td class="num"><b>${s.ml_pred_cars} cars/day</b></td>
+      <td class="num" style="font-size:0.77rem;color:#43594d;">${s.c_traffic} / ${s.c_shops} / ${s.c_grid} / ${s.c_cost}</td>
+      <td class="num">${s.headroom_kw} kW</td>
+      <td><button class="preset-chip" onclick="jumpToSiteOnMap('${s.site_id}', ${s.lat}, ${s.lon})">Show on Map &rarr;</button></td>
+    </tr>
+  `).join("");
 }
 
 async function solveLiveGurobi() {
