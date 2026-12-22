@@ -79,13 +79,17 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById(id).addEventListener("change", syncLayerVisibility);
   });
 
+  initMap();
   initDashboard();
 });
 
 // ==================== INITIALIZATION ====================
 async function initDashboard() {
+  const pill = document.querySelector(".status-pill");
+  if (pill) pill.innerHTML = `<span class="dot-live"></span> Loading SDSS Layers...`;
   try {
     const res = await fetch("/api/sdss/overview");
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
     STATE.overview = data;
     data.zones.forEach(z => { STATE.mcdaScores[z.site_id] = z.mcda_score; });
@@ -97,19 +101,28 @@ async function initDashboard() {
 
     // Default active optimization = Baseline 2026
     STATE.activeOpt = data.presets.baseline_2026;
-    initMap();
     renderMapLayers();
+    setTimeout(() => STATE.map && STATE.map.invalidateSize(), 150);
     renderOptimizationResults(STATE.activeOpt);
     renderScenarioComparison();
     renderGridAndEquityAudit(STATE.activeOpt);
     runMcda(true);
+    if (pill) pill.innerHTML = `<span class="dot-live"></span> Gurobi MILP Ready`;
   } catch (err) {
     console.error("Failed to initialize SDSS dashboard:", err);
+    if (pill) pill.innerHTML = `Error loading data`;
+    const box = document.getElementById("inspector-body");
+    if (box) {
+      box.innerHTML = `<div class="callout callout-warn" style="margin:0;"><strong>Data load issue:</strong> ${err.message}. Try refreshing in a few seconds.</div>`;
+    }
   }
 }
 
 // ==================== MAP LOGIC ====================
 function initMap() {
+  if (STATE.map) return;
+  const mapEl = document.getElementById("sdss-map");
+  if (!mapEl) return;
   STATE.map = L.map("sdss-map", { preferCanvas: true }).setView([33.665, 73.065], 11);
   L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
     attribution: "&copy; OpenStreetMap &copy; CARTO",
@@ -128,6 +141,7 @@ function initMap() {
     STATE.lastClickLatLon = e.latlng;
     assessPoint(e.latlng.lat, e.latlng.lng);
   });
+  setTimeout(() => STATE.map && STATE.map.invalidateSize(), 120);
 }
 
 function getZoneColor(z, mode) {

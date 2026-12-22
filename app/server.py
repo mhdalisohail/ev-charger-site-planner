@@ -302,6 +302,11 @@ def run_full_single_inference(params: dict) -> dict:
 
 @app.get("/")
 def serve_index():
+    return FileResponse(os.path.join(BASE_DIR, "app_sdss", "static", "index.html"))
+
+
+@app.get("/ml")
+def serve_ml_index():
     return FileResponse(os.path.join(STATIC_DIR, "index.html"))
 
 
